@@ -1,0 +1,87 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" routerLink="/" (click)="closeMenu()">
+      <span class="brand-badge">EMS</span>
+      <span>Employee Management</span>
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="mainNav"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav" [class.show]="menuOpen()">
+      <!-- Role based navigation links (*ngIf) -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <ng-container *ngIf="auth.currentUser() as user">
+          <ng-container *ngIf="user.role === 'ADMIN'">
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                routerLink="/admin/dashboard"
+                routerLinkActive="active fw-semibold"
+                (click)="closeMenu()"
+              >
+                Admin Dashboard
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                routerLink="/admin/employees"
+                routerLinkActive="active fw-semibold"
+                (click)="closeMenu()"
+              >
+                Employees
+              </a>
+            </li>
+          </ng-container>
+
+          <ng-container *ngIf="user.role === 'EMPLOYEE'">
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                routerLink="/employee/dashboard"
+                routerLinkActive="active fw-semibold"
+                (click)="closeMenu()"
+              >
+                Employee Dashboard
+              </a>
+            </li>
+          </ng-container>
+        </ng-container>
+      </ul>
+
+      <!-- Login / Logout buttons (*ngIf) -->
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <ng-container *ngIf="auth.currentUser() as user; else guestLinks">
+          <span class="navbar-text text-white d-flex align-items-center gap-2 me-lg-2">
+            <span class="avatar-circle">{{ initials(user.name) }}</span>
+            <span class="d-none d-md-inline fw-semibold">{{ user.name }}</span>
+            <span
+              class="badge"
+              [ngClass]="user.role === 'ADMIN' ? 'bg-warning text-dark' : 'bg-info text-dark'"
+            >
+              {{ user.role }}
+            </span>
+          </span>
+          <button type="button" class="btn btn-light btn-sm fw-semibold" (click)="logout()">
+            Logout
+          </button>
+        </ng-container>
+
+        <ng-template #guestLinks>
+          <a class="btn btn-light btn-sm fw-semibold" routerLink="/login" (click)="closeMenu()">
+            Login
+          </a>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</nav>

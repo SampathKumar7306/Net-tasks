@@ -1,0 +1,174 @@
+<section class="catalogue-head">
+  <div class="container">
+    <div class="row align-items-end gy-4">
+      <div class="col-12 col-lg-6">
+        <p class="section-eyebrow mb-2">Catalogue</p>
+        <h1 class="page-title mb-2">Explore TV Shows</h1>
+        <p class="page-subtitle mb-0">
+          Search the live TVmaze catalogue by title, then narrow things down by language, genre,
+          minimum rating and status.
+        </p>
+      </div>
+
+      <div class="col-12 col-lg-6">
+        <form class="search-box" role="search" (submit)="$event.preventDefault(); search()">
+          <label for="showSearch" class="visually-hidden">Search TV shows by title</label>
+          <div class="input-group input-group-lg shadow-sm">
+            <span class="input-group-text" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+            </span>
+            <input id="showSearch" #searchInput type="text" class="form-control" placeholder="Search shows, e.g. Batman"
+              autocomplete="off" [value]="searchQuery()" (input)="onSearchInput(searchInput.value)" />
+            @if (searchQuery()) {
+              <button class="btn btn-outline-secondary" type="button" aria-label="Clear search text"
+                (click)="clearSearch(); searchInput.focus()">&times;</button>
+            }
+            <button class="btn btn-primary px-4 fw-semibold" type="submit">Search</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container pb-5">
+  <!-- Filters -->
+  <div class="card filter-card border-0 shadow-sm mb-4">
+    <div class="card-body p-3 p-lg-4">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h2 class="filter-heading h6 fw-bold mb-0">
+          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 21v-7" /><path d="M4 10V3" /><path d="M12 21v-9" /><path d="M12 8V3" />
+            <path d="M20 21v-5" /><path d="M20 12V3" /><path d="M1 14h6" /><path d="M9 8h6" /><path d="M17 16h6" />
+          </svg>
+          <span>Refine Results</span>
+          @if (activeFilterCount() > 0) {
+            <span class="badge rounded-pill filter-count ms-1">{{ activeFilterCount() }} active</span>
+          }
+        </h2>
+        @if (activeFilterCount() > 0) {
+          <button type="button" class="btn btn-sm btn-link text-decoration-none fw-semibold p-0" (click)="resetFilters()">
+            Reset filters
+          </button>
+        }
+      </div>
+
+      <div class="row g-3">
+        <div class="col-12 col-sm-6 col-xl-3">
+          <label class="form-label small fw-semibold" for="languageFilter">Language</label>
+          <select id="languageFilter" #languageSelect class="form-select" [value]="selectedLanguage()"
+            (change)="onLanguageChange(languageSelect.value)">
+            <option value="" [selected]="selectedLanguage() === ''">All languages</option>
+            @for (language of languages(); track language) {
+              <option [value]="language" [selected]="language === selectedLanguage()">{{ language }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+          <label class="form-label small fw-semibold" for="genreFilter">Genre</label>
+          <select id="genreFilter" #genreSelect class="form-select" [value]="selectedGenre()"
+            (change)="onGenreChange(genreSelect.value)">
+            <option value="" [selected]="selectedGenre() === ''">All genres</option>
+            @for (genre of genres(); track genre) {
+              <option [value]="genre" [selected]="genre === selectedGenre()">{{ genre }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+          <label class="form-label small fw-semibold" for="ratingFilter">Minimum rating</label>
+          <select id="ratingFilter" #ratingSelect class="form-select" [value]="minRating() ?? ''"
+            (change)="onMinRatingChange(ratingSelect.value)">
+            <option value="" [selected]="minRating() === null">Any rating</option>
+            @for (option of ratingOptions; track option.value) {
+              <option [value]="option.value" [selected]="minRating() === option.value">{{ option.label }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+          <label class="form-label small fw-semibold" for="statusFilter">Status</label>
+          <select id="statusFilter" #statusSelect class="form-select" [value]="selectedStatus()"
+            (change)="onStatusChange(statusSelect.value)">
+            <option value="" [selected]="selectedStatus() === ''">Any status</option>
+            @for (status of statuses(); track status) {
+              <option [value]="status" [selected]="status === selectedStatus()">{{ status }}</option>
+            }
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content states -->
+  @if (loading()) {
+    <div class="state-box text-center py-5" role="status" aria-live="polite">
+      <div class="spinner-border spinner-lg text-primary" aria-hidden="true"></div>
+      <p class="mt-3 mb-0 text-secondary fw-semibold">Loading shows from TVmaze&hellip;</p>
+    </div>
+  } @else if (errorMessage()) {
+    <div class="alert alert-danger d-flex flex-column flex-sm-row align-items-sm-center gap-3 shadow-sm" role="alert">
+      <div class="flex-grow-1">
+        <h2 class="h6 fw-bold mb-1">We couldn't complete that request</h2>
+        <p class="mb-0">{{ errorMessage() }}</p>
+      </div>
+      <button type="button" class="btn btn-danger flex-shrink-0 fw-semibold" (click)="retryLastAction()">
+        Try Again
+      </button>
+    </div>
+  } @else {
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+      <p class="results-count mb-0 text-secondary">
+        Showing <strong>{{ filteredShows().length }}</strong> of
+        <strong>{{ sourceShows().length }}</strong> {{ sourceShows().length === 1 ? 'show' : 'shows' }}
+        @if (isSearchMode()) {
+          <span class="ms-1">
+            for <span class="badge rounded-pill search-badge">"{{ searchedTerm() }}"</span>
+          </span>
+        }
+      </p>
+      @if (isSearchMode() || searchQuery() || activeFilterCount() > 0) {
+        <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold" (click)="resetAll()">
+          Reset search &amp; filters
+        </button>
+      }
+    </div>
+
+    @if (filteredShows().length === 0) {
+      <div class="empty-state alert alert-warning text-center shadow-sm py-5 mb-0" role="alert">
+        <span class="empty-icon mx-auto mb-3" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+            <path d="M8 11h6" />
+          </svg>
+        </span>
+        <h2 class="h4 fw-bold mb-2">No Shows Found</h2>
+        <p class="mb-4 mx-auto empty-text">{{ emptyMessage() }}</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          @if (activeFilterCount() > 0) {
+            <button type="button" class="btn btn-warning fw-semibold" (click)="resetFilters()">Reset Filters</button>
+          }
+          @if (isSearchMode() || searchQuery()) {
+            <button type="button" class="btn btn-outline-dark fw-semibold" (click)="clearSearch()">Clear Search</button>
+          }
+        </div>
+      </div>
+    } @else {
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4 g-3 g-lg-4">
+        @for (show of filteredShows(); track show.id) {
+          <div class="col">
+            <app-show-card [show]="show" />
+          </div>
+        }
+      </div>
+    }
+  }
+</section>

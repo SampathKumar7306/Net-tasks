@@ -1,0 +1,16 @@
+.app-footer {
+  background: linear-gradient(90deg, #0b1224 0%, #17153d 60%, #241b52 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-link {
+  color: #fbbf24;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-link:hover,
+.footer-link:focus-visible {
+  color: #fde68a;
+  text-decoration: underline;
+}

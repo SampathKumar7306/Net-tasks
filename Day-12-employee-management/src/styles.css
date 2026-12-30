@@ -1,0 +1,25 @@
+/* Global styles - Bootstrap 5 is loaded via angular.json before this file. */
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  background-color: #f4f7fb;
+  color: #212529;
+}
+
+.card {
+  border-radius: 0.9rem;
+}
+
+.btn {
+  border-radius: 0.5rem;
+}
+
+.alert {
+  border-radius: 0.6rem;
+}

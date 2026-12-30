@@ -1,0 +1,38 @@
+<article [class]="'student-card ' + departmentClass">
+  <div class="card-top">
+    <span class="dept-chip">{{ student.department }}</span>
+    <span class="year-chip">Year {{ student.year }}</span>
+  </div>
+
+  <div class="avatar-wrap">
+    <img
+      class="avatar"
+      [src]="student.profileImage"
+      [alt]="'Profile photo of ' + student.name"
+      loading="lazy"
+      (error)="onImageError($event)"
+    />
+  </div>
+
+  <h3 class="student-name">{{ student.name }}</h3>
+  <p class="student-roll">Roll No: {{ student.rollNumber }}</p>
+
+  <dl class="student-meta">
+    <div>
+      <dt>Department</dt>
+      <dd>{{ student.department }}</dd>
+    </div>
+    <div>
+      <dt>CGPA</dt>
+      <dd>{{ student.cgpa | number: '1.2-2' }}</dd>
+    </div>
+  </dl>
+
+  <a class="btn-details" [routerLink]="['/students', student.id]" [attr.aria-label]="'View details of ' + student.name">
+    View Details
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 12h14" />
+      <path d="m13 6 6 6-6 6" />
+    </svg>
+  </a>
+</article>

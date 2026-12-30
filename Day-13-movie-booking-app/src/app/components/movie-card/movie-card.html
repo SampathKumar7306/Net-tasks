@@ -1,0 +1,158 @@
+<div
+  class="card movie-card h-100 shadow-sm"
+  [appTrendingMovie]="movie.rating"
+  [appMovieHighlight]="'#fff8e1'"
+>
+  <!-- Poster with remote image + styled fallback -->
+  <div class="poster-wrapper">
+    <img
+      *ngIf="!imageError"
+      [src]="movie.poster"
+      [alt]="movie.name + ' poster'"
+      class="movie-poster"
+      loading="lazy"
+      (error)="onImageError()"
+    />
+    <div *ngIf="imageError" class="poster-fallback">
+      <span class="poster-fallback-title">{{ movie.name | uppercase }}</span>
+    </div>
+
+    <!-- Status badge (ngClass) -->
+    <span class="badge rounded-pill status-badge" [ngClass]="statusClass">
+      {{ movie.status }}
+    </span>
+
+    <!-- Trending badge for ratings >= 8.5 -->
+    <span *ngIf="isTrending" class="badge rounded-pill bg-warning text-dark trending-badge">
+      🔥 Trending
+    </span>
+  </div>
+
+  <div class="card-body d-flex flex-column">
+    <!-- Name (uppercase) + rating (number, ngStyle colour) -->
+    <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+      <h3 class="card-title fw-bold mb-0 movie-title">{{ movie.name | uppercase }}</h3>
+      <span class="rating-pill" [ngStyle]="{ color: ratingColor }" title="Movie rating out of 10">
+        {{ movie.rating | number: '1.1-1' }} ★
+      </span>
+    </div>
+
+    <!-- Language (lowercase) + genre (titlecase) -->
+    <p class="small text-muted mb-2">
+      {{ movie.language | lowercase }} &middot; {{ movie.genre | titlecase }}
+    </p>
+
+    <!-- Description: first 100 characters (slice) -->
+    <p class="card-text small text-secondary movie-desc">
+      {{ movie.description | slice: 0 : 100
+      }}{{ movie.description.length > 100 ? '…' : '' }}
+    </p>
+
+    <ul class="list-unstyled small mb-3 movie-meta">
+      <li class="mb-1">
+        <span class="text-muted">Release:</span>
+        <span class="fw-semibold">{{ movie.releaseDate | date: 'dd-MM-yyyy' }}</span>
+      </li>
+      <li class="mb-1">
+        <span class="text-muted">Duration:</span>
+        <span class="fw-semibold">{{ movie.duration | movieDuration }}</span>
+      </li>
+      <li class="mb-1">
+        <span class="text-muted">Ticket Price:</span>
+        <strong [ngStyle]="{ color: priceColor }">
+          {{ movie.ticketPrice | currency: 'INR' : 'symbol' : '1.0-0' }}
+        </strong>
+        <span
+          *ngIf="movie.discountPercentage > 0"
+          class="badge bg-success-subtle text-success-emphasis border border-success-subtle ms-1"
+        >
+          {{ movie.discountPercentage | percent }} OFF
+        </span>
+        <span *ngIf="movie.discountPercentage === 0" class="badge bg-light text-muted border ms-1">
+          No discount
+        </span>
+      </li>
+      <li *ngIf="movie.discountPercentage > 0">
+        <span class="text-muted">After Discount:</span>
+        <strong class="text-success">
+          {{ movie.ticketPrice | discount: movie.discountPercentage }}
+        </strong>
+      </li>
+    </ul>
+
+    <!-- Show timings (*ngFor) -->
+    <div class="mb-3">
+      <div class="small fw-semibold text-muted mb-1">Show Timings</div>
+      <div class="d-flex flex-wrap gap-1" *ngIf="movie.showTimings.length > 0; else noTimings">
+        <span class="badge timing-chip" *ngFor="let time of movie.showTimings">{{ time }}</span>
+      </div>
+      <ng-template #noTimings>
+        <span class="small text-muted fst-italic">Show timings will be announced soon.</span>
+      </ng-template>
+    </div>
+
+    <!-- Seat availability progress bar -->
+    <div class="mb-3">
+      <div class="d-flex justify-content-between small mb-1">
+        <span class="text-muted">Seats available</span>
+        <span class="fw-semibold">{{ movie.availableSeats }} / {{ movie.totalSeats }}</span>
+      </div>
+      <div
+        class="progress"
+        role="progressbar"
+        [attr.aria-label]="'Seat availability for ' + movie.name"
+        [attr.aria-valuenow]="movie.availableSeats"
+        aria-valuemin="0"
+        [attr.aria-valuemax]="movie.totalSeats"
+        style="height: 8px"
+      >
+        <div class="progress-bar" [ngClass]="seatBarClass" [style.width.%]="seatPercentage"></div>
+      </div>
+    </div>
+
+    <!-- Status message (ngSwitch) -->
+    <div class="status-message text-center small fw-semibold mb-2" [ngSwitch]="movie.status">
+      <span *ngSwitchCase="'Now Showing'" class="text-success">🎟️ Book Your Tickets</span>
+      <span *ngSwitchCase="'Coming Soon'" class="text-warning-emphasis">⏳ Releasing Soon</span>
+      <span *ngSwitchCase="'Housefull'" class="text-danger">🚫 Tickets Unavailable</span>
+      <span *ngSwitchDefault class="text-muted">Status unavailable</span>
+    </div>
+
+    <!-- Conditional action buttons (*ngIf) -->
+    <div class="mt-auto d-grid gap-2">
+      <ng-container *ngIf="movie.status === 'Coming Soon'; else notComingSoon">
+        <button type="button" class="btn btn-outline-secondary btn-sm fw-semibold" disabled>
+          Advance Booking Not Started
+        </button>
+      </ng-container>
+
+      <ng-template #notComingSoon>
+        <ng-container *ngIf="movie.availableSeats === 0; else seatsAvailable">
+          <button type="button" class="btn btn-danger btn-sm fw-semibold" disabled>Sold Out</button>
+        </ng-container>
+
+        <ng-template #seatsAvailable>
+          <button
+            *ngIf="movie.status === 'Now Showing' && movie.availableSeats > 0"
+            type="button"
+            class="btn btn-primary fw-semibold"
+            (click)="onBookNow()"
+          >
+            Book Now
+          </button>
+        </ng-template>
+      </ng-template>
+
+      <!-- Debug panel using the json pipe -->
+      <button
+        type="button"
+        class="btn btn-link btn-sm text-decoration-none p-0"
+        (click)="toggleJson()"
+        [attr.aria-expanded]="showJson"
+      >
+        {{ showJson ? 'Hide JSON ▲' : 'View JSON ▼' }}
+      </button>
+      <pre *ngIf="showJson" class="json-box mb-0"><code>{{ movie | json }}</code></pre>
+    </div>
+  </div>
+</div>

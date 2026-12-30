@@ -1,0 +1,149 @@
+<div class="container py-4">
+  <!-- Welcome banner -->
+  <div class="card border-0 shadow-sm welcome-banner text-white mb-4">
+    <div class="card-body p-4" *ngIf="auth.currentUser() as user">
+      <span class="badge bg-info text-dark mb-2">EMPLOYEE</span>
+      <h1 class="h3 fw-bold mb-1">Welcome, {{ user.name }}! 👋</h1>
+      <p class="mb-0 opacity-75">
+        Here is your profile summary and the tasks assigned to you.
+      </p>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Employee profile -->
+    <div class="col-12 col-lg-4">
+      <ng-container *ngIf="employee() as emp; else noProfile">
+        <div class="card border-0 shadow-sm h-100 profile-card">
+          <div class="card-body text-center border-bottom">
+            <div class="profile-avatar mx-auto mb-3">{{ initials(emp.name) }}</div>
+            <h2 class="h5 fw-bold mb-1">{{ emp.name }}</h2>
+            <p class="text-muted mb-2">{{ emp.designation }}</p>
+            <span class="badge rounded-pill" [ngClass]="employeeStatusClass(emp.status)">
+              {{ emp.status }}
+            </span>
+          </div>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between gap-3">
+              <span class="text-muted">Employee ID</span>
+              <span class="fw-semibold">{{ employeeCode(emp.id) }}</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between gap-3">
+              <span class="text-muted">Email</span>
+              <span class="fw-semibold text-break text-end">{{ emp.email }}</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between gap-3">
+              <span class="text-muted">Department</span>
+              <span class="fw-semibold">{{ emp.department }}</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between gap-3">
+              <span class="text-muted">Designation</span>
+              <span class="fw-semibold text-end">{{ emp.designation }}</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between gap-3">
+              <span class="text-muted">Monthly Salary</span>
+              <span class="fw-semibold">{{ emp.salary | currency: 'INR' : 'symbol' : '1.0-0' }}</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between gap-3">
+              <span class="text-muted">Joining Date</span>
+              <span class="fw-semibold">{{ emp.joiningDate | date: 'dd-MM-yyyy' }}</span>
+            </li>
+          </ul>
+        </div>
+      </ng-container>
+
+      <ng-template #noProfile>
+        <div class="alert alert-warning shadow-sm" role="alert">
+          No employee profile record is linked to your account. Please contact the administrator.
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- Assigned tasks -->
+    <div class="col-12 col-lg-8">
+      <div class="card border-0 shadow-sm h-100">
+        <div
+          class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2"
+        >
+          <div>
+            <h2 class="h5 fw-bold mb-0">My Assigned Tasks</h2>
+            <small class="text-muted">
+              {{ completedTasks() }} of {{ totalTasks() }} tasks completed
+            </small>
+          </div>
+          <div class="d-flex gap-2 flex-wrap">
+            <span class="badge bg-warning text-dark">Pending: {{ pendingTasks() }}</span>
+            <span class="badge bg-info text-dark">In Progress: {{ inProgressTasks() }}</span>
+            <span class="badge bg-success">Completed: {{ completedTasks() }}</span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <!-- Completion progress -->
+          <div class="mb-4" *ngIf="totalTasks() > 0">
+            <div class="d-flex justify-content-between small mb-1">
+              <span class="text-muted fw-semibold">Overall progress</span>
+              <span class="fw-semibold">{{ progressPercent() }}%</span>
+            </div>
+            <div
+              class="progress"
+              role="progressbar"
+              [attr.aria-valuenow]="progressPercent()"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              style="height: 10px"
+            >
+              <div class="progress-bar bg-success" [style.width.%]="progressPercent()"></div>
+            </div>
+          </div>
+
+          <!-- Task list (*ngFor) + status badge (ngSwitch) -->
+          <div class="d-flex flex-column gap-3" *ngIf="tasks().length > 0; else noTasks">
+            <article
+              class="task-item border rounded-3 p-3"
+              *ngFor="let task of tasks(); trackBy: trackByTaskId"
+            >
+              <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-1">
+                <div>
+                  <span class="text-muted small fw-semibold me-2">{{ taskCode(task.id) }}</span>
+                  <h3 class="h6 fw-bold d-inline mb-0">{{ task.title }}</h3>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="badge" [ngClass]="priorityClass(task.priority)">
+                    {{ task.priority }} Priority
+                  </span>
+
+                  <!-- Status badge rendered with ngSwitch -->
+                  <span [ngSwitch]="task.status">
+                    <span *ngSwitchCase="'Pending'" class="badge bg-warning text-dark">Pending</span>
+                    <span *ngSwitchCase="'In Progress'" class="badge bg-info text-dark">
+                      In Progress
+                    </span>
+                    <span *ngSwitchCase="'Completed'" class="badge bg-success">Completed</span>
+                    <span *ngSwitchDefault class="badge bg-secondary">{{ task.status }}</span>
+                  </span>
+                </div>
+              </div>
+
+              <p class="text-muted small mb-2">{{ task.description }}</p>
+
+              <div class="d-flex flex-wrap gap-3 small text-muted">
+                <span>📅 Due: <span class="fw-semibold text-dark">{{ task.dueDate | date: 'dd-MM-yyyy' }}</span></span>
+                <span>
+                  Status:
+                  <span class="fw-semibold text-dark">{{ task.status }}</span>
+                </span>
+              </div>
+            </article>
+          </div>
+
+          <ng-template #noTasks>
+            <div class="alert alert-info mb-0" role="alert">
+              🎉 No tasks are assigned to you right now. Enjoy your day!
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

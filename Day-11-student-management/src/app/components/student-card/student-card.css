@@ -1,0 +1,154 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.student-card {
+  --dept: #4f46e5;
+  --dept-soft: #eef2ff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: 1.45rem 1.35rem 1.5rem;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.student-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: var(--dept);
+}
+
+.student-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--dept);
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.12);
+}
+
+/* Department accent colours */
+.dept-cse { --dept: #4f46e5; --dept-soft: #eef2ff; }
+.dept-ece { --dept: #0d9488; --dept-soft: #ccfbf1; }
+.dept-it { --dept: #d97706; --dept-soft: #fef3c7; }
+.dept-mech { --dept: #db2777; --dept-soft: #fce7f3; }
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.dept-chip {
+  background: var(--dept-soft);
+  color: var(--dept);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+}
+
+.year-chip {
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.avatar-wrap {
+  padding: 5px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--dept), var(--dept-soft));
+  margin-bottom: 0.9rem;
+}
+
+.avatar {
+  display: block;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fff;
+  background: #e2e8f0;
+}
+
+.student-name {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.2rem;
+}
+
+.student-roll {
+  font-size: 0.84rem;
+  color: #64748b;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  margin: 0 0 0.95rem;
+}
+
+.student-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 0 0 1.15rem;
+  padding: 0.8rem 0 0;
+  border-top: 1px dashed #e2e8f0;
+}
+
+.student-meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.student-meta dt {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+}
+
+.student-meta dd {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.btn-details {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.62rem 1rem;
+  border-radius: 12px;
+  background: var(--dept);
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-details:hover,
+.btn-details:focus-visible {
+  color: #fff;
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.15);
+}

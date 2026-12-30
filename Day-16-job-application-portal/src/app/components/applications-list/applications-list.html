@@ -1,0 +1,154 @@
+<div class="container py-4 py-lg-5">
+  <!-- Heading -->
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+    <div>
+      <span class="badge text-bg-primary-subtle text-primary-emphasis mb-2">ApplicationService · Search · Filter</span>
+      <h1 class="h2 fw-bold mb-1">Submitted Applications</h1>
+      <p class="text-muted mb-0">Browse, search and manage every application submitted in this session.</p>
+    </div>
+    <a class="btn btn-primary" routerLink="/apply">+ Apply Now</a>
+  </div>
+
+  <!-- Delete feedback -->
+  @if (alertMessage) {
+    <div class="alert alert-success alert-dismissible shadow-sm" role="alert">
+      <strong>🗑️ Deleted:</strong> {{ alertMessage }}
+      <button type="button" class="btn-close" aria-label="Close" (click)="dismissAlert()"></button>
+    </div>
+  }
+
+  <!-- Summary badges -->
+  <div class="d-flex flex-wrap gap-2 mb-3">
+    <span class="badge rounded-pill text-bg-dark fs-6 fw-normal px-3 py-2">
+      Total applications: <strong>{{ applications.length }}</strong>
+    </span>
+    <span class="badge rounded-pill text-bg-primary fs-6 fw-normal px-3 py-2">
+      Showing: <strong>{{ filteredApplications.length }}</strong>
+    </span>
+    @if (hasActiveFilters) {
+      <span class="badge rounded-pill text-bg-warning fs-6 fw-normal px-3 py-2">Filters active</span>
+    }
+  </div>
+
+  <!-- Search + role filter (Reactive Forms FormControls) -->
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+      <div class="row g-3 align-items-end">
+        <div class="col-lg-6">
+          <label for="searchByName" class="form-label small fw-semibold">Search by Applicant Name</label>
+          <div class="input-group">
+            <span class="input-group-text" aria-hidden="true">🔍</span>
+            <input
+              id="searchByName"
+              type="search"
+              class="form-control"
+              placeholder="Start typing a name, e.g. Ravi"
+              [formControl]="searchControl"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+        <div class="col-sm-8 col-lg-4">
+          <label for="filterByRole" class="form-label small fw-semibold">Filter by Job Role</label>
+          <select id="filterByRole" class="form-select" [formControl]="roleFilterControl">
+            <option value="">All Job Roles</option>
+            @for (role of jobRoles; track role) {
+              <option [value]="role">{{ role }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-sm-4 col-lg-2 d-grid">
+          <button type="button" class="btn btn-outline-secondary" (click)="clearFilters()" [disabled]="!hasActiveFilters">
+            Clear Filters
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Empty states ================= -->
+  @if (isListEmpty) {
+    <div class="card border-0 shadow-sm">
+      <div class="card-body text-center py-5">
+        <div class="display-4 mb-2" aria-hidden="true">📭</div>
+        <h2 class="h4 fw-bold">No Applications Found</h2>
+        <p class="text-muted mb-4">No applications have been submitted yet. Be the first applicant!</p>
+        <a class="btn btn-primary px-4" routerLink="/apply">Apply Now</a>
+      </div>
+    </div>
+  } @else if (filteredApplications.length === 0) {
+    <div class="card border-0 shadow-sm">
+      <div class="card-body text-center py-5">
+        <div class="display-4 mb-2" aria-hidden="true">🔎</div>
+        <h2 class="h4 fw-bold">No Applications Found</h2>
+        <p class="text-muted mb-4">No applications match your current search or job role filter.</p>
+        <button type="button" class="btn btn-outline-primary px-4" (click)="clearFilters()">Clear Filters</button>
+      </div>
+    </div>
+  } @else {
+    <!-- ================= Applications table ================= -->
+    <div class="card border-0 shadow-sm">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 applications-table">
+          <thead class="table-primary">
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Applicant Name</th>
+              <th scope="col">Email</th>
+              <th scope="col">Qualification</th>
+              <th scope="col">Job Role</th>
+              <th scope="col">Experience</th>
+              <th scope="col">Technical Skills</th>
+              <th scope="col" class="text-end">Expected Salary</th>
+              <th scope="col" class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (app of filteredApplications; track app.id) {
+              <tr>
+                <td class="text-muted">{{ app.id }}</td>
+                <td>
+                  <span class="fw-semibold d-block">{{ app.personalInformation.fullName }}</span>
+                  <span class="small text-muted">{{ app.personalInformation.city }}, {{ app.personalInformation.pinCode }}</span>
+                </td>
+                <td>
+                  <a class="link-primary text-decoration-none" [href]="'mailto:' + app.personalInformation.email">
+                    {{ app.personalInformation.email }}
+                  </a>
+                </td>
+                <td>
+                  <span class="badge text-bg-light border">{{ app.educationalInformation.qualification }}</span>
+                  <span class="small text-muted d-block">{{ app.educationalInformation.graduationYear }}</span>
+                </td>
+                <td>{{ app.professionalInformation.jobRole }}</td>
+                <td class="small">{{ app.professionalInformation | experienceLabel }}</td>
+                <td>
+                  <div class="d-flex flex-wrap gap-1 skill-badges">
+                    @for (skill of app.skills; track $index) {
+                      <span class="badge rounded-pill text-bg-info-subtle text-info-emphasis border border-info-subtle">
+                        {{ skill.skillName }} <span class="fw-normal">· {{ skill.proficiency }}</span>
+                      </span>
+                    }
+                  </div>
+                </td>
+                <td class="text-end text-nowrap fw-semibold">
+                  {{ app.professionalInformation.expectedSalary | currency: 'INR' : 'symbol' : '1.0-0' }}
+                </td>
+                <td class="text-end text-nowrap">
+                  <div class="d-inline-flex gap-1">
+                    <a class="btn btn-sm btn-outline-primary" [routerLink]="['/applications', app.id]">View Details</a>
+                    <button type="button" class="btn btn-sm btn-outline-danger" (click)="deleteApplication(app)">Delete</button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <div class="card-footer bg-white small text-muted">
+        Showing {{ filteredApplications.length }} of {{ applications.length }} application(s). Passwords are never stored
+        or displayed.
+      </div>
+    </div>
+  }
+</div>

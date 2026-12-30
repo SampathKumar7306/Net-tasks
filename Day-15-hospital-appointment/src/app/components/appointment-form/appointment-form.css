@@ -1,0 +1,49 @@
+.form-card {
+  border-top: 4px solid #0d6efd;
+}
+
+.preview-strip {
+  background-color: #f0f7ff;
+  border: 1px dashed #b6d4fe;
+}
+
+.preview-label {
+  color: #0b5ed7;
+  letter-spacing: 0.06em;
+}
+
+.form-label {
+  color: #1e293b;
+  font-size: 0.925rem;
+  margin-bottom: 0.35rem;
+}
+
+.form-control,
+.form-select {
+  border-color: #cbd5e1;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+.form-control::placeholder,
+textarea::placeholder {
+  color: #94a3b8;
+}
+
+.invalid-feedback {
+  font-size: 0.825rem;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+}
+
+@media (max-width: 575.98px) {
+  .preview-strip {
+    font-size: 0.875rem;
+  }
+}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 1 - Student Profile | CSS Text Properties &amp; Color Values</title>
+    <link rel="stylesheet" href="css/task-1.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER / STUDENT NAME ================= -->
+    <header class="profile-hero">
+        <p class="eyebrow">Student Profile &nbsp;|&nbsp; Day 02 - CSS Fundamentals</p>
+        <h1 class="student-name">Ananya Sharma</h1>
+        <p class="tagline">B.Tech Computer Science Student &nbsp;&bull;&nbsp; Full Stack Web Development Learner</p>
+        <nav class="page-links">
+            <a href="task-1-text-properties-colors.html" class="active-link">Task 1: Text &amp; Colors</a>
+            <a href="task-2-css-selectors.html">Task 2: CSS Selectors</a>
+        </nav>
+    </header>
+
+    <main class="profile-container">
+
+        <!-- ================= ABOUT STUDENT ================= -->
+        <section class="card" id="about">
+            <h2 class="section-title">About Student</h2>
+            <p class="about-text">
+                Ananya is a final-year Computer Science student with a strong interest in web
+                technologies and software engineering. She enjoys turning ideas into clean,
+                accessible and responsive web pages, and she practices coding every day by
+                building small projects with HTML, CSS, JavaScript and C#.
+            </p>
+            <p class="about-text">
+                Her current goal is to become a full stack developer who can design both the
+                look and feel of an application and the logic that powers it behind the scenes.
+            </p>
+            <blockquote class="quote">
+                &ldquo;Every great website starts with a single well-structured page.&rdquo;
+                <cite>- Ananya Sharma</cite>
+            </blockquote>
+        </section>
+
+        <!-- ================= TECHNICAL SKILLS ================= -->
+        <section class="card" id="skills">
+            <h2 class="section-title">Technical Skills</h2>
+            <ul class="skill-list">
+                <li class="skill-item">
+                    <strong>HTML5</strong>
+                    <span class="skill-desc">Semantic structure, forms, tables, lists and multimedia.</span>
+                </li>
+                <li class="skill-item">
+                    <strong>CSS3</strong>
+                    <span class="skill-desc">Text styling, colors, selectors, box model, flexbox and grid.</span>
+                </li>
+                <li class="skill-item">
+                    <strong>JavaScript</strong>
+                    <span class="skill-desc">DOM manipulation, events, Fetch API, async/await and storage.</span>
+                </li>
+                <li class="skill-item">
+                    <strong>TypeScript</strong>
+                    <span class="skill-desc">Interfaces, classes, inheritance, generics and decorators.</span>
+                </li>
+                <li class="skill-item">
+                    <strong>Angular</strong>
+                    <span class="skill-desc">Components, routing, forms, services, HTTP client and pipes.</span>
+                </li>
+                <li class="skill-item">
+                    <strong>C# &amp; .NET</strong>
+                    <span class="skill-desc">Console applications, OOP, collections, LINQ and exceptions.</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- ================= COURSES ================= -->
+        <section class="card" id="courses">
+            <h2 class="section-title">Courses</h2>
+            <table class="course-table">
+                <caption>Courses enrolled in the 2026-27 academic year</caption>
+                <thead>
+                    <tr>
+                        <th>Course Code</th>
+                        <th>Course Name</th>
+                        <th>Duration</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>CSE-301</td>
+                        <td>Web Technologies</td>
+                        <td>6 Months</td>
+                        <td class="status-complete">Completed</td>
+                    </tr>
+                    <tr>
+                        <td>CSE-305</td>
+                        <td>Full Stack Development with .NET</td>
+                        <td>8 Months</td>
+                        <td class="status-progress">In Progress</td>
+                    </tr>
+                    <tr>
+                        <td>CSE-310</td>
+                        <td>Database Management Systems</td>
+                        <td>5 Months</td>
+                        <td class="status-complete">Completed</td>
+                    </tr>
+                    <tr>
+                        <td>CSE-318</td>
+                        <td>Frontend Development with Angular</td>
+                        <td>4 Months</td>
+                        <td class="status-progress">In Progress</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ================= COLOR VALUES SHOWCASE ================= -->
+        <section class="card" id="colors">
+            <h2 class="section-title">Color Values Demonstrated</h2>
+            <p class="color-intro">
+                Each swatch below uses a different CSS color format. The format name is written
+                inside the swatch so you can compare how every notation looks on screen.
+            </p>
+            <div class="palette">
+                <div class="swatch swatch-name">
+                    <span class="swatch-label">Color Name</span>
+                    <code>background-color: teal;</code>
+                </div>
+                <div class="swatch swatch-hex">
+                    <span class="swatch-label">HEX</span>
+                    <code>#7c3aed</code>
+                </div>
+                <div class="swatch swatch-rgb">
+                    <span class="swatch-label">RGB</span>
+                    <code>rgb(14, 165, 233)</code>
+                </div>
+                <div class="swatch swatch-rgba">
+                    <span class="swatch-label">RGBA</span>
+                    <code>rgba(239, 68, 68, 0.75)</code>
+                </div>
+                <div class="swatch swatch-hsl">
+                    <span class="swatch-label">HSL</span>
+                    <code>hsl(142, 72%, 29%)</code>
+                </div>
+                <div class="swatch swatch-hsla">
+                    <span class="swatch-label">HSLA</span>
+                    <code>hsla(43, 96%, 56%, 0.85)</code>
+                </div>
+            </div>
+
+            <h3 class="sub-heading">CSS Text Properties Used On This Page</h3>
+            <ul class="property-list">
+                <li><code>color</code> &ndash; text color of headings, paragraphs and links</li>
+                <li><code>background-color</code> &ndash; page background, cards, header and swatches</li>
+                <li><code>font-family</code> &ndash; different font stacks for headings, body and code</li>
+                <li><code>font-size</code> &ndash; responsive sizes for titles, text and captions</li>
+                <li><code>font-weight</code> &ndash; bold headings, labels and normal body text</li>
+                <li><code>font-style</code> &ndash; italic tagline, quote and captions</li>
+                <li><code>text-align</code> &ndash; centered header, left-aligned sections, right-aligned numbers</li>
+                <li><code>text-decoration</code> &ndash; underlined links and line-through for old fees</li>
+                <li><code>text-transform</code> &ndash; uppercase headings and capitalized names</li>
+                <li><code>letter-spacing</code> &ndash; spaced-out eyebrow text and section labels</li>
+                <li><code>word-spacing</code> &ndash; wider word spacing in the tagline and quote</li>
+                <li><code>text-shadow</code> &ndash; soft shadow behind the student name</li>
+            </ul>
+        </section>
+
+        <!-- ================= CONTACT INFORMATION ================= -->
+        <section class="card" id="contact">
+            <h2 class="section-title">Contact Information</h2>
+            <ul class="contact-list">
+                <li>
+                    <span class="contact-label">Email</span>
+                    <a href="mailto:ananya.sharma@example.com">ananya.sharma@example.com</a>
+                </li>
+                <li>
+                    <span class="contact-label">Phone</span>
+                    <a href="tel:+919876543210">+91 98765 43210</a>
+                </li>
+                <li>
+                    <span class="contact-label">Location</span>
+                    <span>Hyderabad, Telangana, India</span>
+                </li>
+                <li>
+                    <span class="contact-label">Portfolio</span>
+                    <a href="https://github.com/" target="_blank" rel="noopener">github.com/ananya-sharma</a>
+                </li>
+                <li>
+                    <span class="contact-label">Old Fee</span>
+                    <span class="old-fee">&#8377;18,000</span>
+                    <span class="new-fee">&#8377;12,000</span>
+                </li>
+            </ul>
+            <p class="contact-note">
+                Feel free to reach out for project collaboration, internships or study groups.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="profile-footer">
+        <p>&copy; 2026 Ananya Sharma &nbsp;|&nbsp; Day 02 - CSS Text Properties &amp; Color Values</p>
+        <p class="footer-links">
+            <a href="task-2-css-selectors.html">Next: Task 2 - CSS Selectors &rarr;</a>
+        </p>
+    </footer>
+
+</body>
+
+</html>

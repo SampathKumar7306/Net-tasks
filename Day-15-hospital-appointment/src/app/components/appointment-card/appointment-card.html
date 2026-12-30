@@ -1,0 +1,73 @@
+<article
+  class="card appointment-card border-0 shadow-sm h-100"
+  [ngClass]="{
+    'card-confirmed': appointment.status === 'Confirmed',
+    'card-cancelled': appointment.status === 'Cancelled'
+  }"
+>
+  <div class="card-body p-3 p-md-4">
+    <!-- Identifier and status -->
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="badge rounded-pill bg-light text-secondary border">Appointment ID #{{ appointment.id }}</span>
+        <span
+          class="badge rounded-pill"
+          [ngClass]="{
+            'text-bg-success': appointment.status === 'Confirmed',
+            'text-bg-danger': appointment.status === 'Cancelled'
+          }"
+        >
+          {{ appointment.status }}
+        </span>
+      </div>
+      <span class="appointment-slot text-end">
+        <span class="d-block fw-semibold">{{ appointment.appointmentDate }}</span>
+        <span class="d-block small text-secondary">{{ appointment.appointmentTime }}</span>
+      </span>
+    </div>
+
+    <!-- Patient -->
+    <h3 class="h5 fw-bold mb-1">{{ appointment.patientName }}</h3>
+    <p class="text-secondary small mb-3">{{ appointment.age }} years &middot; {{ appointment.gender }}</p>
+
+    <!-- Appointment details -->
+    <div class="row g-2 small mb-3">
+      <div class="col-sm-6">
+        <span class="detail-label">Doctor</span>
+        <span class="detail-value">{{ appointment.doctorName }}</span>
+      </div>
+      <div class="col-sm-6">
+        <span class="detail-label">Department</span>
+        <span class="detail-value">{{ appointment.department }}</span>
+      </div>
+      <div class="col-sm-6">
+        <span class="detail-label">Appointment Date</span>
+        <span class="detail-value">{{ appointment.appointmentDate }}</span>
+      </div>
+      <div class="col-sm-6">
+        <span class="detail-label">Appointment Time</span>
+        <span class="detail-value">{{ appointment.appointmentTime }}</span>
+      </div>
+    </div>
+
+    <div class="reason-box rounded-3 px-3 py-2 small mb-3">
+      <span class="detail-label">Reason for Visit</span>
+      <span class="d-block text-dark">{{ appointment.reason }}</span>
+    </div>
+
+    <!-- Contact and cancel action -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span class="small text-secondary contact-line" [title]="appointment.email + ' / ' + appointment.phone">
+        {{ appointment.email }} &middot; {{ appointment.phone }}
+      </span>
+      <button
+        type="button"
+        class="btn btn-sm btn-outline-danger"
+        [disabled]="appointment.status === 'Cancelled'"
+        (click)="onCancelClick()"
+      >
+        {{ appointment.status === 'Cancelled' ? 'Appointment Cancelled' : 'Cancel Appointment' }}
+      </button>
+    </div>
+  </div>
+</article>

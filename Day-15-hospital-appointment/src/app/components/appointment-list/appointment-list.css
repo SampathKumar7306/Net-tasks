@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+
+.input-group-text {
+  border-color: #cbd5e1;
+}
+
+.form-control,
+.form-select {
+  border-color: #cbd5e1;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+.alert {
+  border: 0;
+}

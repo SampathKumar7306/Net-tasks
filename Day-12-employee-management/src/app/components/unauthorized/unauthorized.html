@@ -1,0 +1,41 @@
+<section class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-9 col-lg-7">
+      <div class="card border-0 shadow-sm text-center overflow-hidden">
+        <div class="access-denied-header text-white py-4">
+          <div class="display-3">🔒</div>
+          <div class="fw-bold fs-5">403 &mdash; Access Denied</div>
+        </div>
+        <div class="card-body p-4 p-md-5">
+          <h1 class="h4 fw-bold mb-2">You are not authorized to view this page</h1>
+
+          <ng-container *ngIf="auth.currentUser() as user; else guestMessage">
+            <p class="text-muted mb-4">
+              Your account <span class="fw-semibold">{{ user.email }}</span> has the role
+              <span class="badge bg-secondary ms-1">{{ user.role }}</span>
+              <br />
+              This page requires a different role. Admin pages are restricted to
+              <strong>ADMIN</strong> users and the employee dashboard is restricted to
+              <strong>EMPLOYEE</strong> users.
+            </p>
+            <div class="d-flex flex-column flex-sm-row justify-content-center gap-2">
+              <a class="btn btn-primary fw-semibold" [routerLink]="auth.getHomeRoute()">
+                Go to My Dashboard
+              </a>
+              <button type="button" class="btn btn-outline-secondary" (click)="logout()">
+                Logout &amp; login with another account
+              </button>
+            </div>
+          </ng-container>
+
+          <ng-template #guestMessage>
+            <p class="text-muted mb-4">
+              You need to be logged in with the appropriate role to access this page.
+            </p>
+            <a class="btn btn-primary fw-semibold" routerLink="/login">Go to Login</a>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

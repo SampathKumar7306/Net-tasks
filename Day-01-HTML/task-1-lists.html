@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 1 - HTML Lists and Text Formatting</title>
+</head>
+
+<body bgcolor="#fffaf0" text="#1f2937" link="#1d4ed8" vlink="#6d28d9">
+
+    <!-- Scrolling announcement using the HTML-only <marquee> tag -->
+    <marquee behavior="scroll" direction="left" scrollamount="5">
+        <font color="#b45309" face="Verdana" size="3">
+            <b>Admissions Open 2026-27</b> &nbsp;|&nbsp; Full Stack .NET Batch starts on 05-01-2027
+            &nbsp;|&nbsp; Learn HTML, CSS, JavaScript, C# and ASP.NET Core
+        </font>
+    </marquee>
+
+    <!-- Main heading centered using the HTML align attribute only (no CSS) -->
+    <h1 align="center">
+        <font color="#0b3d91" face="Georgia" size="6">HTML Lists &amp; Text Formatting</font>
+    </h1>
+
+    <p align="center">
+        <font color="#4b5563" face="Verdana" size="3">
+            <i>Day 01 - Task 1</i> &nbsp;|&nbsp; <b>Built with HTML only - no CSS is used on this page.</b>
+        </font>
+    </p>
+
+    <p align="center">
+        <font face="Verdana" size="2">
+            <a href="task-1-lists.html">Task 1: Lists</a> &nbsp;|&nbsp;
+            <a href="task-2-table.html">Task 2: Table</a> &nbsp;|&nbsp;
+            <a href="task-3-registration-form.html">Task 3: Registration Form</a> &nbsp;|&nbsp;
+            <a href="task-4-multimedia.html">Task 4: Multimedia Gallery</a>
+        </font>
+    </p>
+
+    <hr color="#d97706" size="3">
+
+    <!-- Centered content panel created with HTML table attributes only -->
+    <table align="center" width="88%" border="0" cellpadding="18" cellspacing="0" bgcolor="#ffffff">
+        <tr>
+            <td>
+
+                <!-- ============================================================ -->
+                <!-- 1. ORDERED LIST                                              -->
+                <!-- ============================================================ -->
+                <h2 align="center">
+                    <font color="#1d4ed8" face="Georgia" size="5">1. Ordered List &lt;ol&gt;</font>
+                </h2>
+                <p align="center">
+                    <font face="Verdana" size="2" color="#4b5563">
+                        <i>Steps to build and publish a website - the order matters!</i>
+                    </font>
+                </p>
+
+                <ol type="1">
+                    <li><b>Plan</b> the website - decide the purpose, audience and content.</li>
+                    <li><b>Design</b> the layout and prepare a simple wireframe.</li>
+                    <li><b>Structure</b> the page using HTML elements and semantic tags.</li>
+                    <li><b>Style</b> the page using CSS (colors, fonts, Flexbox, Grid).</li>
+                    <li><b>Add interactivity</b> with JavaScript (events, validation, DOM).</li>
+                    <li><b>Test</b> the website on different browsers and screen sizes.</li>
+                    <li><b>Deploy</b> the website and maintain it regularly.</li>
+                </ol>
+
+                <p>
+                    <font face="Verdana" size="2" color="#4b5563">
+                        The same list can use different numbering styles with the <code>type</code> attribute:
+                    </font>
+                </p>
+
+                <ol type="A">
+                    <li>Master HTML5 and CSS3 fundamentals</li>
+                    <li>Learn JavaScript (ES6+) and DOM manipulation</li>
+                    <li>Build projects with C# and ASP.NET Core</li>
+                    <li>Practice Data Structures and Algorithms</li>
+                </ol>
+
+                <hr>
+
+                <!-- ============================================================ -->
+                <!-- 2. UNORDERED LIST                                            -->
+                <!-- ============================================================ -->
+                <h2 align="center">
+                    <font color="#047857" face="Georgia" size="5">2. Unordered List &lt;ul&gt;</font>
+                </h2>
+                <p align="center">
+                    <font face="Verdana" size="2" color="#4b5563">
+                        <i>Web technologies I am learning in the Full Stack .NET course.</i>
+                    </font>
+                </p>
+
+                <ul type="disc">
+                    <li><b>HTML5</b> - page structure and semantic elements</li>
+                    <li><b>CSS3</b> - Flexbox, Grid, animations and responsive design</li>
+                    <li><b>JavaScript</b> - dynamic behaviour and form validation</li>
+                    <li><b>Angular</b> - component-based frontend framework</li>
+                    <li><b>C# &amp; .NET</b> - object-oriented backend programming</li>
+                    <li><b>ASP.NET Core</b> - building web applications and REST APIs</li>
+                    <li><b>SQL Server</b> - storing and querying relational data</li>
+                </ul>
+
+                <p>
+                    <font face="Verdana" size="2" color="#4b5563">
+                        A second unordered list using square markers (<code>type="square"</code>) for my daily study routine:
+                    </font>
+                </p>
+
+                <ul type="square">
+                    <li>Revise yesterday's class notes - <mark>30 minutes</mark></li>
+                    <li>Practice HTML / CSS coding exercises - <mark>1 hour</mark></li>
+                    <li>Solve two programming problems in C# - <mark>45 minutes</mark></li>
+                    <li>Work on my mini project - <mark>1 hour</mark></li>
+                </ul>
+
+                <hr>
+
+                <!-- ============================================================ -->
+                <!-- 3. DESCRIPTION LIST                                          -->
+                <!-- ============================================================ -->
+                <h2 align="center">
+                    <font color="#7c3aed" face="Georgia" size="5">3. Description List &lt;dl&gt;, &lt;dt&gt;, &lt;dd&gt;</font>
+                </h2>
+                <p align="center">
+                    <font face="Verdana" size="2" color="#4b5563">
+                        <i>Key terms from the Full Stack .NET course with their meanings.</i>
+                    </font>
+                </p>
+
+                <dl>
+                    <dt><b><font color="#1d4ed8" face="Verdana">HTML</font></b></dt>
+                    <dd>
+                        <b>HyperText Markup Language</b> is the standard language used to create the
+                        <u>structure and content</u> of web pages using elements and tags.
+                    </dd>
+
+                    <dt><b><font color="#1d4ed8" face="Verdana">CSS</font></b></dt>
+                    <dd>
+                        <b>Cascading Style Sheets</b> is used to control the <i>presentation</i> of a web page -
+                        colors, fonts, spacing, layout and responsive design.
+                    </dd>
+
+                    <dt><b><font color="#1d4ed8" face="Verdana">JavaScript</font></b></dt>
+                    <dd>
+                        A <i>high-level programming language</i> that makes web pages interactive and dynamic
+                        (for example: form validation, sliders and fetching data from APIs).
+                    </dd>
+
+                    <dt><b><font color="#1d4ed8" face="Verdana">C# and .NET</font></b></dt>
+                    <dd>
+                        C# is a modern object-oriented language developed by Microsoft. It runs on the
+                        <b>.NET platform</b> and is widely used to build web, desktop and cloud applications.
+                    </dd>
+
+                    <dt><b><font color="#1d4ed8" face="Verdana">SQL Server</font></b></dt>
+                    <dd>
+                        A <b>Relational Database Management System (RDBMS)</b> used to store data in tables
+                        and retrieve it using Structured Query Language (SQL).
+                    </dd>
+                </dl>
+
+                <hr>
+
+                <!-- ============================================================ -->
+                <!-- 4. NESTED LIST                                               -->
+                <!-- ============================================================ -->
+                <h2 align="center">
+                    <font color="#b45309" face="Georgia" size="5">4. Nested List</font>
+                </h2>
+                <p align="center">
+                    <font face="Verdana" size="2" color="#4b5563">
+                        <i>Full Stack .NET course roadmap - lists nested inside list items.</i>
+                    </font>
+                </p>
+
+                <ol type="I">
+                    <li>
+                        <b><font color="#0f766e" face="Verdana">Frontend Development</font></b>
+                        <ul type="disc">
+                            <li>HTML5
+                                <ul type="circle">
+                                    <li>Semantic tags (header, nav, main, section, footer)</li>
+                                    <li>Forms, tables, lists and multimedia</li>
+                                </ul>
+                            </li>
+                            <li>CSS3
+                                <ul type="circle">
+                                    <li>Selectors, colors and text properties</li>
+                                    <li>Flexbox and CSS Grid</li>
+                                    <li>Media queries and responsive design</li>
+                                </ul>
+                            </li>
+                            <li>JavaScript
+                                <ul type="circle">
+                                    <li>Variables, functions and arrays</li>
+                                    <li>DOM manipulation and events</li>
+                                </ul>
+                            </li>
+                            <li>Angular
+                                <ul type="circle">
+                                    <li>Components and data binding</li>
+                                    <li>Services, routing and HTTP client</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <b><font color="#0f766e" face="Verdana">Backend Development</font></b>
+                        <ul type="disc">
+                            <li>C# Programming
+                                <ul type="circle">
+                                    <li>Classes, objects and inheritance</li>
+                                    <li>Interfaces, delegates and LINQ</li>
+                                </ul>
+                            </li>
+                            <li>ASP.NET Core
+                                <ul type="circle">
+                                    <li>MVC architecture</li>
+                                    <li>Web APIs and dependency injection</li>
+                                </ul>
+                            </li>
+                            <li>Entity Framework Core
+                                <ul type="circle">
+                                    <li>Code-first migrations</li>
+                                    <li>CRUD operations with LINQ</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <b><font color="#0f766e" face="Verdana">Database</font></b>
+                        <ul type="disc">
+                            <li>SQL Server
+                                <ul type="circle">
+                                    <li>Joins, sub-queries and views</li>
+                                    <li>Stored procedures and functions</li>
+                                </ul>
+                            </li>
+                            <li>MongoDB
+                                <ul type="circle">
+                                    <li>Collections and documents</li>
+                                    <li>Basic CRUD queries</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <b><font color="#0f766e" face="Verdana">Tools and Deployment</font></b>
+                        <ul type="disc">
+                            <li>Git and GitHub for version control</li>
+                            <li>Visual Studio and VS Code</li>
+                            <li>Postman for testing APIs</li>
+                            <li>Microsoft Azure for hosting</li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <hr>
+
+                <!-- ============================================================ -->
+                <!-- 5. TEXT FORMATTING TAGS                                      -->
+                <!-- ============================================================ -->
+                <h2 align="center">
+                    <font color="#be123c" face="Georgia" size="5">5. Text Formatting Tags</font>
+                </h2>
+                <p align="center">
+                    <font face="Verdana" size="2" color="#4b5563">
+                        <i>Each row shows the HTML tag on the left and its output on the right.</i>
+                    </font>
+                </p>
+
+                <table align="center" width="92%" border="1" cellpadding="8" cellspacing="0" bordercolor="#cbd5e1">
+                    <tr bgcolor="#fef3c7">
+                        <th width="30%"><font face="Verdana" color="#92400e">HTML Tag</font></th>
+                        <th width="70%"><font face="Verdana" color="#92400e">Output / Example</font></th>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;b&gt; ... &lt;/b&gt;</code></td>
+                        <td>This text is <b>bold</b> using the &lt;b&gt; tag.</td>
+                    </tr>
+                    <tr bgcolor="#f8fafc">
+                        <td><code>&lt;strong&gt; ... &lt;/strong&gt;</code></td>
+                        <td><strong>Important:</strong> The registration form must be submitted before the deadline.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;i&gt; ... &lt;/i&gt;</code></td>
+                        <td>This text is <i>italic</i> using the &lt;i&gt; tag.</td>
+                    </tr>
+                    <tr bgcolor="#f8fafc">
+                        <td><code>&lt;em&gt; ... &lt;/em&gt;</code></td>
+                        <td>Please <em>submit your assignment on time</em> - emphasized text is read with stress.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;u&gt; ... &lt;/u&gt;</code></td>
+                        <td>This sentence has an <u>underlined word</u> for attention.</td>
+                    </tr>
+                    <tr bgcolor="#f8fafc">
+                        <td><code>&lt;mark&gt; ... &lt;/mark&gt;</code></td>
+                        <td>The next class test is on <mark>Monday, 07-12-2026</mark> - highlighted text.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;small&gt; ... &lt;/small&gt;</code></td>
+                        <td>This line is written in <small>small text</small> using the &lt;small&gt; tag.</td>
+                    </tr>
+                    <tr bgcolor="#f8fafc">
+                        <td><code>&lt;big&gt; ... &lt;/big&gt;</code></td>
+                        <td>This line is written in <big>big text</big> using the &lt;big&gt; tag.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;sub&gt; ... &lt;/sub&gt;</code></td>
+                        <td>
+                            Water is <b>H<sub>2</sub>O</b> and carbon dioxide is <b>CO<sub>2</sub></b>.<br>
+                            Subscript is also used for chemical formulas.
+                        </td>
+                    </tr>
+                    <tr bgcolor="#f8fafc">
+                        <td><code>&lt;sup&gt; ... &lt;/sup&gt;</code></td>
+                        <td>
+                            (a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup><br>
+                            I completed my <b>10<sup>th</sup></b> standard in 2022.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;del&gt; ... &lt;/del&gt;</code></td>
+                        <td>Course fee: <del>Rs. 25,000</del> (old fee is deleted from the page).</td>
+                    </tr>
+                    <tr bgcolor="#f8fafc">
+                        <td><code>&lt;ins&gt; ... &lt;/ins&gt;</code></td>
+                        <td>Course fee: <ins>Rs. 19,999</ins> (new fee is inserted into the page).</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;s&gt; ... &lt;/s&gt; / &lt;strike&gt;</code></td>
+                        <td>Offer valid till <s>Sunday</s> <strike>Monday</strike> - extended to <b>Tuesday</b>.</td>
+                    </tr>
+                    <tr bgcolor="#f8fafc">
+                        <td><code>&lt;abbr&gt; ... &lt;/abbr&gt;</code></td>
+                        <td><abbr title="HyperText Markup Language">HTML</abbr> and <abbr title="Cascading Style Sheets">CSS</abbr> (hover to see the full form).</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;code&gt; ... &lt;/code&gt;</code></td>
+                        <td>In C#, the entry point of a program is written as <code>static void Main()</code>.</td>
+                    </tr>
+                    <tr bgcolor="#f8fafc">
+                        <td><code>&lt;kbd&gt; ... &lt;/kbd&gt;</code></td>
+                        <td>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save the file and <kbd>F5</kbd> to run the project.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;blockquote&gt;</code> / <code>&lt;q&gt;</code></td>
+                        <td>
+                            <blockquote>
+                                <i>"First, solve the problem. Then, write the code."</i> - John Johnson
+                            </blockquote>
+                            My teacher always says, <q>Practice makes a developer perfect.</q>
+                        </td>
+                    </tr>
+                    <tr bgcolor="#f8fafc">
+                        <td><code>&lt;br&gt;</code> and <code>&lt;hr&gt;</code></td>
+                        <td>
+                            Line 1: HTML<br>
+                            Line 2: written after a &lt;br&gt; line break.
+                            <hr>
+                            The line above is an &lt;hr&gt; horizontal rule.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;font&gt;</code>, <code>&lt;center&gt;</code>, <code>&lt;big&gt;</code></td>
+                        <td>
+                            <center>
+                                <font color="#be123c" face="Georgia" size="5"><b>This heading is centered and colored using HTML only!</b></font>
+                            </center>
+                        </td>
+                    </tr>
+                    <tr bgcolor="#f8fafc">
+                        <td><code>&lt;marquee&gt; ... &lt;/marquee&gt;</code></td>
+                        <td>
+                            <marquee behavior="alternate" direction="right" scrollamount="4">
+                                <font color="#047857" face="Verdana" size="3"><b>&laquo; Welcome to HTML Lists &amp; Text Formatting &raquo;</b></font>
+                            </marquee>
+                        </td>
+                    </tr>
+                </table>
+
+                <br>
+
+                <p align="center">
+                    <font face="Verdana" size="2" color="#4b5563">
+                        <small>Tip:</small> Use <b>&lt;strong&gt;</b> for important text, <b>&lt;em&gt;</b> for emphasis
+                        and <b>&lt;mark&gt;</b> for highlighted text. <br>
+                        Formatting tags change how text <i>looks</i>, while semantic tags explain what the text <u>means</u>.
+                    </font>
+                </p>
+
+            </td>
+        </tr>
+    </table>
+
+    <br>
+
+    <hr color="#d97706" size="3">
+
+    <p align="center">
+        <font face="Verdana" size="2" color="#6b7280">
+            &copy; 2026 Full Stack .NET Training &nbsp;|&nbsp; Day 01 - Task 1: Lists and Text Formatting
+        </font>
+    </p>
+
+</body>
+
+</html>

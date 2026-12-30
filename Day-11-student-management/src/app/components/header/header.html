@@ -1,0 +1,78 @@
+<header class="site-header">
+  <nav class="navbar navbar-expand-xl" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand brand" routerLink="/home" (click)="closeMenu()">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10 12 5 2 10l10 5 10-5Z" />
+            <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">{{ appName }}</span>
+          <span class="brand-tagline">{{ tagline }}</span>
+        </span>
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        aria-controls="primaryNav"
+        [attr.aria-expanded]="menuOpen()"
+        aria-label="Toggle navigation"
+        (click)="toggleMenu()"
+      >
+        <span class="toggler-bar"></span>
+        <span class="toggler-bar"></span>
+        <span class="toggler-bar"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="primaryNav" [class.show]="menuOpen()">
+        <ul class="navbar-nav ms-auto align-items-xl-center">
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="/home"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="exactMatch"
+              (click)="closeMenu()"
+            >Home</a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="/about"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="exactMatch"
+              (click)="closeMenu()"
+            >About</a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="/students"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="exactMatch"
+              (click)="closeMenu()"
+            >Students</a>
+          </li>
+        </ul>
+
+        <div class="dept-links" aria-label="Filter students by department">
+          <span class="dept-label">Departments</span>
+          @for (dept of departments; track dept.code) {
+            <a
+              class="dept-link"
+              [routerLink]="['/students']"
+              [queryParams]="{ department: dept.code }"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="exactQueryMatch"
+              [attr.aria-label]="'Show ' + dept.code + ' students'"
+              (click)="closeMenu()"
+            >{{ dept.code }}</a>
+          }
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>

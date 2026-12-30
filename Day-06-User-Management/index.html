@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="User Management Dashboard that fetches and displays users from the DummyJSON API with search, filters, sorting and pagination.">
+    <title>User Management Dashboard | DummyJSON</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- ================= TOP BAR ================= -->
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div class="brand">
+                    <div class="brand-logo" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="brand-eyebrow">Admin Panel</p>
+                        <h1>User Management Dashboard</h1>
+                    </div>
+                </div>
+
+                <div class="topbar-actions">
+                    <span class="last-updated" id="lastUpdated">Not loaded yet</span>
+                    <button type="button" class="btn btn-refresh" id="refreshBtn">
+                        <svg class="refresh-icon" viewBox="0 0 24 24" width="17" height="17" fill="none"
+                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <polyline points="23 4 23 10 17 10"></polyline>
+                            <polyline points="1 20 1 14 7 14"></polyline>
+                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                        </svg>
+                        <span>Refresh</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+
+            <!-- ================= STATISTICS ================= -->
+            <section class="stats-grid" aria-label="User statistics">
+                <article class="stat-card stat-total">
+                    <div class="stat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-body">
+                        <p class="stat-label">Total Users</p>
+                        <p class="stat-value" id="totalUsersCount">--</p>
+                        <p class="stat-note">All users in the directory</p>
+                    </div>
+                </article>
+
+                <article class="stat-card stat-male">
+                    <div class="stat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="10" cy="14" r="5"></circle>
+                            <line x1="19" y1="5" x2="13.6" y2="10.4"></line>
+                            <polyline points="15 5 19 5 19 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-body">
+                        <p class="stat-label">Male Users</p>
+                        <p class="stat-value" id="maleUsersCount">--</p>
+                        <p class="stat-note" id="malePercent">-- of total</p>
+                    </div>
+                </article>
+
+                <article class="stat-card stat-female">
+                    <div class="stat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="8" r="5"></circle>
+                            <line x1="12" y1="13" x2="12" y2="22"></line>
+                            <line x1="8" y1="18" x2="16" y2="18"></line>
+                        </svg>
+                    </div>
+                    <div class="stat-body">
+                        <p class="stat-label">Female Users</p>
+                        <p class="stat-value" id="femaleUsersCount">--</p>
+                        <p class="stat-note" id="femalePercent">-- of total</p>
+                    </div>
+                </article>
+
+                <article class="stat-card stat-dept">
+                    <div class="stat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                        </svg>
+                    </div>
+                    <div class="stat-body">
+                        <p class="stat-label">Departments</p>
+                        <p class="stat-value" id="departmentCount">--</p>
+                        <p class="stat-note">Company departments</p>
+                    </div>
+                </article>
+            </section>
+
+            <!-- ================= DEPARTMENT BREAKDOWN ================= -->
+            <section class="panel department-panel" aria-labelledby="departmentHeading">
+                <div class="panel-head">
+                    <div>
+                        <h2 id="departmentHeading">Department-wise User Count</h2>
+                        <p>How all users are distributed across company departments.</p>
+                    </div>
+                </div>
+                <div class="department-list" id="departmentBreakdown">
+                    <p class="muted-text">Department statistics will appear after users are loaded.</p>
+                </div>
+            </section>
+
+            <!-- ================= SEARCH / FILTER / SORT ================= -->
+            <section class="panel controls-panel" aria-labelledby="controlsHeading">
+                <div class="panel-head">
+                    <div>
+                        <h2 id="controlsHeading">Search, Filter &amp; Sort</h2>
+                        <p>Search by first name or last name, narrow down users and change their order.</p>
+                    </div>
+                </div>
+
+                <div class="controls-grid">
+                    <div class="control control-search">
+                        <label for="searchInput">Search Users</label>
+                        <div class="input-wrap">
+                            <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="search" id="searchInput" placeholder="Search by first name or last name..."
+                                autocomplete="off" aria-label="Search users by first name or last name">
+                            <button type="button" class="clear-input" id="clearSearchBtn" aria-label="Clear search"
+                                hidden>&times;</button>
+                        </div>
+                    </div>
+
+                    <div class="control">
+                        <label for="genderFilter">Gender</label>
+                        <select id="genderFilter">
+                            <option value="">All Genders</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="control">
+                        <label for="ageFilter">Age</label>
+                        <select id="ageFilter">
+                            <option value="">All Ages</option>
+                            <option value="above30">Above 30 (&gt; 30)</option>
+                            <option value="below30">Below 30 (&lt; 30)</option>
+                        </select>
+                    </div>
+
+                    <div class="control">
+                        <label for="departmentFilter">Company Department</label>
+                        <select id="departmentFilter">
+                            <option value="">All Departments</option>
+                        </select>
+                    </div>
+
+                    <div class="control">
+                        <label for="sortSelect">Sort By</label>
+                        <select id="sortSelect">
+                            <option value="">Default (API Order)</option>
+                            <option value="name-asc">First Name (A&ndash;Z)</option>
+                            <option value="name-desc">First Name (Z&ndash;A)</option>
+                            <option value="age-asc">Age (Ascending)</option>
+                            <option value="age-desc">Age (Descending)</option>
+                        </select>
+                    </div>
+
+                    <div class="control control-action">
+                        <span class="control-label-spacer" aria-hidden="true">Reset</span>
+                        <button type="button" class="btn btn-ghost" id="clearFiltersBtn" disabled>
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                            <span>Clear Filters</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= RESULTS HEADER ================= -->
+            <div class="results-head">
+                <div class="results-title">
+                    <h2>Users Directory</h2>
+                    <p id="resultsSummary" aria-live="polite">Loading users...</p>
+                </div>
+                <div class="active-filters" id="activeFilters" aria-label="Active filters"></div>
+            </div>
+
+            <!-- ================= ERROR ================= -->
+            <div class="alert alert-error" id="errorBanner" role="alert" hidden>
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <div class="alert-content">
+                    <h3>Unable to load users</h3>
+                    <p id="errorMessage">Something went wrong while fetching data from the API.</p>
+                </div>
+                <button type="button" class="btn btn-error" id="retryBtn">Try Again</button>
+            </div>
+
+            <!-- ================= LOADING ================= -->
+            <div class="loading-state" id="loadingState" role="status" aria-live="polite" hidden>
+                <div class="spinner" aria-hidden="true"></div>
+                <p class="loading-title">Loading users...</p>
+                <p class="loading-subtitle">Fetching data from the DummyJSON API. Please wait a moment.</p>
+            </div>
+
+            <!-- ================= USER CARDS ================= -->
+            <section class="users-grid" id="usersContainer" aria-label="Users list" aria-live="polite"></section>
+
+            <!-- ================= EMPTY STATE ================= -->
+            <div class="empty-state" id="emptyState" hidden>
+                <div class="empty-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        <line x1="8" y1="11" x2="14" y2="11"></line>
+                    </svg>
+                </div>
+                <h3>No users found</h3>
+                <p id="emptyMessage">No users match your current search and filter criteria.</p>
+                <button type="button" class="btn btn-primary" id="emptyClearBtn">Clear All Filters</button>
+            </div>
+
+            <!-- ================= PAGINATION ================= -->
+            <nav class="pagination" id="pagination" aria-label="Pagination" hidden>
+                <button type="button" class="btn btn-page" id="prevBtn">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                    Previous
+                </button>
+                <div class="page-info">
+                    <span class="page-number" id="pageInfo">Page 1 of 1</span>
+                    <span class="page-range" id="pageRange"></span>
+                </div>
+                <button type="button" class="btn btn-page" id="nextBtn">
+                    Next
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </nav>
+
+        </main>
+
+        <footer class="app-footer">
+            <p>User Management Dashboard &nbsp;&bull;&nbsp; Data source:
+                <a href="https://dummyjson.com/users" target="_blank" rel="noopener">DummyJSON Users API</a>
+            </p>
+            <p class="footer-note">Built with HTML, CSS and vanilla JavaScript (Fetch API + DOM manipulation).</p>
+        </footer>
+    </div>
+
+    <!-- ================= USER DETAILS MODAL ================= -->
+    <div class="modal" id="userModal" role="dialog" aria-modal="true" aria-labelledby="modalUserName" hidden>
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-dialog" role="document">
+            <div class="modal-header" id="modalHeader"></div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-close-modal>Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TOAST ================= -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

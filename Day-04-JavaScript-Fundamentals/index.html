@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Day 04 - JavaScript Fundamentals: Student Information Management Application demonstrating tokens, variables, hoisting, data types and array methods.">
+  <title>Student Information Management | Day 04 - JavaScript Fundamentals</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ================= HERO / HEADER ================= -->
+  <header class="hero">
+    <nav class="top-nav container" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Student Information Management home">
+        <span class="brand-mark" aria-hidden="true">JS</span>
+        <span class="brand-text">StudentInfo<small>Day 04 · JavaScript Fundamentals</small></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#tokens">Tokens</a></li>
+        <li><a href="#variables">Variables</a></li>
+        <li><a href="#hoisting">Hoisting</a></li>
+        <li><a href="#data-types">Data Types</a></li>
+        <li><a href="#arrays">Arrays</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-content container">
+      <div class="hero-copy">
+        <p class="eyebrow">Day 04 · Vanilla JavaScript · No frameworks</p>
+        <h1>Student Information <span class="gradient-text">Management Application</span></h1>
+        <p class="lead">
+          A single external <code>script.js</code> file demonstrates the building blocks of JavaScript &mdash;
+          tokens, <code>var</code>/<code>let</code>/<code>const</code>, hoisting, data types and 16 array
+          methods &mdash; using a real-time student roster. Every result is printed with <code>console.log()</code>.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#console-guide">How to view the output</a>
+          <a class="btn btn-ghost" href="#arrays">See all 16 array methods</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Application summary">
+        <div class="hero-card-head">
+          <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+          <span class="hero-card-title">script.js &mdash; runs on page load</span>
+        </div>
+        <pre class="hero-code" aria-label="Sample console output"><code>&gt; SECTION 3 : HOISTING
+[3.1] var hoisting:
+  Value BEFORE declaration: undefined
+  Value AFTER declaration : Aarav Sharma
+[3.2] let hoisting (TDZ):
+  ReferenceError: Cannot access
+  'hoistedStudentBranch' before initialization
+[3.3] const hoisting (TDZ):
+  ReferenceError: Cannot access
+  'hoistedStudentId' before initialization
+
+&gt; ALL SECTIONS EXECUTED SUCCESSFULLY</code></pre>
+        <div class="hero-card-foot">
+          <span><strong>5</strong> sections</span>
+          <span><strong>16</strong> array methods</span>
+          <span><strong>8</strong> data types</span>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= CONSOLE GUIDE ================= -->
+    <section class="console-guide container" id="console-guide" aria-labelledby="console-guide-title">
+      <div class="guide-heading">
+        <h2 id="console-guide-title">Where do I see the output?</h2>
+        <p>The page itself is the presentation layer. All JavaScript results are logged to the browser console.</p>
+      </div>
+      <ol class="guide-steps">
+        <li>
+          <span class="step-number">1</span>
+          <h3>Open the page</h3>
+          <p>Double-click <code>index.html</code> to open it in Chrome, Edge or Firefox. <code>script.js</code> runs
+            automatically and logs every section in order.</p>
+        </li>
+        <li>
+          <span class="step-number">2</span>
+          <h3>Open Developer Tools</h3>
+          <p>Press <kbd>F12</kbd> (or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>J</kbd>) and switch to the
+            <strong>Console</strong> tab. Refresh with <kbd>F5</kbd> to see the full output from the top.</p>
+        </li>
+        <li>
+          <span class="step-number">3</span>
+          <h3>Prefer Node.js?</h3>
+          <p>The script uses no DOM APIs, so you can also run <code>node script.js</code> inside this folder. The
+            output is identical (arrays and objects may look slightly different between browsers and Node).</p>
+        </li>
+      </ol>
+      <p class="tip"><strong>Tip:</strong> The <code>let</code> and <code>const</code> hoisting errors are caught with
+        <code>try&hellip;catch</code>, so they are printed as normal log lines instead of stopping the script.</p>
+    </section>
+
+    <!-- ================= SECTION 1 : TOKENS ================= -->
+    <section class="section" id="tokens" aria-labelledby="tokens-title">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-number">01</span>
+          <div>
+            <h2 id="tokens-title">JavaScript Tokens</h2>
+            <p>Tokens are the smallest meaningful units of a program: identifiers, keywords, literals, operators,
+              separators and comments.</p>
+          </div>
+        </header>
+
+        <div class="card-grid three">
+          <article class="concept-card">
+            <span class="card-icon" aria-hidden="true">{ }</span>
+            <h3>Identifiers</h3>
+            <p>Names given to variables, functions and objects. They may start with a letter, <code>_</code> or
+              <code>$</code>, can contain digits afterwards and are case-sensitive.</p>
+            <ul class="token-list">
+              <li><code>studentName</code></li>
+              <li><code>_studentRollNo</code></li>
+              <li><code>$collegeName</code></li>
+              <li><code>totalMarks2026</code></li>
+            </ul>
+          </article>
+
+          <article class="concept-card">
+            <span class="card-icon" aria-hidden="true">&#9881;</span>
+            <h3>Keywords</h3>
+            <p>Reserved words with a fixed meaning that cannot be used as names.</p>
+            <ul class="token-list">
+              <li><code>let</code> <code>const</code> <code>var</code></li>
+              <li><code>function</code> <code>return</code></li>
+              <li><code>if</code> <code>else</code> <code>for</code></li>
+              <li><code>typeof</code> <code>new</code> <code>try</code> <code>catch</code></li>
+            </ul>
+          </article>
+
+          <article class="concept-card">
+            <span class="card-icon" aria-hidden="true">&#8220; &#8221;</span>
+            <h3>Literals</h3>
+            <p>Fixed values written directly in the source code.</p>
+            <ul class="token-list">
+              <li><code>101</code> &rarr; number literal</li>
+              <li><code>"Computer Science"</code> &rarr; string literal</li>
+              <li><code>`Roll No: ${studentRollNo}`</code> &rarr; template literal</li>
+              <li><code>true</code>, <code>null</code>, <code>9007199254740993n</code></li>
+            </ul>
+          </article>
+
+          <article class="concept-card">
+            <span class="card-icon" aria-hidden="true">&#43;&minus;</span>
+            <h3>Operators</h3>
+            <p>Symbols that combine or compare values.</p>
+            <ul class="token-list">
+              <li><strong>Arithmetic:</strong> <code>+ - * / % **</code></li>
+              <li><strong>Assignment:</strong> <code>= += -= *= /=</code></li>
+              <li><strong>Comparison:</strong> <code>== === != !== &gt; &lt; &gt;= &lt;=</code></li>
+              <li><strong>Logical / Unary:</strong> <code>&amp;&amp; || ! ++ -- typeof</code></li>
+              <li><strong>Ternary:</strong> <code>condition ? a : b</code></li>
+            </ul>
+          </article>
+
+          <article class="concept-card">
+            <span class="card-icon" aria-hidden="true">; , ( )</span>
+            <h3>Separators</h3>
+            <p>Punctuation that structures the code.</p>
+            <ul class="token-list">
+              <li><code>;</code> ends a statement</li>
+              <li><code>,</code> separates declarations and array items</li>
+              <li><code>()</code> groups expressions and parameter lists</li>
+              <li><code>{ }</code> blocks and objects, <code>[ ]</code> arrays and indexing</li>
+            </ul>
+          </article>
+
+          <article class="concept-card">
+            <span class="card-icon" aria-hidden="true">//</span>
+            <h3>Comments</h3>
+            <p>Notes for humans that the JavaScript engine ignores.</p>
+            <ul class="token-list">
+              <li><code>// single-line comment</code></li>
+              <li><code>/* multi-line<br>&nbsp;&nbsp;&nbsp;comment */</code></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 2 : VARIABLES ================= -->
+    <section class="section section-alt" id="variables" aria-labelledby="variables-title">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-number">02</span>
+          <div>
+            <h2 id="variables-title">Variables: <code>var</code>, <code>let</code> and <code>const</code></h2>
+            <p>Three ways to declare variables &mdash; each with different rules for scope, reassignment and
+              redeclaration.</p>
+          </div>
+        </header>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <caption>Comparison of variable declarations</caption>
+            <thead>
+              <tr>
+                <th scope="col">Keyword</th>
+                <th scope="col">Scope</th>
+                <th scope="col">Reassign?</th>
+                <th scope="col">Redeclare?</th>
+                <th scope="col">Must initialise?</th>
+                <th scope="col">Hoisting behaviour</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>var</code></th>
+                <td>Function scope</td>
+                <td><span class="pill yes">Yes</span></td>
+                <td><span class="pill yes">Yes</span></td>
+                <td>No</td>
+                <td>Hoisted and set to <code>undefined</code></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>let</code></th>
+                <td>Block scope</td>
+                <td><span class="pill yes">Yes</span></td>
+                <td><span class="pill no">No</span></td>
+                <td>No</td>
+                <td>Hoisted but in the Temporal Dead Zone</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>const</code></th>
+                <td>Block scope</td>
+                <td><span class="pill no">No</span></td>
+                <td><span class="pill no">No</span></td>
+                <td><span class="pill yes">Yes</span></td>
+                <td>Hoisted but in the Temporal Dead Zone</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card-grid three">
+          <article class="concept-card">
+            <h3><code>var</code> &mdash; function scoped</h3>
+            <pre class="code-block"><code>var studentCourse = "B.Tech CSE";
+studentCourse = "B.Tech AI &amp; ML";      // OK
+var studentCourse = "B.Tech Data Science"; // OK</code></pre>
+            <p>A <code>var</code> declared inside an <code>if</code> block is still visible outside that block, but
+              only inside the same function.</p>
+          </article>
+
+          <article class="concept-card">
+            <h3><code>let</code> &mdash; block scoped</h3>
+            <pre class="code-block"><code>let studentSemester = 4;
+studentSemester = 5;               // OK
+{
+  let studentSemester = 99;        // new variable
+}
+// studentSemester is still 5</code></pre>
+            <p>Redeclaring a <code>let</code> in the same scope throws a <code>SyntaxError</code>.</p>
+          </article>
+
+          <article class="concept-card">
+            <h3><code>const</code> &mdash; constant binding</h3>
+            <pre class="code-block"><code>const admissionFee = 45000;
+admissionFee = 50000;   // TypeError
+studentProfile.semester = 6; // OK: object
+                             // property mutation</code></pre>
+            <p>A <code>const</code> must be initialised when declared. It locks the binding, not the contents of an
+              object or array.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 3 : HOISTING ================= -->
+    <section class="section" id="hoisting" aria-labelledby="hoisting-title">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-number">03</span>
+          <div>
+            <h2 id="hoisting-title">Hoisting</h2>
+            <p>Hoisting is JavaScript&rsquo;s behaviour of moving declarations to the top of their scope before the
+              code runs. Each keyword is demonstrated in its own function in <code>script.js</code>.</p>
+          </div>
+        </header>
+
+        <div class="card-grid three">
+          <article class="concept-card hoist-card">
+            <div class="hoist-head">
+              <h3><code>var</code> hoisting</h3>
+              <span class="pill yes">No error</span>
+            </div>
+            <pre class="code-block"><code>function demo() {
+  console.log(hoistedStudentName);
+  // -&gt; undefined
+  var hoistedStudentName = "Aarav Sharma";
+  console.log(hoistedStudentName);
+  // -&gt; "Aarav Sharma"
+}</code></pre>
+            <p>The declaration is hoisted to the top of the function and automatically initialised with
+              <code>undefined</code>. Only the assignment stays on its original line.</p>
+          </article>
+
+          <article class="concept-card hoist-card">
+            <div class="hoist-head">
+              <h3><code>let</code> hoisting</h3>
+              <span class="pill warn">ReferenceError</span>
+            </div>
+            <pre class="code-block"><code>function demo() {
+  console.log(hoistedStudentBranch);
+  // ReferenceError: Cannot access
+  // 'hoistedStudentBranch' before
+  // initialization
+  let hoistedStudentBranch = "CSE";
+}</code></pre>
+            <p>The declaration is hoisted but stays uninitialised in the <strong>Temporal Dead Zone (TDZ)</strong>
+              until that line is reached. The script catches the error with <code>try&hellip;catch</code>.</p>
+          </article>
+
+          <article class="concept-card hoist-card">
+            <div class="hoist-head">
+              <h3><code>const</code> hoisting</h3>
+              <span class="pill warn">ReferenceError</span>
+            </div>
+            <pre class="code-block"><code>function demo() {
+  console.log(hoistedStudentId);
+  // ReferenceError: Cannot access
+  // 'hoistedStudentId' before
+  // initialization
+  const hoistedStudentId = "STU-2026-101";
+}</code></pre>
+            <p>Like <code>let</code>, a <code>const</code> is hoisted into the Temporal Dead Zone and throws a
+              <code>ReferenceError</code> if it is read before its declaration line.</p>
+          </article>
+        </div>
+
+        <p class="note"><strong>Bonus in the console:</strong> function declarations are hoisted together with their
+          body, so <code>greetStudent("Diya Patel")</code> can be called before the line that declares it.</p>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 4 : DATA TYPES ================= -->
+    <section class="section section-alt" id="data-types" aria-labelledby="data-types-title">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-number">04</span>
+          <div>
+            <h2 id="data-types-title">Data Types &amp; <code>typeof</code></h2>
+            <p>Eight data types demonstrated with student-related values. <code>typeof</code> returns a string that
+              describes the type of a value.</p>
+          </div>
+        </header>
+
+        <div class="table-wrap">
+          <table class="compare-table data-table">
+            <caption>Data types used in the Student Information Management Application</caption>
+            <thead>
+              <tr>
+                <th scope="col">Data type</th>
+                <th scope="col">Example variable</th>
+                <th scope="col">Example value</th>
+                <th scope="col"><code>typeof</code> result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Number</th>
+                <td><code>studentRollNumber</code>, <code>studentCgpa</code></td>
+                <td><code>101</code>, <code>8.75</code></td>
+                <td><span class="type-badge">"number"</span></td>
+              </tr>
+              <tr>
+                <th scope="row">String</th>
+                <td><code>studentFullName</code></td>
+                <td><code>"Aarav Sharma"</code></td>
+                <td><span class="type-badge">"string"</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Boolean</th>
+                <td><code>isEnrolled</code>, <code>hasBacklog</code></td>
+                <td><code>true</code>, <code>false</code></td>
+                <td><span class="type-badge">"boolean"</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Undefined</th>
+                <td><code>let scholarshipAmount;</code></td>
+                <td>declared but not assigned</td>
+                <td><span class="type-badge">"undefined"</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Null</th>
+                <td><code>hostelRoomNumber</code></td>
+                <td><code>null</code> (intentional &ldquo;no value&rdquo;)</td>
+                <td><span class="type-badge">"object"</span> <small>known quirk</small></td>
+              </tr>
+              <tr>
+                <th scope="row">BigInt</th>
+                <td><code>nationalScholarshipFund</code></td>
+                <td><code>123456789012345678901234567890n</code></td>
+                <td><span class="type-badge">"bigint"</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Symbol</th>
+                <td><code>studentIdSymbol</code></td>
+                <td><code>Symbol("studentId")</code> &mdash; always unique</td>
+                <td><span class="type-badge">"symbol"</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Object</th>
+                <td><code>studentRecord</code></td>
+                <td><code>{ rollNo: 101, name: "Aarav Sharma", &hellip; }</code></td>
+                <td><span class="type-badge">"object"</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="note"><strong>Remember:</strong> <code>typeof null</code> returns <code>"object"</code> for
+          historical reasons &mdash; use <code>value === null</code> to check for <code>null</code>. Arrays are special
+          objects too, so <code>Array.isArray()</code> is the right check for them.</p>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 5 : ARRAYS ================= -->
+    <section class="section" id="arrays" aria-labelledby="arrays-title">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-number">05</span>
+          <div>
+            <h2 id="arrays-title">Arrays &amp; Built-in Methods</h2>
+            <p>The roster below is the frozen <code>originalStudents</code> array used by <code>script.js</code>.
+              Mutating methods run on copies so the original 10 names are never changed.</p>
+          </div>
+        </header>
+
+        <div class="roster" aria-label="Original student roster">
+          <div class="roster-head">
+            <h3>Original roster <span class="count-badge">10 students</span></h3>
+            <code>Object.freeze([ &hellip; ])</code>
+          </div>
+          <ol class="roster-list">
+            <li><span>STU-101</span>Aarav Sharma</li>
+            <li><span>STU-102</span>Diya Patel</li>
+            <li><span>STU-103</span>Vivaan Reddy</li>
+            <li><span>STU-104</span>Ananya Iyer</li>
+            <li><span>STU-105</span>Arjun Nair</li>
+            <li><span>STU-106</span>Ishita Verma</li>
+            <li><span>STU-107</span>Kabir Singh</li>
+            <li><span>STU-108</span>Meera Joshi</li>
+            <li><span>STU-109</span>Rohan Gupta</li>
+            <li><span>STU-110</span>Saanvi Rao</li>
+          </ol>
+        </div>
+
+        <div class="legend" aria-label="Method type legend">
+          <span><i class="legend-dot mutate"></i> Mutates the array (run on a copy)</span>
+          <span><i class="legend-dot pure"></i> Returns a new value / array</span>
+          <span><i class="legend-dot iterate"></i> Runs a callback for each element</span>
+        </div>
+
+        <div class="method-grid">
+          <article class="method-card">
+            <header><code>push()</code><span class="tag mutate">Mutating</span></header>
+            <p>Adds one or more students to the <strong>end</strong> and returns the new length (<code>11</code>).</p>
+          </article>
+          <article class="method-card">
+            <header><code>pop()</code><span class="tag mutate">Mutating</span></header>
+            <p>Removes and returns the <strong>last</strong> student &mdash; <code>"Saanvi Rao"</code>.</p>
+          </article>
+          <article class="method-card">
+            <header><code>shift()</code><span class="tag mutate">Mutating</span></header>
+            <p>Removes and returns the <strong>first</strong> student &mdash; <code>"Aarav Sharma"</code>.</p>
+          </article>
+          <article class="method-card">
+            <header><code>unshift()</code><span class="tag mutate">Mutating</span></header>
+            <p>Adds <code>"Zoya Khan"</code> to the <strong>start</strong> and returns the new length.</p>
+          </article>
+          <article class="method-card">
+            <header><code>slice()</code><span class="tag pure">Non-mutating</span></header>
+            <p><code>slice(2, 5)</code> copies indices 2&ndash;4 into a new array; the roster is unchanged.</p>
+          </article>
+          <article class="method-card">
+            <header><code>splice()</code><span class="tag mutate">Mutating</span></header>
+            <p><code>splice(3, 2, &hellip;)</code> removes 2 students at index 3, inserts 2 new ones and returns the
+              removed names.</p>
+          </article>
+          <article class="method-card">
+            <header><code>indexOf()</code><span class="tag pure">Search</span></header>
+            <p>Returns the first index of a name (<code>"Meera Joshi"</code> &rarr; <code>7</code>) or
+              <code>-1</code> when not found.</p>
+          </article>
+          <article class="method-card">
+            <header><code>includes()</code><span class="tag pure">Search</span></header>
+            <p>Returns <code>true</code> when the exact name exists in the array, otherwise <code>false</code>.</p>
+          </article>
+          <article class="method-card">
+            <header><code>join()</code><span class="tag pure">Non-mutating</span></header>
+            <p>Joins all names into one string using a separator such as <code>" | "</code> or <code>", "</code>.</p>
+          </article>
+          <article class="method-card">
+            <header><code>concat()</code><span class="tag pure">Non-mutating</span></header>
+            <p>Merges the roster with <code>newAdmissions</code> into a new 13-element array.</p>
+          </article>
+          <article class="method-card">
+            <header><code>reverse()</code><span class="tag mutate">Mutating</span></header>
+            <p>Reverses the order of the array in place (demonstrated on a copy).</p>
+          </article>
+          <article class="method-card">
+            <header><code>sort()</code><span class="tag mutate">Mutating</span></header>
+            <p>Sorts in place: default A&rarr;Z, a custom comparator for Z&rarr;A, and
+              <code>(a, b) =&gt; a - b</code> for numbers.</p>
+          </article>
+          <article class="method-card">
+            <header><code>forEach()</code><span class="tag iterate">Iterating</span></header>
+            <p>Runs a callback once per student and returns <code>undefined</code> (prints the roll list).</p>
+          </article>
+          <article class="method-card">
+            <header><code>map()</code><span class="tag iterate">Iterating</span></header>
+            <p>Builds a new array of 10 ID-card objects with a student ID and generated email.</p>
+          </article>
+          <article class="method-card">
+            <header><code>filter()</code><span class="tag iterate">Iterating</span></header>
+            <p>Builds a new array with only the students who pass a test (e.g. names starting with
+              <code>"A"</code>).</p>
+          </article>
+          <article class="method-card">
+            <header><code>find()</code><span class="tag iterate">Iterating</span></header>
+            <p>Returns the first student who passes a test (e.g. <code>"Meera Joshi"</code>), or
+              <code>undefined</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SAMPLE OUTPUT ================= -->
+    <section class="section section-alt" id="sample-output" aria-labelledby="sample-output-title">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-number">&#9654;</span>
+          <div>
+            <h2 id="sample-output-title">Sample console output</h2>
+            <p>A short excerpt of the output produced by <code>script.js</code> (captured with
+              <code>node script.js</code>). Open the browser console to read all five sections in full.</p>
+          </div>
+        </header>
+
+        <pre class="console-window" aria-label="Sample console output from script.js"><code><span class="c-dim">============================================================</span>
+<span class="c-head">SECTION 3 : HOISTING</span>
+<span class="c-dim">============================================================</span>
+
+[3.1] var hoisting:
+  Value BEFORE the declaration line: undefined (no error, because var is hoisted as undefined)
+  Value AFTER the declaration line : Aarav Sharma
+
+[3.2] let hoisting (Temporal Dead Zone):
+  Value BEFORE the declaration line -&gt; ReferenceError: Cannot access 'hoistedStudentBranch' before initialization
+  Value AFTER the declaration line : CSE
+
+[3.3] const hoisting (Temporal Dead Zone):
+  Value BEFORE the declaration line -&gt; ReferenceError: Cannot access 'hoistedStudentId' before initialization
+  Value AFTER the declaration line : STU-2026-101
+
+[3.4] Function declaration hoisting (bonus):
+  Calling greetStudent() BEFORE its declaration: Welcome, Diya Patel!
+
+<span class="c-head">--- filter() : keeps only the students who satisfy a condition (new array) ---</span>
+  Students whose name starts with 'A': [ 'Aarav Sharma', 'Ananya Iyer', 'Arjun Nair' ] | count: 3
+  Students with at least 11 letters (excluding the space): [ 'Aarav Sharma', 'Vivaan Reddy', 'Ishita Verma' ] | count: 3
+
+<span class="c-head">--- Final check: originalStudents must still contain the same 10 names in the same order ---</span>
+  Length = 10
+  Unchanged after every operation -&gt; true
+
+<span class="c-ok">============================================================</span>
+<span class="c-ok">ALL SECTIONS EXECUTED SUCCESSFULLY</span>
+<span class="c-ok">Tokens | Variables | Hoisting | Data Types | Array Methods</span>
+<span class="c-ok">============================================================</span></code></pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">StudentInfo &mdash; Day 04 · JavaScript Fundamentals</p>
+        <p>Built with HTML5, CSS3 and vanilla JavaScript. No frameworks or libraries.</p>
+      </div>
+      <div class="footer-links">
+        <a href="README.md">README</a>
+        <a href="PROFILE-README-TEMPLATE.md">GitHub Profile README template</a>
+        <a href="#top">Back to top &uarr;</a>
+      </div>
+    </div>
+    <p class="footer-note container">Open the browser console (F12) to see the complete output of <code>script.js</code>.</p>
+  </footer>
+
+  <!-- External JavaScript: every concept is logged to the console by this file -->
+  <script src="script.js"></script>
+</body>
+
+</html>

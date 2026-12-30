@@ -1,0 +1,20 @@
+{
+  "name": "day-07-typescript-oop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TypeScript Inheritance and Runtime Polymorphism (method overriding) practical examples",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "start": "node dist/inheritance/single.js && node dist/inheritance/multilevel.js && node dist/inheritance/hierarchical.js && node dist/inheritance/multiple.js && node dist/inheritance/hybrid.js && node dist/polymorphism/method-overriding.js",
+    "start:single": "node dist/inheritance/single.js",
+    "start:multilevel": "node dist/inheritance/multilevel.js",
+    "start:hierarchical": "node dist/inheritance/hierarchical.js",
+    "start:multiple": "node dist/inheritance/multiple.js",
+    "start:hybrid": "node dist/inheritance/hybrid.js",
+    "start:polymorphism": "node dist/polymorphism/method-overriding.js"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}

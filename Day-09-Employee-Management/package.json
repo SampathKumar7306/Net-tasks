@@ -1,0 +1,15 @@
+{
+  "name": "day-09-employee-management",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Employee Management Application in TypeScript (modules, strict tsconfig, types and class/method/property decorators)",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/main.js",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}

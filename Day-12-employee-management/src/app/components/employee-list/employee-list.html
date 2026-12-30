@@ -1,0 +1,81 @@
+<div class="card border-0 shadow-sm">
+  <div
+    class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2"
+  >
+    <div>
+      <h5 class="mb-0 fw-bold">{{ title }}</h5>
+      <small class="text-muted">{{ employees.length }} employee(s) in total</small>
+    </div>
+    <button
+      *ngIf="showActions"
+      type="button"
+      class="btn btn-primary btn-sm fw-semibold"
+      (click)="add.emit()"
+    >
+      + {{ addLabel }}
+    </button>
+  </div>
+
+  <div class="card-body p-0">
+    <!-- Empty state -->
+    <div class="alert alert-info m-3 mb-0" *ngIf="employees.length === 0">
+      No employees found. Use the <strong>Add Employee</strong> button to add the first employee.
+    </div>
+
+    <!-- Employee table (*ngFor) -->
+    <div class="table-responsive" *ngIf="employees.length > 0">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Name</th>
+            <th scope="col">Email</th>
+            <th scope="col">Department</th>
+            <th scope="col">Designation</th>
+            <th scope="col" class="text-end">Salary</th>
+            <th scope="col">Status</th>
+            <th scope="col" class="text-end" *ngIf="showActions">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let employee of employees; trackBy: trackById">
+            <td class="text-muted small text-nowrap">{{ employeeCode(employee.id) }}</td>
+            <td>
+              <div class="fw-semibold">{{ employee.name }}</div>
+              <small class="text-muted">Joined {{ employee.joiningDate }}</small>
+            </td>
+            <td class="small">{{ employee.email }}</td>
+            <td>
+              <span class="badge bg-light text-dark border">{{ employee.department }}</span>
+            </td>
+            <td class="small">{{ employee.designation }}</td>
+            <td class="text-end fw-semibold text-nowrap">
+              {{ employee.salary | currency: 'INR' : 'symbol' : '1.0-0' }}
+            </td>
+            <td>
+              <span class="badge" [ngClass]="statusClass(employee.status)">
+                {{ employee.status }}
+              </span>
+            </td>
+            <td *ngIf="showActions" class="text-end text-nowrap">
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-primary me-1"
+                (click)="edit.emit(employee)"
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-danger"
+                (click)="delete.emit(employee)"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

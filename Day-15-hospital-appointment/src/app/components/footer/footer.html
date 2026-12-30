@@ -1,0 +1,67 @@
+<footer class="site-footer mt-auto">
+  <div class="container py-5">
+    <div class="row g-4">
+      <!-- Hospital identity -->
+      <div class="col-lg-5">
+        <a class="footer-brand d-inline-flex align-items-center gap-2 text-decoration-none mb-3" routerLink="/home">
+          <span class="footer-brand-mark" aria-hidden="true">+</span>
+          <span class="fs-5 fw-semibold text-white">{{ hospitalName }}</span>
+        </a>
+        <p class="footer-text mb-3">
+          A multi-speciality hospital delivering compassionate, evidence-based care for every stage of life.
+          Trusted by families across the city for over 25 years.
+        </p>
+        <p class="footer-text mb-0 small">
+          <span class="badge rounded-pill text-bg-success me-1">NABH Accredited</span>
+          <span class="badge rounded-pill text-bg-light text-primary-emphasis">24/7 Emergency</span>
+        </p>
+      </div>
+
+      <!-- Quick links -->
+      <div class="col-sm-6 col-lg-3 offset-lg-1">
+        <h2 class="footer-heading h6 text-uppercase text-white-50 mb-3">Quick Links</h2>
+        <ul class="list-unstyled d-grid gap-2 mb-0">
+          <li><a class="footer-link" routerLink="/home">Home</a></li>
+          <li><a class="footer-link" routerLink="/appointments">Book / Manage Appointments</a></li>
+          <li><a class="footer-link" routerLink="/appointments">Our Departments</a></li>
+          <li><a class="footer-link" routerLink="/home">Why Choose Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact information -->
+      <div class="col-sm-6 col-lg-3">
+        <h2 class="footer-heading h6 text-uppercase text-white-50 mb-3">Contact Us</h2>
+        <ul class="list-unstyled d-grid gap-2 mb-0 footer-text">
+          <li>
+            <span class="d-block text-white-50 small text-uppercase">Address</span>
+            {{ contact.address }}
+          </li>
+          <li>
+            <span class="d-block text-white-50 small text-uppercase">Reception</span>
+            <a class="footer-link" href="tel:+919876543210">{{ contact.phone }}</a>
+          </li>
+          <li>
+            <span class="d-block text-white-50 small text-uppercase">Emergency</span>
+            <a class="footer-link" href="tel:+919876543211">{{ contact.emergency }}</a>
+          </li>
+          <li>
+            <span class="d-block text-white-50 small text-uppercase">Email</span>
+            <a class="footer-link" href="mailto:care@citycarehospital.example">{{ contact.email }}</a>
+          </li>
+          <li>
+            <span class="d-block text-white-50 small text-uppercase">Timings</span>
+            {{ contact.timings }}<br />
+            {{ contact.emergencyTimings }}
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="footer-divider my-4" />
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 small footer-text">
+      <span>&copy; {{ currentYear }} {{ hospitalName }}. All rights reserved.</span>
+      <span>Angular Day 15 Task &middot; Template-Driven Forms &amp; Component Communication</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 2 - Course Information | CSS Selectors</title>
+    <link rel="stylesheet" href="css/task-2.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="site-header">
+        <p class="eyebrow">Day 02 - CSS Selectors Practice</p>
+        <h1>Course Information</h1>
+        <p class="subtitle">Web Technologies &amp; Full Stack Development Program</p>
+        <nav class="main-nav">
+            <a href="#course-overview">Overview</a>
+            <a href="#courses">Courses</a>
+            <a href="#students">Students</a>
+            <a href="#register">Register</a>
+            <a href="task-1-text-properties-colors.html">Task 1: Text &amp; Colors</a>
+        </nav>
+    </header>
+
+    <main class="page-wrapper">
+
+        <!-- ================= COURSE DESCRIPTION ================= -->
+        <section id="course-overview" class="panel">
+            <h2>Course Description</h2>
+            <p class="course-description">
+                This course introduces students to the building blocks of the modern web.
+                Learners begin with semantic HTML and styling with CSS, then move on to
+                JavaScript, TypeScript, Angular and C# to build complete full stack
+                applications from scratch.
+            </p>
+            <p>
+                Classes combine short theory sessions with hands-on lab tasks, so every
+                concept is practised immediately in a real project. Weekly assignments,
+                code reviews and a final capstone project help students build confidence.
+            </p>
+            <p>
+                On successful completion, students receive a certificate and a portfolio of
+                projects that they can showcase during internship and job interviews.
+            </p>
+
+            <!-- Descendant (div p) vs Child (div > p) selector demonstration -->
+            <div class="description-box">
+                <p class="direct-child">
+                    Direct child paragraph: this text sits directly inside the description
+                    box, so the <code>div &gt; p</code> child selector also applies to it.
+                </p>
+                <p class="direct-child">
+                    Second direct child paragraph: every element selected by
+                    <code>div &gt; p</code> receives the bold weight and left accent border.
+                </p>
+                <aside class="note-box">
+                    <p class="nested-child">
+                        Nested paragraph: this paragraph is inside an <code>&lt;aside&gt;</code>
+                        within the box. The descendant selector <code>div p</code> still
+                        matches it, but <code>div &gt; p</code> does not, so it stays normal weight.
+                    </p>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ================= COURSE LIST ================= -->
+        <section id="courses" class="panel">
+            <h2>Available Courses</h2>
+            <p class="section-lead">
+                Choose a learning track below. Each track is designed for beginners and
+                can be completed alongside college or a part-time job.
+            </p>
+            <p class="section-hint">
+                Hover over a course card to preview it. The second card is marked as popular.
+            </p>
+
+            <ul class="course-list">
+                <li class="course-item">
+                    <h3>HTML &amp; CSS Foundations</h3>
+                    <p>Semantic markup, forms, tables, colors, text styling, selectors and responsive layouts.</p>
+                    <span class="course-meta">Duration: 4 Weeks &nbsp;|&nbsp; Level: Beginner</span>
+                </li>
+                <li class="course-item popular">
+                    <h3>JavaScript &amp; TypeScript</h3>
+                    <p>Variables, functions, arrays, objects, DOM events, Fetch API, async/await and OOP.</p>
+                    <span class="course-meta">Duration: 6 Weeks &nbsp;|&nbsp; Level: Intermediate</span>
+                </li>
+                <li class="course-item">
+                    <h3>Angular Development</h3>
+                    <p>Components, routing, directives, pipes, services, dependency injection and reactive forms.</p>
+                    <span class="course-meta">Duration: 6 Weeks &nbsp;|&nbsp; Level: Intermediate</span>
+                </li>
+                <li class="course-item">
+                    <h3>C# &amp; .NET Essentials</h3>
+                    <p>Console applications, OOP, inheritance, interfaces, generics, LINQ and exception handling.</p>
+                    <span class="course-meta">Duration: 5 Weeks &nbsp;|&nbsp; Level: Advanced</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- ================= STUDENT DETAILS ================= -->
+        <section id="students" class="panel">
+            <h2>Student Details</h2>
+            <p class="section-lead">
+                The table below lists students enrolled in the current batch along with
+                their chosen course track and progress status.
+            </p>
+
+            <div class="table-scroll">
+                <table class="student-table">
+                    <caption>Current Batch - 2026-27</caption>
+                    <thead>
+                        <tr>
+                            <th>Roll No</th>
+                            <th>Student Name</th>
+                            <th>Course Track</th>
+                            <th>Progress</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ST-101</td>
+                            <td>Ananya Sharma</td>
+                            <td>Full Stack .NET</td>
+                            <td><span class="badge badge-ongoing">Ongoing</span></td>
+                        </tr>
+                        <tr>
+                            <td>ST-102</td>
+                            <td>Rahul Verma</td>
+                            <td>Angular Development</td>
+                            <td><span class="badge badge-ongoing">Ongoing</span></td>
+                        </tr>
+                        <tr>
+                            <td>ST-103</td>
+                            <td>Priya Nair</td>
+                            <td>JavaScript &amp; TypeScript</td>
+                            <td><span class="badge badge-complete">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>ST-104</td>
+                            <td>Arjun Reddy</td>
+                            <td>HTML &amp; CSS Foundations</td>
+                            <td><span class="badge badge-ongoing">Ongoing</span></td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3">Total Students Enrolled</td>
+                            <td>4</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <p class="fine-print">
+                Table rows demonstrate the <code>:first-child</code>, <code>:last-child</code>
+                and <code>:nth-child()</code> pseudo-class selectors.
+            </p>
+        </section>
+
+        <!-- ================= REGISTRATION FORM ================= -->
+        <section id="register" class="panel">
+            <h2>Student Registration</h2>
+            <p class="section-lead">
+                Fill in the form below to register for the next batch. Fields marked
+                with <span class="required-mark">*</span> are required.
+            </p>
+
+            <form id="registration-form" action="#" method="post">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fullName">Full Name <span class="required-mark">*</span></label>
+                        <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rollNumber">Roll Number <span class="required-mark">*</span></label>
+                        <input type="text" id="rollNumber" name="rollNumber" placeholder="e.g. ST-105" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required-mark">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="course">Select Course <span class="required-mark">*</span></label>
+                        <select id="course" name="course" required>
+                            <option value="">-- Choose a course --</option>
+                            <option value="html-css">HTML &amp; CSS Foundations</option>
+                            <option value="js-ts">JavaScript &amp; TypeScript</option>
+                            <option value="angular">Angular Development</option>
+                            <option value="dotnet">C# &amp; .NET Essentials</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="batch">Preferred Batch</label>
+                        <select id="batch" name="batch">
+                            <option value="morning">Morning (9 AM - 12 PM)</option>
+                            <option value="evening">Evening (5 PM - 8 PM)</option>
+                            <option value="weekend">Weekend (Sat &amp; Sun)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group form-group-full">
+                        <label for="message">Message / Questions</label>
+                        <textarea id="message" name="message" rows="3"
+                            placeholder="Tell us about your learning goals..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Register Now</button>
+                    <button type="reset" class="btn btn-secondary">Reset Form</button>
+                </div>
+            </form>
+
+            <p class="help-text">
+                Need help? <a href="mailto:admissions@example.com">Contact the admissions team</a>
+                or visit our <a href="#courses">course list</a>.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+        <p>&copy; 2026 Web Technologies Academy &nbsp;|&nbsp; Day 02 - Task 2: CSS Selectors</p>
+        <p class="footer-links">
+            <a href="#course-overview">Back to top</a>
+            <a href="task-1-text-properties-colors.html">Task 1: Text Properties &amp; Colors</a>
+        </p>
+    </footer>
+
+</body>
+
+</html>

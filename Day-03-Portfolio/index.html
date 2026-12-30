@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Aditya Sharma - final-year Computer Science student and full-stack web developer building responsive interfaces with Angular, TypeScript, C# and SQL.">
+  <title>Aditya Sharma | Full-Stack Developer Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+  <!-- ============================================================
+       HEADER (sticky, flexbox navigation, background color + padding)
+       ============================================================ -->
+  <header class="site-header">
+    <div class="header-inner container">
+      <a class="brand" href="#top" aria-label="Aditya Sharma - back to top">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-text">
+          <span class="brand-name">Aditya Sharma</span>
+          <span class="brand-role">Full-Stack Developer</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact" class="nav-cta">Hire Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         1. PROFILE / HERO SECTION
+         ============================================================ -->
+    <section class="hero" id="about" aria-labelledby="hero-title">
+      <div class="hero-grid container">
+
+        <div class="hero-content">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            Final-year B.Tech CSE &bull; Open to internships
+          </p>
+
+          <h1 class="hero-title" id="hero-title">
+            Hi, I'm <span class="highlight">Aditya Sharma</span>
+          </h1>
+
+          <p class="hero-role">Full-Stack Developer in the making &mdash; Angular &bull; TypeScript &bull; C# &bull; SQL</p>
+
+          <p class="hero-text">
+            I'm a final-year Computer Science student who enjoys turning classroom concepts into
+            complete, usable web applications. From semantic HTML and hand-written responsive CSS
+            to Angular reactive forms, REST API integration and C# console projects, I like
+            learning the whole stack &mdash; one task at a time.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View My Projects <span aria-hidden="true">&rarr;</span></a>
+            <a href="#contact" class="btn btn-ghost">Contact Me</a>
+          </div>
+
+          <ul class="hero-stats" aria-label="Quick highlights">
+            <li><strong>6+</strong><span>Projects built</span></li>
+            <li><strong>8+</strong><span>Core technologies</span></li>
+            <li><strong>300+</strong><span>DSA problems</span></li>
+            <li><strong>2026</strong><span>Graduating year</span></li>
+          </ul>
+        </div>
+
+        <div class="profile-wrap">
+          <span class="hero-blob hero-blob--one" aria-hidden="true"></span>
+          <span class="hero-blob hero-blob--two" aria-hidden="true"></span>
+
+          <figure class="profile-card">
+            <div class="profile-frame">
+              <img src="images/profile.jpg"
+                   alt="Portrait of Aditya Sharma smiling with his arms crossed"
+                   width="800" height="1208">
+            </div>
+            <figcaption class="profile-caption">
+              <span class="profile-name">Aditya Sharma</span>
+              <span class="profile-location">Hyderabad, India</span>
+            </figcaption>
+          </figure>
+
+          <span class="floating-chip floating-chip--top">Angular &bull; TypeScript</span>
+          <span class="floating-chip floating-chip--bottom">C# &bull; .NET &bull; SQL</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2. SKILLS SECTION (CSS Grid + overflow strip)
+         ============================================================ -->
+    <section class="section skills-section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+
+        <div class="section-head">
+          <p class="eyebrow">What I work with</p>
+          <h2 class="section-title" id="skills-title">Technical Skills</h2>
+          <p class="section-lead">
+            The tools and technologies I reach for when turning an idea into a working,
+            responsive and maintainable application.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card skill--indigo">
+            <span class="skill-icon" aria-hidden="true">&lt;/&gt;</span>
+            <h3>HTML5 &amp; Accessibility</h3>
+            <p>Semantic structure, forms, tables and inclusive markup.</p>
+            <span class="skill-badge">Advanced</span>
+          </article>
+
+          <article class="skill-card skill--cyan">
+            <span class="skill-icon" aria-hidden="true">#</span>
+            <h3>CSS3 &amp; Responsive Design</h3>
+            <p>Flexbox, Grid, animations, media queries and clean design systems.</p>
+            <span class="skill-badge">Advanced</span>
+          </article>
+
+          <article class="skill-card skill--amber">
+            <span class="skill-icon" aria-hidden="true">JS</span>
+            <h3>JavaScript (ES6+)</h3>
+            <p>DOM manipulation, events, Fetch API, storage and async patterns.</p>
+            <span class="skill-badge">Advanced</span>
+          </article>
+
+          <article class="skill-card skill--violet">
+            <span class="skill-icon" aria-hidden="true">TS</span>
+            <h3>TypeScript</h3>
+            <p>Interfaces, generics, decorators and type-safe object-oriented code.</p>
+            <span class="skill-badge">Intermediate</span>
+          </article>
+
+          <article class="skill-card skill--rose">
+            <span class="skill-icon" aria-hidden="true">NG</span>
+            <h3>Angular</h3>
+            <p>Components, routing, guards, reactive forms and HTTP services.</p>
+            <span class="skill-badge">Intermediate</span>
+          </article>
+
+          <article class="skill-card skill--emerald">
+            <span class="skill-icon" aria-hidden="true">C#</span>
+            <h3>C# &amp; .NET</h3>
+            <p>OOP, inheritance, interfaces, LINQ-style collections and console apps.</p>
+            <span class="skill-badge">Intermediate</span>
+          </article>
+
+          <article class="skill-card skill--sky">
+            <span class="skill-icon" aria-hidden="true">SQL</span>
+            <h3>SQL &amp; Databases</h3>
+            <p>Relational design, joins, grouping and basic query optimisation.</p>
+            <span class="skill-badge">Intermediate</span>
+          </article>
+
+          <article class="skill-card skill--orange">
+            <span class="skill-icon" aria-hidden="true">Git</span>
+            <h3>Git &amp; GitHub</h3>
+            <p>Branching, meaningful commits, pull requests and code reviews.</p>
+            <span class="skill-badge">Intermediate</span>
+          </article>
+        </div>
+
+        <!-- Horizontal overflow region: scroll sideways on small screens -->
+        <div class="focus-strip" tabindex="0" aria-label="Focus areas. Scroll horizontally to see more.">
+          <span class="focus-chip">Responsive UI engineering</span>
+          <span class="focus-chip">Accessible forms &amp; validation</span>
+          <span class="focus-chip">REST API integration</span>
+          <span class="focus-chip">Reactive forms</span>
+          <span class="focus-chip">Route guards &amp; auth flows</span>
+          <span class="focus-chip">Custom pipes &amp; directives</span>
+          <span class="focus-chip">Component-driven design</span>
+          <span class="focus-chip">Clean, documented code</span>
+          <span class="focus-chip">Git-based collaboration</span>
+          <span class="focus-chip">Debugging with DevTools</span>
+        </div>
+        <p class="scroll-hint">&larr; Swipe the strip above to see all focus areas &rarr;</p>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. PROJECTS SECTION (CSS Grid of project cards)
+         ============================================================ -->
+    <section class="section projects-section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+
+        <div class="section-head">
+          <p class="eyebrow">Things I've built</p>
+          <h2 class="section-title" id="projects-title">Projects</h2>
+          <p class="section-lead">
+            Six self-initiated builds that let me practise layout, state, validation,
+            APIs and object-oriented design end to end.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+
+          <article class="project-card">
+            <div class="project-media">
+              <img src="images/project-campusconnect.svg"
+                   alt="CampusConnect college management dashboard preview"
+                   width="800" height="500" loading="lazy">
+              <span class="project-number">01</span>
+            </div>
+            <div class="project-body">
+              <h3>CampusConnect</h3>
+              <p>A college management dashboard where students track attendance, internal marks, fee receipts and circulars in one place.</p>
+              <ul class="project-tags" aria-label="Technologies used">
+                <li>Angular</li>
+                <li>TypeScript</li>
+                <li>REST API</li>
+              </ul>
+              <div class="project-footer">
+                <span class="project-role">Front-end &amp; routing</span>
+                <a class="project-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">&nearr;</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-media">
+              <img src="images/project-cinebook.svg"
+                   alt="CineBook movie ticket booking interface preview"
+                   width="800" height="500" loading="lazy">
+              <span class="project-number">02</span>
+            </div>
+            <div class="project-body">
+              <h3>CineBook</h3>
+              <p>Movie ticket booking flow with show timings, seat selection and a booking summary built around reactive forms.</p>
+              <ul class="project-tags" aria-label="Technologies used">
+                <li>Angular</li>
+                <li>Reactive Forms</li>
+                <li>Bootstrap</li>
+              </ul>
+              <div class="project-footer">
+                <span class="project-role">Forms &amp; validation</span>
+                <a class="project-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">&nearr;</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-media">
+              <img src="images/project-quizhub.svg"
+                   alt="QuizHub online quiz platform interface preview"
+                   width="800" height="500" loading="lazy">
+              <span class="project-number">03</span>
+            </div>
+            <div class="project-body">
+              <h3>QuizHub</h3>
+              <p>Timed online quiz platform with question banks, instant scoring and a leaderboard for classroom assessments.</p>
+              <ul class="project-tags" aria-label="Technologies used">
+                <li>JavaScript</li>
+                <li>Node.js</li>
+                <li>MongoDB</li>
+              </ul>
+              <div class="project-footer">
+                <span class="project-role">Logic &amp; scoring</span>
+                <a class="project-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">&nearr;</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-media">
+              <img src="images/project-shopsphere.svg"
+                   alt="ShopSphere e-commerce storefront preview"
+                   width="800" height="500" loading="lazy">
+              <span class="project-number">04</span>
+            </div>
+            <div class="project-body">
+              <h3>ShopSphere</h3>
+              <p>E-commerce storefront with product filters, cart persistence and order summaries for a small electronics retailer.</p>
+              <ul class="project-tags" aria-label="Technologies used">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+              </ul>
+              <div class="project-footer">
+                <span class="project-role">UI &amp; local storage</span>
+                <a class="project-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">&nearr;</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-media">
+              <img src="images/project-taskflow.svg"
+                   alt="TaskFlow kanban task manager board preview"
+                   width="800" height="500" loading="lazy">
+              <span class="project-number">05</span>
+            </div>
+            <div class="project-body">
+              <h3>TaskFlow</h3>
+              <p>Kanban-style task manager with priority columns, due dates and local-storage persistence for personal sprints.</p>
+              <ul class="project-tags" aria-label="Technologies used">
+                <li>TypeScript</li>
+                <li>Drag &amp; Drop</li>
+                <li>LocalStorage</li>
+              </ul>
+              <div class="project-footer">
+                <span class="project-role">State &amp; persistence</span>
+                <a class="project-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">&nearr;</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-media">
+              <img src="images/project-weatherlens.svg"
+                   alt="WeatherLens weather dashboard preview"
+                   width="800" height="500" loading="lazy">
+              <span class="project-number">06</span>
+            </div>
+            <div class="project-body">
+              <h3>WeatherLens</h3>
+              <p>City weather dashboard that turns a public forecast API into hourly cards and a clear five-day outlook.</p>
+              <ul class="project-tags" aria-label="Technologies used">
+                <li>JavaScript</li>
+                <li>Fetch API</li>
+                <li>Chart UI</li>
+              </ul>
+              <div class="project-footer">
+                <span class="project-role">API integration &amp; UI</span>
+                <a class="project-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">&nearr;</span></a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. ACHIEVEMENTS SECTION (background images, overflow, scroll panel)
+         ============================================================ -->
+    <section class="section achievements-section" id="achievements" aria-labelledby="achievements-title">
+      <div class="container">
+
+        <div class="section-head">
+          <p class="eyebrow">Milestones</p>
+          <h2 class="section-title" id="achievements-title">Achievements</h2>
+          <p class="section-lead">
+            A few moments that rewarded curiosity, consistency and teamwork outside the classroom.
+          </p>
+        </div>
+
+        <div class="achievements-grid">
+
+          <article class="achievement-card">
+            <span class="achievement-year">2025</span>
+            <span class="achievement-icon" aria-hidden="true">&#127942;</span>
+            <h3>Smart India Hackathon &mdash; Internal Finalist</h3>
+            <p>Led the front-end team for a campus mobility idea and pitched the working prototype to a panel of judges.</p>
+            <div class="achievement-meta"><span>Team of 6</span><span>&bull;</span><span>Front-end Lead</span></div>
+          </article>
+
+          <article class="achievement-card">
+            <span class="achievement-year">2026</span>
+            <span class="achievement-icon" aria-hidden="true">&#11088;</span>
+            <h3>HackerRank 5-Star Problem Solving</h3>
+            <p>Solved more than 300 data-structure and algorithm challenges in JavaScript and C#.</p>
+            <div class="achievement-meta"><span>Problem Solving</span><span>&bull;</span><span>300+ solved</span></div>
+          </article>
+
+          <article class="achievement-card">
+            <span class="achievement-year">2025</span>
+            <span class="achievement-icon" aria-hidden="true">&#127912;</span>
+            <h3>Top 10 &mdash; Inter-College Web Design Challenge</h3>
+            <p>Placed in the top ten among 120+ entries for a hand-coded, responsive personal portfolio.</p>
+            <div class="achievement-meta"><span>HTML &amp; CSS</span><span>&bull;</span><span>Top 10</span></div>
+          </article>
+
+          <article class="achievement-card">
+            <span class="achievement-year">2026</span>
+            <span class="achievement-icon" aria-hidden="true">&#127891;</span>
+            <h3>NPTEL &mdash; Programming in C# (Elite)</h3>
+            <p>Completed the 12-week certification with a consolidated score of 86% and a strong final project.</p>
+            <div class="achievement-meta"><span>Score 86%</span><span>&bull;</span><span>Elite</span></div>
+          </article>
+
+        </div>
+
+        <!-- Vertical overflow region with its own scrollbar -->
+        <div class="milestone-panel">
+          <div class="milestone-head">
+            <h3>Milestones so far</h3>
+            <span class="milestone-hint">Scroll inside the list to see all milestones &darr;</span>
+          </div>
+
+          <ol class="milestone-list" tabindex="0" aria-label="Scrollable list of milestones">
+            <li>
+              <span class="milestone-year">2026</span>
+              <div>
+                <strong>Angular applications</strong>
+                <p>Built routed, reactive-form and HTTP-driven apps including Hospital Appointment Booking and a Job Application Portal.</p>
+              </div>
+            </li>
+            <li>
+              <span class="milestone-year">2026</span>
+              <div>
+                <strong>TypeScript &amp; C# deep dive</strong>
+                <p>Practised inheritance, generics, decorators, custom exceptions, records, tuples and clean console UX.</p>
+              </div>
+            </li>
+            <li>
+              <span class="milestone-year">2025</span>
+              <div>
+                <strong>Smart India Hackathon &mdash; internal finalist</strong>
+                <p>Collaborated in a team of six to design and pitch a campus mobility prototype.</p>
+              </div>
+            </li>
+            <li>
+              <span class="milestone-year">2025</span>
+              <div>
+                <strong>HackerRank 5-star rating</strong>
+                <p>Reached five stars in Problem Solving after a semester of daily DSA practice.</p>
+              </div>
+            </li>
+            <li>
+              <span class="milestone-year">2024</span>
+              <div>
+                <strong>Started B.Tech Computer Science</strong>
+                <p>Began my undergraduate journey and fell in love with web development in the very first semester.</p>
+              </div>
+            </li>
+            <li>
+              <span class="milestone-year">2023</span>
+              <div>
+                <strong>First handwritten HTML page</strong>
+                <p>Built a static page in a school lab and realised that code could make ideas visible.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. CONTACT SECTION (flexbox, background and font properties)
+         ============================================================ -->
+    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+
+        <div class="contact-flex">
+
+          <div class="contact-info">
+            <p class="eyebrow">Let's talk</p>
+            <h2 class="section-title" id="contact-title">Get In Touch</h2>
+            <p class="contact-text">
+              I'm currently looking for an internship or entry-level full-stack role where I can
+              contribute to real products and keep learning from experienced engineers. Have a
+              project, an opportunity or just a question? My inbox is always open.
+            </p>
+
+            <ul class="contact-list">
+              <li>
+                <span class="contact-icon" aria-hidden="true">&#9993;</span>
+                <span class="contact-label">Email</span>
+                <a href="mailto:aditya.sharma@example.com">aditya.sharma@example.com</a>
+              </li>
+              <li>
+                <span class="contact-icon" aria-hidden="true">&#9742;</span>
+                <span class="contact-label">Phone</span>
+                <a href="tel:+919876543210">+91 98765 43210</a>
+              </li>
+              <li>
+                <span class="contact-icon" aria-hidden="true">&#128205;</span>
+                <span class="contact-label">Location</span>
+                <span class="contact-value">Hyderabad, Telangana, India</span>
+              </li>
+            </ul>
+
+            <div class="social-links" aria-label="Social profiles">
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&nearr;</span></a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&nearr;</span></a>
+              <a href="https://x.com/" target="_blank" rel="noopener noreferrer">X (Twitter) <span aria-hidden="true">&nearr;</span></a>
+              <a href="mailto:aditya.sharma@example.com">Email</a>
+            </div>
+          </div>
+
+          <aside class="contact-card" aria-label="Availability and quick contact">
+            <h3>Open to opportunities</h3>
+            <p class="contact-card-lead">Currently available for:</p>
+            <ul class="availability-list">
+              <li>Full-stack development internships</li>
+              <li>Front-end freelance projects</li>
+              <li>Open-source collaboration</li>
+            </ul>
+            <p class="contact-note">I usually reply within one working day.</p>
+            <a class="btn btn-solid" href="mailto:aditya.sharma@example.com?subject=Opportunity%20for%20Aditya">Email Aditya <span aria-hidden="true">&rarr;</span></a>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-inner container">
+      <div>
+        <span class="footer-brand">Aditya Sharma</span>
+        <p class="footer-note">Built from scratch with semantic HTML5 and hand-written CSS3 &mdash; no frameworks.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Fixed back-to-top button -->
+  <a class="to-top" href="#top" aria-label="Back to top" title="Back to top">&uarr;</a>
+
+</body>
+</html>

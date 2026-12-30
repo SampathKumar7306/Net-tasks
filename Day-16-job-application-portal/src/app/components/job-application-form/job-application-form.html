@@ -1,0 +1,1136 @@
+<div class="container py-4 py-lg-5" id="apply-top">
+  <!-- ================= Page heading ================= -->
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-4">
+    <div>
+      <span class="badge text-bg-primary-subtle text-primary-emphasis mb-2">Reactive Forms · Custom Validators</span>
+      <h1 class="h2 fw-bold mb-1">Job Application Form</h1>
+      <p class="text-muted mb-0">
+        Complete all four sections, add your skills and projects, and submit. Fields marked
+        <span class="text-danger">*</span> are required.
+      </p>
+    </div>
+    <a class="btn btn-outline-primary" routerLink="/applications">View Applications</a>
+  </div>
+
+  <!-- ================= Alerts ================= -->
+  @if (successMessage) {
+    <div class="alert alert-success alert-dismissible d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 shadow-sm" role="alert">
+      <div>
+        <h2 class="h6 fw-bold mb-1">✅ Application submitted successfully!</h2>
+        <p class="mb-0">{{ successMessage }}</p>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        @if (lastSubmitted) {
+          <a class="btn btn-sm btn-success" [routerLink]="['/applications', lastSubmitted.id]">View This Application</a>
+        }
+        <a class="btn btn-sm btn-outline-success" routerLink="/applications">View Applications</a>
+        <button type="button" class="btn-close" aria-label="Close" (click)="dismissSuccess()"></button>
+      </div>
+    </div>
+  }
+
+  @if (errorSummary) {
+    <div class="alert alert-warning alert-dismissible shadow-sm" role="alert">
+      <strong>⚠️ Validation notice:</strong> {{ errorSummary }}
+      <button type="button" class="btn-close" aria-label="Close" (click)="errorSummary = ''"></button>
+    </div>
+  }
+
+  @if (demoMessage) {
+    <div class="alert alert-info alert-dismissible shadow-sm" role="alert">
+      <strong>ℹ️ Demo:</strong> {{ demoMessage }}
+      <button type="button" class="btn-close" aria-label="Close" (click)="dismissDemoMessage()"></button>
+    </div>
+  }
+
+  <!-- ================= The form ================= -->
+  <form [formGroup]="applicationForm" (ngSubmit)="onSubmit()" novalidate>
+    <div class="row g-4">
+      <!-- ======================= Main column ======================= -->
+      <div class="col-lg-8">
+        <!-- ============ Section A: Personal Information ============ -->
+        <div class="card border-0 shadow-sm mb-4" formGroupName="personalInformation">
+          <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+            <h2 class="h5 mb-0 fw-bold"><span class="section-number">A</span> Personal Information</h2>
+            <span
+              class="badge rounded-pill"
+              [class.text-bg-success]="personalInformation.valid"
+              [class.text-bg-secondary]="!personalInformation.valid"
+            >
+              {{ personalInformation.valid ? 'Section valid' : 'Incomplete' }}
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="row g-3">
+              <!-- Full Name -->
+              <div class="col-md-6">
+                <label for="fullName" class="form-label">Full Name <span class="text-danger">*</span></label>
+                <input
+                  id="fullName"
+                  type="text"
+                  class="form-control"
+                  formControlName="fullName"
+                  placeholder="e.g. Ravi Kumar"
+                  autocomplete="name"
+                  [class.is-invalid]="showError('personalInformation.fullName')"
+                  [class.is-valid]="isFieldValid('personalInformation.fullName')"
+                />
+                @if (showError('personalInformation.fullName')) {
+                  @if (personalInformation.get('fullName')?.hasError('required')) {
+                    <div class="invalid-feedback">Full name is required.</div>
+                  }
+                  @if (personalInformation.get('fullName')?.hasError('minlength')) {
+                    <div class="invalid-feedback">Full name must be at least 3 characters long.</div>
+                  }
+                  @if (personalInformation.get('fullName')?.hasError('invalidName')) {
+                    <div class="invalid-feedback">Name must contain only alphabetic characters and spaces.</div>
+                  }
+                  @if (personalInformation.get('fullName')?.hasError('maxlength')) {
+                    <div class="invalid-feedback">Full name cannot exceed 60 characters.</div>
+                  }
+                }
+                <div class="form-text">Letters and spaces only (no numbers or special characters).</div>
+              </div>
+
+              <!-- Email -->
+              <div class="col-md-6">
+                <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
+                <input
+                  id="email"
+                  type="email"
+                  class="form-control"
+                  formControlName="email"
+                  placeholder="e.g. ravi.kumar@gmail.com"
+                  autocomplete="email"
+                  [class.is-invalid]="showError('personalInformation.email')"
+                  [class.is-valid]="isFieldValid('personalInformation.email')"
+                />
+                @if (showError('personalInformation.email')) {
+                  @if (personalInformation.get('email')?.hasError('required')) {
+                    <div class="invalid-feedback">Email address is required.</div>
+                  }
+                  @if (personalInformation.get('email')?.hasError('email')) {
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                  }
+                  @if (personalInformation.get('email')?.hasError('invalidDomain')) {
+                    <div class="invalid-feedback">Please enter an email with an allowed domain.</div>
+                  }
+                }
+                <div class="form-text">Allowed domains: {{ allowedDomains.join(', ') }}.</div>
+              </div>
+
+              <!-- Phone Number -->
+              <div class="col-md-6">
+                <label for="phoneNumber" class="form-label">Phone Number <span class="text-danger">*</span></label>
+                <input
+                  id="phoneNumber"
+                  type="tel"
+                  class="form-control"
+                  formControlName="phoneNumber"
+                  placeholder="10-digit mobile number"
+                  inputmode="numeric"
+                  maxlength="10"
+                  autocomplete="tel"
+                  [class.is-invalid]="showError('personalInformation.phoneNumber')"
+                  [class.is-valid]="isFieldValid('personalInformation.phoneNumber')"
+                />
+                @if (showError('personalInformation.phoneNumber')) {
+                  @if (personalInformation.get('phoneNumber')?.hasError('required')) {
+                    <div class="invalid-feedback">Phone number is required.</div>
+                  }
+                  @if (personalInformation.get('phoneNumber')?.hasError('pattern')) {
+                    <div class="invalid-feedback">Phone number must be exactly 10 digits (0–9 only).</div>
+                  }
+                }
+                <div class="form-text">Exactly 10 digits, without spaces or country code.</div>
+              </div>
+
+              <!-- Date of Birth -->
+              <div class="col-md-6">
+                <label for="dateOfBirth" class="form-label">Date of Birth <span class="text-danger">*</span></label>
+                <input
+                  id="dateOfBirth"
+                  type="date"
+                  class="form-control"
+                  formControlName="dateOfBirth"
+                  [attr.max]="todayIso"
+                  [class.is-invalid]="showError('personalInformation.dateOfBirth')"
+                  [class.is-valid]="isFieldValid('personalInformation.dateOfBirth')"
+                />
+                @if (showError('personalInformation.dateOfBirth')) {
+                  @if (personalInformation.get('dateOfBirth')?.hasError('required')) {
+                    <div class="invalid-feedback">Date of birth is required.</div>
+                  }
+                  @if (personalInformation.get('dateOfBirth')?.hasError('minAge')) {
+                    <div class="invalid-feedback">Applicant must be at least 18 years old.</div>
+                  }
+                }
+                <div class="form-text">Future dates are not allowed. Minimum age: 18 years.</div>
+              </div>
+
+              <!-- Gender -->
+              <div class="col-md-6">
+                <label class="form-label d-block">Gender <span class="text-danger">*</span></label>
+                <div class="d-flex flex-wrap gap-3 pt-1">
+                  @for (gender of genders; track gender) {
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="gender"
+                        [id]="'gender-' + gender"
+                        [value]="gender"
+                        [class.is-invalid]="showError('personalInformation.gender')"
+                      />
+                      <label class="form-check-label" [for]="'gender-' + gender">{{ gender }}</label>
+                    </div>
+                  }
+                </div>
+                @if (showError('personalInformation.gender')) {
+                  @if (personalInformation.get('gender')?.hasError('required')) {
+                    <div class="invalid-feedback d-block">Please select a gender.</div>
+                  }
+                }
+              </div>
+
+              <!-- PIN Code -->
+              <div class="col-md-6">
+                <label for="pinCode" class="form-label">PIN Code <span class="text-danger">*</span></label>
+                <input
+                  id="pinCode"
+                  type="text"
+                  class="form-control"
+                  formControlName="pinCode"
+                  placeholder="6-digit PIN code"
+                  inputmode="numeric"
+                  maxlength="6"
+                  autocomplete="postal-code"
+                  [class.is-invalid]="showError('personalInformation.pinCode')"
+                  [class.is-valid]="isFieldValid('personalInformation.pinCode')"
+                />
+                @if (showError('personalInformation.pinCode')) {
+                  @if (personalInformation.get('pinCode')?.hasError('required')) {
+                    <div class="invalid-feedback">PIN code is required.</div>
+                  }
+                  @if (personalInformation.get('pinCode')?.hasError('pattern')) {
+                    <div class="invalid-feedback">PIN code must be exactly 6 digits (0–9 only).</div>
+                  }
+                }
+              </div>
+
+              <!-- Address -->
+              <div class="col-12">
+                <label for="address" class="form-label">Address <span class="text-danger">*</span></label>
+                <textarea
+                  id="address"
+                  rows="2"
+                  class="form-control"
+                  formControlName="address"
+                  placeholder="House / flat number, street, area"
+                  [class.is-invalid]="showError('personalInformation.address')"
+                  [class.is-valid]="isFieldValid('personalInformation.address')"
+                ></textarea>
+                @if (showError('personalInformation.address')) {
+                  @if (personalInformation.get('address')?.hasError('required')) {
+                    <div class="invalid-feedback">Address is required.</div>
+                  }
+                  @if (personalInformation.get('address')?.hasError('minlength')) {
+                    <div class="invalid-feedback">Address must be at least 10 characters long.</div>
+                  }
+                  @if (personalInformation.get('address')?.hasError('maxlength')) {
+                    <div class="invalid-feedback">Address cannot exceed 200 characters.</div>
+                  }
+                }
+              </div>
+
+              <!-- City -->
+              <div class="col-md-6">
+                <label for="city" class="form-label">City <span class="text-danger">*</span></label>
+                <input
+                  id="city"
+                  type="text"
+                  class="form-control"
+                  formControlName="city"
+                  placeholder="e.g. Bengaluru"
+                  autocomplete="address-level2"
+                  [class.is-invalid]="showError('personalInformation.city')"
+                  [class.is-valid]="isFieldValid('personalInformation.city')"
+                />
+                @if (showError('personalInformation.city')) {
+                  @if (personalInformation.get('city')?.hasError('required')) {
+                    <div class="invalid-feedback">City is required.</div>
+                  }
+                  @if (personalInformation.get('city')?.hasError('minlength')) {
+                    <div class="invalid-feedback">City must be at least 2 characters long.</div>
+                  }
+                  @if (personalInformation.get('city')?.hasError('maxlength')) {
+                    <div class="invalid-feedback">City cannot exceed 50 characters.</div>
+                  }
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ Section B: Educational Information ============ -->
+        <div class="card border-0 shadow-sm mb-4" formGroupName="educationalInformation">
+          <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+            <h2 class="h5 mb-0 fw-bold"><span class="section-number">B</span> Educational Information</h2>
+            <span
+              class="badge rounded-pill"
+              [class.text-bg-success]="educationalInformation.valid"
+              [class.text-bg-secondary]="!educationalInformation.valid"
+            >
+              {{ educationalInformation.valid ? 'Section valid' : 'Incomplete' }}
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="row g-3">
+              <!-- Qualification -->
+              <div class="col-md-6">
+                <label for="qualification" class="form-label">Highest Qualification <span class="text-danger">*</span></label>
+                <select
+                  id="qualification"
+                  class="form-select"
+                  formControlName="qualification"
+                  [class.is-invalid]="showError('educationalInformation.qualification')"
+                  [class.is-valid]="isFieldValid('educationalInformation.qualification')"
+                >
+                  <option value="">-- Select Qualification --</option>
+                  @for (qualification of qualifications; track qualification) {
+                    <option [value]="qualification">{{ qualification }}</option>
+                  }
+                </select>
+                @if (showError('educationalInformation.qualification')) {
+                  @if (educationalInformation.get('qualification')?.hasError('required')) {
+                    <div class="invalid-feedback">Qualification is required.</div>
+                  }
+                }
+              </div>
+
+              <!-- Specialization -->
+              <div class="col-md-6">
+                <label for="specialization" class="form-label">Specialization <span class="text-danger">*</span></label>
+                <input
+                  id="specialization"
+                  type="text"
+                  class="form-control"
+                  formControlName="specialization"
+                  placeholder="e.g. Computer Science"
+                  [class.is-invalid]="showError('educationalInformation.specialization')"
+                  [class.is-valid]="isFieldValid('educationalInformation.specialization')"
+                />
+                @if (showError('educationalInformation.specialization')) {
+                  @if (educationalInformation.get('specialization')?.hasError('required')) {
+                    <div class="invalid-feedback">Specialization is required.</div>
+                  }
+                  @if (educationalInformation.get('specialization')?.hasError('minlength')) {
+                    <div class="invalid-feedback">Specialization must be at least 2 characters long.</div>
+                  }
+                  @if (educationalInformation.get('specialization')?.hasError('maxlength')) {
+                    <div class="invalid-feedback">Specialization cannot exceed 80 characters.</div>
+                  }
+                }
+              </div>
+
+              <!-- College Name -->
+              <div class="col-md-6">
+                <label for="collegeName" class="form-label">College / University Name <span class="text-danger">*</span></label>
+                <input
+                  id="collegeName"
+                  type="text"
+                  class="form-control"
+                  formControlName="collegeName"
+                  placeholder="e.g. ABC Institute of Technology"
+                  [class.is-invalid]="showError('educationalInformation.collegeName')"
+                  [class.is-valid]="isFieldValid('educationalInformation.collegeName')"
+                />
+                @if (showError('educationalInformation.collegeName')) {
+                  @if (educationalInformation.get('collegeName')?.hasError('required')) {
+                    <div class="invalid-feedback">College name is required.</div>
+                  }
+                  @if (educationalInformation.get('collegeName')?.hasError('minlength')) {
+                    <div class="invalid-feedback">College name must be at least 3 characters long.</div>
+                  }
+                  @if (educationalInformation.get('collegeName')?.hasError('maxlength')) {
+                    <div class="invalid-feedback">College name cannot exceed 120 characters.</div>
+                  }
+                }
+              </div>
+
+              <!-- Graduation Year -->
+              <div class="col-md-6">
+                <label for="graduationYear" class="form-label">Graduation Year <span class="text-danger">*</span></label>
+                <input
+                  id="graduationYear"
+                  type="number"
+                  class="form-control"
+                  formControlName="graduationYear"
+                  placeholder="e.g. 2024"
+                  min="1980"
+                  [attr.max]="currentYear"
+                  step="1"
+                  [class.is-invalid]="showError('educationalInformation.graduationYear')"
+                  [class.is-valid]="isFieldValid('educationalInformation.graduationYear')"
+                />
+                @if (showError('educationalInformation.graduationYear')) {
+                  @if (educationalInformation.get('graduationYear')?.hasError('required')) {
+                    <div class="invalid-feedback">Graduation year is required.</div>
+                  }
+                  @if (educationalInformation.get('graduationYear')?.hasError('min')) {
+                    <div class="invalid-feedback">Graduation year cannot be before 1980.</div>
+                  }
+                  @if (educationalInformation.get('graduationYear')?.hasError('max')) {
+                    <div class="invalid-feedback">Graduation year cannot be a future year (maximum {{ currentYear }}).</div>
+                  }
+                  @if (educationalInformation.get('graduationYear')?.hasError('pattern')) {
+                    <div class="invalid-feedback">Graduation year must be a 4-digit year.</div>
+                  }
+                }
+                <div class="form-text">Between 1980 and {{ currentYear }} (future years are rejected).</div>
+              </div>
+
+              <!-- Percentage -->
+              <div class="col-md-6">
+                <label for="percentage" class="form-label">Percentage / CGPA (%) <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <input
+                    id="percentage"
+                    type="number"
+                    class="form-control"
+                    formControlName="percentage"
+                    placeholder="e.g. 82.5"
+                    min="0"
+                    max="100"
+                    step="0.01"
+                    [class.is-invalid]="showError('educationalInformation.percentage')"
+                    [class.is-valid]="isFieldValid('educationalInformation.percentage')"
+                  />
+                  <span class="input-group-text">%</span>
+                </div>
+                @if (showError('educationalInformation.percentage')) {
+                  @if (educationalInformation.get('percentage')?.hasError('required')) {
+                    <div class="invalid-feedback d-block">Percentage is required.</div>
+                  }
+                  @if (educationalInformation.get('percentage')?.hasError('min')) {
+                    <div class="invalid-feedback d-block">Percentage cannot be less than 0.</div>
+                  }
+                  @if (educationalInformation.get('percentage')?.hasError('max')) {
+                    <div class="invalid-feedback d-block">Percentage cannot be more than 100.</div>
+                  }
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ Section C: Professional Information ============ -->
+        <div class="card border-0 shadow-sm mb-4" formGroupName="professionalInformation">
+          <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+            <h2 class="h5 mb-0 fw-bold"><span class="section-number">C</span> Professional Information</h2>
+            <span
+              class="badge rounded-pill"
+              [class.text-bg-success]="professionalInformation.valid"
+              [class.text-bg-secondary]="!professionalInformation.valid"
+            >
+              {{ professionalInformation.valid ? 'Section valid' : 'Incomplete' }}
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="row g-3">
+              <!-- Job Role -->
+              <div class="col-md-6">
+                <label for="jobRole" class="form-label">Job Role Applying For <span class="text-danger">*</span></label>
+                <select
+                  id="jobRole"
+                  class="form-select"
+                  formControlName="jobRole"
+                  [class.is-invalid]="showError('professionalInformation.jobRole')"
+                  [class.is-valid]="isFieldValid('professionalInformation.jobRole')"
+                >
+                  <option value="">-- Select Job Role --</option>
+                  @for (role of jobRoles; track role) {
+                    <option [value]="role">{{ role }}</option>
+                  }
+                </select>
+                @if (showError('professionalInformation.jobRole')) {
+                  @if (professionalInformation.get('jobRole')?.hasError('required')) {
+                    <div class="invalid-feedback">Job role is required.</div>
+                  }
+                }
+              </div>
+
+              <!-- Experience Type -->
+              <div class="col-md-6">
+                <label class="form-label d-block">Experience Type <span class="text-danger">*</span></label>
+                <div class="d-flex flex-wrap gap-3 pt-1">
+                  @for (type of experienceTypes; track type) {
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="experienceType"
+                        [id]="'experienceType-' + type"
+                        [value]="type"
+                        [class.is-invalid]="showError('professionalInformation.experienceType')"
+                      />
+                      <label class="form-check-label" [for]="'experienceType-' + type">{{ type }}</label>
+                    </div>
+                  }
+                </div>
+                @if (showError('professionalInformation.experienceType')) {
+                  @if (professionalInformation.get('experienceType')?.hasError('required')) {
+                    <div class="invalid-feedback d-block">Please select Fresher or Experienced.</div>
+                  }
+                }
+                <div class="form-text">
+                  Selecting <strong>Experienced</strong> reveals Years of Experience, Previous Company and Notice
+                  Period and makes them mandatory.
+                </div>
+              </div>
+
+              <!-- Conditional fields: only rendered for Experienced candidates -->
+              @if (isExperienced) {
+                <div class="col-12">
+                  <div class="conditional-panel rounded-3 p-3">
+                    <p class="small fw-semibold text-primary-emphasis mb-2">
+                      Experience details <span class="badge text-bg-primary">Required for Experienced</span>
+                    </p>
+                    <div class="row g-3">
+                      <!-- Years of Experience -->
+                      <div class="col-md-4">
+                        <label for="yearsOfExperience" class="form-label">Years of Experience <span class="text-danger">*</span></label>
+                        <input
+                          id="yearsOfExperience"
+                          type="number"
+                          class="form-control"
+                          formControlName="yearsOfExperience"
+                          placeholder="e.g. 4"
+                          min="1"
+                          max="50"
+                          step="0.5"
+                          [class.is-invalid]="showError('professionalInformation.yearsOfExperience')"
+                          [class.is-valid]="isFieldValid('professionalInformation.yearsOfExperience')"
+                        />
+                        @if (showError('professionalInformation.yearsOfExperience')) {
+                          @if (professionalInformation.get('yearsOfExperience')?.hasError('required')) {
+                            <div class="invalid-feedback">Years of experience is required for experienced candidates.</div>
+                          }
+                          @if (professionalInformation.get('yearsOfExperience')?.hasError('min')) {
+                            <div class="invalid-feedback">Years of experience must be greater than zero (minimum 1).</div>
+                          }
+                          @if (professionalInformation.get('yearsOfExperience')?.hasError('max')) {
+                            <div class="invalid-feedback">Years of experience cannot exceed 50.</div>
+                          }
+                          @if (professionalInformation.get('yearsOfExperience')?.hasError('pattern')) {
+                            <div class="invalid-feedback">Enter a valid number (e.g. 2 or 2.5).</div>
+                          }
+                        }
+                      </div>
+
+                      <!-- Previous Company -->
+                      <div class="col-md-8">
+                        <label for="previousCompany" class="form-label">Previous Company <span class="text-danger">*</span></label>
+                        <input
+                          id="previousCompany"
+                          type="text"
+                          class="form-control"
+                          formControlName="previousCompany"
+                          placeholder="e.g. Infosys Limited"
+                          [class.is-invalid]="showError('professionalInformation.previousCompany')"
+                          [class.is-valid]="isFieldValid('professionalInformation.previousCompany')"
+                        />
+                        @if (showError('professionalInformation.previousCompany')) {
+                          @if (professionalInformation.get('previousCompany')?.hasError('required')) {
+                            <div class="invalid-feedback">Previous company is required for experienced candidates.</div>
+                          }
+                          @if (professionalInformation.get('previousCompany')?.hasError('minlength')) {
+                            <div class="invalid-feedback">Company name must be at least 2 characters long.</div>
+                          }
+                          @if (professionalInformation.get('previousCompany')?.hasError('maxlength')) {
+                            <div class="invalid-feedback">Company name cannot exceed 100 characters.</div>
+                          }
+                        }
+                      </div>
+
+                      <!-- Notice Period -->
+                      <div class="col-md-4">
+                        <label for="noticePeriod" class="form-label">Notice Period <span class="text-danger">*</span></label>
+                        <select
+                          id="noticePeriod"
+                          class="form-select"
+                          formControlName="noticePeriod"
+                          [class.is-invalid]="showError('professionalInformation.noticePeriod')"
+                          [class.is-valid]="isFieldValid('professionalInformation.noticePeriod')"
+                        >
+                          <option value="">-- Select Notice Period --</option>
+                          @for (period of noticePeriods; track period) {
+                            <option [value]="period">{{ period }}</option>
+                          }
+                        </select>
+                        @if (showError('professionalInformation.noticePeriod')) {
+                          @if (professionalInformation.get('noticePeriod')?.hasError('required')) {
+                            <div class="invalid-feedback">Notice period is required for experienced candidates.</div>
+                          }
+                        }
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              }
+
+              <!-- Expected Salary -->
+              <div class="col-md-6">
+                <label for="expectedSalary" class="form-label">Expected Salary (per annum) <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <span class="input-group-text">₹</span>
+                  <input
+                    id="expectedSalary"
+                    type="number"
+                    class="form-control"
+                    formControlName="expectedSalary"
+                    placeholder="e.g. 600000"
+                    min="15000"
+                    step="1000"
+                    [class.is-invalid]="showError('professionalInformation.expectedSalary')"
+                    [class.is-valid]="isFieldValid('professionalInformation.expectedSalary')"
+                  />
+                  <span class="input-group-text">INR</span>
+                </div>
+                @if (showError('professionalInformation.expectedSalary')) {
+                  @if (professionalInformation.get('expectedSalary')?.hasError('required')) {
+                    <div class="invalid-feedback d-block">Expected salary is required.</div>
+                  }
+                  @if (professionalInformation.get('expectedSalary')?.hasError('min')) {
+                    <div class="invalid-feedback d-block">Expected salary must be at least ₹15,000.</div>
+                  }
+                }
+                <div class="form-text">Minimum ₹15,000 per annum.</div>
+              </div>
+
+              <!-- Preferred Location -->
+              <div class="col-md-6">
+                <label for="preferredLocation" class="form-label">Preferred Work Location <span class="text-danger">*</span></label>
+                <input
+                  id="preferredLocation"
+                  type="text"
+                  class="form-control"
+                  formControlName="preferredLocation"
+                  placeholder="e.g. Bengaluru / Remote"
+                  [class.is-invalid]="showError('professionalInformation.preferredLocation')"
+                  [class.is-valid]="isFieldValid('professionalInformation.preferredLocation')"
+                />
+                @if (showError('professionalInformation.preferredLocation')) {
+                  @if (professionalInformation.get('preferredLocation')?.hasError('required')) {
+                    <div class="invalid-feedback">Preferred location is required.</div>
+                  }
+                  @if (professionalInformation.get('preferredLocation')?.hasError('minlength')) {
+                    <div class="invalid-feedback">Preferred location must be at least 2 characters long.</div>
+                  }
+                  @if (professionalInformation.get('preferredLocation')?.hasError('maxlength')) {
+                    <div class="invalid-feedback">Preferred location cannot exceed 60 characters.</div>
+                  }
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ Section D: Account Information ============ -->
+        <div class="card border-0 shadow-sm mb-4" formGroupName="accountInformation">
+          <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+            <h2 class="h5 mb-0 fw-bold"><span class="section-number">D</span> Account Information</h2>
+            <span
+              class="badge rounded-pill"
+              [class.text-bg-success]="accountInformation.valid"
+              [class.text-bg-secondary]="!accountInformation.valid"
+            >
+              {{ accountInformation.valid ? 'Section valid' : 'Incomplete' }}
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="alert alert-secondary py-2 small mb-3" role="note">
+              🔒 Passwords are used only to validate your account while filling the form. They are
+              <strong>never stored or displayed</strong> by the portal.
+            </div>
+            <div class="row g-3">
+              <!-- Username -->
+              <div class="col-md-6">
+                <label for="username" class="form-label">Username <span class="text-danger">*</span></label>
+                <input
+                  id="username"
+                  type="text"
+                  class="form-control"
+                  formControlName="username"
+                  placeholder="e.g. developer_01"
+                  autocomplete="username"
+                  [class.is-invalid]="showError('accountInformation.username')"
+                  [class.is-valid]="isFieldValid('accountInformation.username')"
+                />
+                @if (showError('accountInformation.username')) {
+                  @if (accountInformation.get('username')?.hasError('required')) {
+                    <div class="invalid-feedback">Username is required.</div>
+                  }
+                  @if (accountInformation.get('username')?.hasError('minlength')) {
+                    <div class="invalid-feedback">Username must be at least 5 characters long.</div>
+                  }
+                  @if (accountInformation.get('username')?.hasError('invalidUsername')) {
+                    <div class="invalid-feedback">
+                      Username may contain only letters, numbers and underscores, must start with a letter and
+                      cannot contain spaces.
+                    </div>
+                  }
+                  @if (accountInformation.get('username')?.hasError('maxlength')) {
+                    <div class="invalid-feedback">Username cannot exceed 20 characters.</div>
+                  }
+                }
+                <div class="form-text">5–20 characters; letters, numbers and underscores; starts with a letter.</div>
+              </div>
+
+              <!-- Password -->
+              <div class="col-md-6">
+                <label for="password" class="form-label">Password <span class="text-danger">*</span></label>
+                <input
+                  id="password"
+                  type="password"
+                  class="form-control"
+                  formControlName="password"
+                  placeholder="Create a strong password"
+                  autocomplete="new-password"
+                  [class.is-invalid]="showError('accountInformation.password')"
+                  [class.is-valid]="isFieldValid('accountInformation.password')"
+                />
+                @if (showError('accountInformation.password')) {
+                  @if (accountInformation.get('password')?.hasError('required')) {
+                    <div class="invalid-feedback">Password is required.</div>
+                  }
+                  @for (rule of passwordRules; track rule.key) {
+                    @if (showPasswordError(rule.key)) {
+                      <div class="invalid-feedback">{{ rule.message }}</div>
+                    }
+                  }
+                }
+                <!-- Live requirement checklist (individual rule indicators) -->
+                <ul class="list-unstyled small mt-2 mb-0 password-checklist">
+                  @for (rule of passwordRules; track rule.key) {
+                    <li [class.text-success]="passwordRuleOk(rule.key)" [class.text-muted]="!passwordRuleOk(rule.key)">
+                      <span aria-hidden="true">{{ passwordRuleOk(rule.key) ? '✔' : '○' }}</span>
+                      {{ rule.label }}
+                    </li>
+                  }
+                </ul>
+              </div>
+
+              <!-- Confirm Password -->
+              <div class="col-md-6">
+                <label for="confirmPassword" class="form-label">Confirm Password <span class="text-danger">*</span></label>
+                <input
+                  id="confirmPassword"
+                  type="password"
+                  class="form-control"
+                  formControlName="confirmPassword"
+                  placeholder="Re-enter your password"
+                  autocomplete="new-password"
+                  [class.is-invalid]="showError('accountInformation.confirmPassword') || showPasswordMismatch()"
+                  [class.is-valid]="isFieldValid('accountInformation.confirmPassword') && !showPasswordMismatch() && !accountInformation.hasError('passwordMismatch')"
+                />
+                @if (showError('accountInformation.confirmPassword')) {
+                  @if (accountInformation.get('confirmPassword')?.hasError('required')) {
+                    <div class="invalid-feedback">Please confirm your password.</div>
+                  }
+                }
+                <!-- FormGroup-level error produced by passwordMatchValidator -->
+                @if (showPasswordMismatch()) {
+                  <div class="invalid-feedback d-block">Password and Confirm Password do not match.</div>
+                }
+              </div>
+
+              <!-- Terms and Conditions -->
+              <div class="col-md-6">
+                <div class="form-check mt-md-4 pt-md-2">
+                  <input
+                    id="terms"
+                    type="checkbox"
+                    class="form-check-input"
+                    formControlName="terms"
+                    [class.is-invalid]="showError('accountInformation.terms')"
+                  />
+                  <label for="terms" class="form-check-label">
+                    I accept the Terms and Conditions <span class="text-danger">*</span>
+                  </label>
+                  @if (showError('accountInformation.terms')) {
+                    @if (accountInformation.get('terms')?.hasError('required')) {
+                      <div class="invalid-feedback d-block">You must accept the Terms and Conditions to continue.</div>
+                    }
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ Technical Skills (FormArray) ============ -->
+        <div class="card border-0 shadow-sm mb-4" formArrayName="skills">
+          <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+            <h2 class="h5 mb-0 fw-bold">
+              <span class="section-number">E</span> Technical Skills
+              <span class="badge text-bg-primary ms-1">{{ skills.length }} / {{ maxSkills }}</span>
+            </h2>
+            <button
+              type="button"
+              class="btn btn-sm btn-primary"
+              (click)="addSkill()"
+              [disabled]="!canAddSkill()"
+            >
+              + Add Skill
+            </button>
+          </div>
+          <div class="card-body">
+            @if (skillsLimitReached) {
+              <div class="alert alert-info py-2 small mb-3" role="status">
+                You have reached the maximum of {{ maxSkills }} skills. Remove a skill to add a different one.
+              </div>
+            }
+            @if (skills.hasError('duplicateSkill')) {
+              <div class="alert alert-danger py-2 small mb-3" role="alert">
+                <strong>Duplicate skills:</strong> each skill name must be unique (case-insensitive). Rename or remove
+                the highlighted rows — submission is blocked until duplicates are fixed.
+              </div>
+            }
+            @if (skills.length === 1) {
+              <p class="small text-muted mb-3">
+                At least one skill is required, so the Remove button is disabled while only one row exists.
+              </p>
+            }
+
+            @for (skill of skills.controls; track skill; let i = $index) {
+              <div class="row g-2 align-items-start border rounded-3 p-2 p-md-3 mb-3 mx-0 bg-light-subtle" [formGroupName]="i">
+                <div class="col-12 col-md-1 d-none d-md-flex align-items-center justify-content-center">
+                  <span class="badge text-bg-secondary rounded-pill">{{ i + 1 }}</span>
+                </div>
+                <div class="col-12 col-md-4">
+                  <label class="form-label small fw-semibold" [for]="'skill-name-' + i">
+                    Skill Name <span class="text-danger">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    [id]="'skill-name-' + i"
+                    formControlName="skillName"
+                    placeholder="e.g. Angular"
+                    [class.is-invalid]="showError('skills.' + i + '.skillName') || isDuplicateSkill(i)"
+                    [class.is-valid]="isFieldValid('skills.' + i + '.skillName') && !isDuplicateSkill(i)"
+                  />
+                  @if (showError('skills.' + i + '.skillName')) {
+                    @if (skillGroup(i).get('skillName')?.hasError('required')) {
+                      <div class="invalid-feedback">Skill name is required.</div>
+                    }
+                    @if (skillGroup(i).get('skillName')?.hasError('maxlength')) {
+                      <div class="invalid-feedback">Skill name cannot exceed 40 characters.</div>
+                    }
+                  }
+                  @if (isDuplicateSkill(i)) {
+                    <div class="invalid-feedback d-block">
+                      Duplicate skill: "{{ skillGroup(i).get('skillName')?.value?.trim() }}" is already listed above.
+                    </div>
+                  }
+                </div>
+                <div class="col-12 col-md-4">
+                  <label class="form-label small fw-semibold" [for]="'skill-proficiency-' + i">
+                    Proficiency Level <span class="text-danger">*</span>
+                  </label>
+                  <select
+                    class="form-select"
+                    [id]="'skill-proficiency-' + i"
+                    formControlName="proficiency"
+                    [class.is-invalid]="showError('skills.' + i + '.proficiency')"
+                    [class.is-valid]="isFieldValid('skills.' + i + '.proficiency')"
+                  >
+                    <option value="">-- Select Level --</option>
+                    @for (level of proficiencyLevels; track level) {
+                      <option [value]="level">{{ level }}</option>
+                    }
+                  </select>
+                  @if (showError('skills.' + i + '.proficiency')) {
+                    @if (skillGroup(i).get('proficiency')?.hasError('required')) {
+                      <div class="invalid-feedback">Proficiency level is required.</div>
+                    }
+                  }
+                </div>
+                <div class="col-12 col-md-3 d-grid align-self-md-end">
+                  <button
+                    type="button"
+                    class="btn btn-outline-danger"
+                    (click)="removeSkill(i)"
+                    [disabled]="skills.length === 1"
+                    [attr.title]="skills.length === 1 ? 'At least one skill row is required' : 'Remove this skill'"
+                  >
+                    Remove Skill
+                  </button>
+                </div>
+              </div>
+            }
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <span class="small text-muted">Skills are stored in a FormArray — use Add Skill (push) and Remove Skill (removeAt).</span>
+              <button type="button" class="btn btn-sm btn-outline-primary" (click)="addSkill()" [disabled]="!canAddSkill()">
+                + Add Skill
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ Projects (FormArray) ============ -->
+        <div class="card border-0 shadow-sm mb-4" formArrayName="projects">
+          <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+            <h2 class="h5 mb-0 fw-bold">
+              <span class="section-number">F</span> Projects
+              <span class="badge text-bg-primary ms-1">{{ projects.length }}</span>
+              <span class="badge text-bg-secondary ms-1">Optional</span>
+            </h2>
+            <button type="button" class="btn btn-sm btn-primary" (click)="addProject()">+ Add Project</button>
+          </div>
+          <div class="card-body">
+            @if (projects.length === 0) {
+              <p class="text-muted small mb-0">
+                No projects added yet. Projects are optional — click <strong>Add Project</strong> to showcase your
+                work, or submit without any.
+              </p>
+            }
+
+            @for (project of projects.controls; track project; let i = $index) {
+              <div class="border rounded-3 p-2 p-md-3 mb-3 bg-light-subtle" [formGroupName]="i">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                  <span class="fw-semibold"><span class="badge text-bg-secondary rounded-pill me-2">{{ i + 1 }}</span>Project {{ i + 1 }}</span>
+                  <button type="button" class="btn btn-sm btn-outline-danger" (click)="removeProject(i)">
+                    Remove Project
+                  </button>
+                </div>
+                <div class="row g-3">
+                  <!-- Project Title -->
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold" [for]="'project-title-' + i">
+                      Project Title <span class="text-danger">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      [id]="'project-title-' + i"
+                      formControlName="projectTitle"
+                      placeholder="e.g. Job Application Portal"
+                      [class.is-invalid]="showError('projects.' + i + '.projectTitle')"
+                      [class.is-valid]="isFieldValid('projects.' + i + '.projectTitle')"
+                    />
+                    @if (showError('projects.' + i + '.projectTitle')) {
+                      @if (projectGroup(i).get('projectTitle')?.hasError('required')) {
+                        <div class="invalid-feedback">Project title is required.</div>
+                      }
+                      @if (projectGroup(i).get('projectTitle')?.hasError('minlength')) {
+                        <div class="invalid-feedback">Project title must be at least 2 characters long.</div>
+                      }
+                      @if (projectGroup(i).get('projectTitle')?.hasError('maxlength')) {
+                        <div class="invalid-feedback">Project title cannot exceed 100 characters.</div>
+                      }
+                    }
+                  </div>
+
+                  <!-- Technologies Used -->
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold" [for]="'project-tech-' + i">
+                      Technologies Used <span class="text-danger">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      [id]="'project-tech-' + i"
+                      formControlName="technologiesUsed"
+                      placeholder="e.g. Angular, TypeScript, Bootstrap"
+                      [class.is-invalid]="showError('projects.' + i + '.technologiesUsed')"
+                      [class.is-valid]="isFieldValid('projects.' + i + '.technologiesUsed')"
+                    />
+                    @if (showError('projects.' + i + '.technologiesUsed')) {
+                      @if (projectGroup(i).get('technologiesUsed')?.hasError('required')) {
+                        <div class="invalid-feedback">Technologies used is required.</div>
+                      }
+                      @if (projectGroup(i).get('technologiesUsed')?.hasError('maxlength')) {
+                        <div class="invalid-feedback">Technologies cannot exceed 150 characters.</div>
+                      }
+                    }
+                  </div>
+
+                  <!-- Project Description -->
+                  <div class="col-12">
+                    <label class="form-label small fw-semibold" [for]="'project-desc-' + i">
+                      Project Description <span class="text-danger">*</span>
+                    </label>
+                    <textarea
+                      rows="2"
+                      class="form-control"
+                      [id]="'project-desc-' + i"
+                      formControlName="projectDescription"
+                      placeholder="Describe what the project does (at least 20 characters)"
+                      [class.is-invalid]="showError('projects.' + i + '.projectDescription')"
+                      [class.is-valid]="isFieldValid('projects.' + i + '.projectDescription')"
+                    ></textarea>
+                    @if (showError('projects.' + i + '.projectDescription')) {
+                      @if (projectGroup(i).get('projectDescription')?.hasError('required')) {
+                        <div class="invalid-feedback">Project description is required.</div>
+                      }
+                      @if (projectGroup(i).get('projectDescription')?.hasError('minlength')) {
+                        <div class="invalid-feedback">Project description must be at least 20 characters long.</div>
+                      }
+                      @if (projectGroup(i).get('projectDescription')?.hasError('maxlength')) {
+                        <div class="invalid-feedback">Project description cannot exceed 1000 characters.</div>
+                      }
+                    }
+                  </div>
+
+                  <!-- GitHub URL -->
+                  <div class="col-12">
+                    <label class="form-label small fw-semibold" [for]="'project-github-' + i">
+                      GitHub Repository URL <span class="badge text-bg-secondary">Optional</span>
+                    </label>
+                    <input
+                      type="url"
+                      class="form-control"
+                      [id]="'project-github-' + i"
+                      formControlName="githubUrl"
+                      placeholder="https://github.com/username/repository"
+                      [class.is-invalid]="showError('projects.' + i + '.githubUrl')"
+                      [class.is-valid]="isFieldValid('projects.' + i + '.githubUrl')"
+                    />
+                    @if (showError('projects.' + i + '.githubUrl')) {
+                      @if (projectGroup(i).get('githubUrl')?.hasError('invalidGithubUrl')) {
+                        <div class="invalid-feedback">
+                          Enter a valid GitHub repository URL, e.g. https://github.com/username/repository
+                        </div>
+                      }
+                    }
+                  </div>
+                </div>
+              </div>
+            }
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <span class="small text-muted">Projects are stored in a second FormArray — use Add Project (push) and Remove Project (removeAt).</span>
+              <button type="button" class="btn btn-sm btn-outline-primary" (click)="addProject()">+ Add Project</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ Submit bar ============ -->
+        <div class="card border-0 shadow-sm">
+          <div class="card-body d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div>
+              <h2 class="h5 fw-bold mb-1">Ready to submit?</h2>
+              @if (applicationForm.valid) {
+                <p class="text-muted small mb-0">
+                  Everything looks good. Your password and confirm password will be removed before the application is
+                  stored.
+                </p>
+              } @else {
+                <p class="text-muted small mb-0">
+                  Submit is disabled while the form is invalid. Use <strong>Mark All as Touched</strong> in the Form
+                  Tools panel to reveal every remaining error.
+                </p>
+              }
+            </div>
+            <div class="d-flex gap-2 flex-wrap">
+              <button type="button" class="btn btn-outline-secondary" (click)="resetApplicationForm()">Reset Form</button>
+              <button type="submit" class="btn btn-success btn-lg px-4" [disabled]="applicationForm.invalid">
+                Submit Application
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================= Sidebar column ======================= -->
+      <div class="col-lg-4">
+        <div class="sticky-sidebar">
+          <!-- Live Form State Dashboard -->
+          <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-dark text-white fw-semibold d-flex justify-content-between align-items-center">
+              <span>📊 Live Form State</span>
+              <span
+                class="badge"
+                [class.text-bg-success]="applicationForm.valid"
+                [class.text-bg-danger]="applicationForm.invalid"
+              >
+                {{ applicationForm.valid ? 'VALID' : 'INVALID' }}
+              </span>
+            </div>
+            <div class="card-body">
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <span class="badge rounded-pill" [class.text-bg-success]="applicationForm.valid" [class.text-bg-secondary]="!applicationForm.valid">
+                  valid: {{ applicationForm.valid }}
+                </span>
+                <span class="badge rounded-pill" [class.text-bg-danger]="applicationForm.invalid" [class.text-bg-secondary]="!applicationForm.invalid">
+                  invalid: {{ applicationForm.invalid }}
+                </span>
+                <span class="badge rounded-pill" [class.text-bg-info]="applicationForm.touched" [class.text-bg-secondary]="!applicationForm.touched">
+                  touched: {{ applicationForm.touched }}
+                </span>
+                <span class="badge rounded-pill" [class.text-bg-info]="applicationForm.untouched" [class.text-bg-secondary]="!applicationForm.untouched">
+                  untouched: {{ applicationForm.untouched }}
+                </span>
+                <span class="badge rounded-pill" [class.text-bg-warning]="applicationForm.dirty" [class.text-bg-secondary]="!applicationForm.dirty">
+                  dirty: {{ applicationForm.dirty }}
+                </span>
+                <span class="badge rounded-pill" [class.text-bg-warning]="applicationForm.pristine" [class.text-bg-secondary]="!applicationForm.pristine">
+                  pristine: {{ applicationForm.pristine }}
+                </span>
+              </div>
+
+              <p class="small fw-semibold mb-1">errors <span class="text-muted fw-normal">(form.errors)</span></p>
+              <pre class="json-box mb-2">{{ applicationForm.errors | json }}</pre>
+
+              <p class="small fw-semibold mb-1">
+                errors <span class="text-muted fw-normal">(accountInformation.errors)</span>
+              </p>
+              <pre class="json-box mb-2">{{ accountInformation.errors | json }}</pre>
+
+              <p class="small fw-semibold mb-1">errors <span class="text-muted fw-normal">(skills.errors)</span></p>
+              <pre class="json-box mb-3">{{ skills.errors | json }}</pre>
+
+              <p class="small fw-semibold mb-1">value <span class="text-muted fw-normal">(form.value — live preview)</span></p>
+              <pre class="json-box json-box-tall mb-0">{{ applicationForm.value | json }}</pre>
+            </div>
+          </div>
+
+          <!-- Form Tools / Demo panel -->
+          <div class="card border-0 shadow-sm">
+            <div class="card-header bg-primary text-white fw-semibold">🧰 Form Tools / Demo</div>
+            <div class="card-body d-grid gap-2">
+              <button type="button" class="btn btn-outline-primary" (click)="fillSampleApplication()">
+                Fill Sample Application <span class="small text-muted">(setValue)</span>
+              </button>
+              <button type="button" class="btn btn-outline-secondary" (click)="patchPersonalInfo()">
+                Patch Personal Info <span class="small text-muted">(patchValue)</span>
+              </button>
+              <button type="button" class="btn btn-outline-warning" (click)="markAllAsTouchedDemo()">
+                Mark All as Touched <span class="small text-muted">(markAllAsTouched)</span>
+              </button>
+              <button type="button" class="btn btn-outline-info" (click)="toggleRawValue()">
+                {{ showRawValue ? 'Hide Raw Value' : 'Show Raw Value' }} <span class="small text-muted">(getRawValue)</span>
+              </button>
+              <button type="button" class="btn btn-outline-danger" (click)="resetApplicationForm()">
+                Reset Form <span class="small text-muted">(reset)</span>
+              </button>
+
+              @if (showRawValue) {
+                <div class="mt-2">
+                  <p class="small fw-semibold mb-1">getRawValue() output</p>
+                  <pre class="json-box json-box-tall mb-0">{{ rawValueJson }}</pre>
+                </div>
+              }
+            </div>
+            <div class="card-footer small text-muted">
+              Demonstrates setValue(), patchValue(), reset(), getRawValue(), markAllAsTouched(), push() and removeAt().
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

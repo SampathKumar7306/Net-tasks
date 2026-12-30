@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+.shared-angular/
+package-lock.json
+
+# Build outputs
+dist/
+bin/
+obj/
+.angular/
+out/
+
+# Editor / OS
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*

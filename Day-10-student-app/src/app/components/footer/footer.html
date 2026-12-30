@@ -1,0 +1,44 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4 footer-top">
+      <div class="col-lg-5">
+        <a class="footer-brand" href="#home">
+          <span class="footer-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10 12 5 2 10l10 5 10-5Z" />
+              <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" />
+            </svg>
+          </span>
+          <span>{{ appName }}</span>
+        </a>
+        <p class="footer-about">
+          A small Angular practice project that brings the Header, Home and Footer components
+          together into one clean, responsive page.
+        </p>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <h3 class="footer-title">Quick Links</h3>
+        <ul class="footer-links">
+          @for (link of quickLinks; track link.fragment) {
+            <li><a [href]="'#' + link.fragment">{{ link.label }}</a></li>
+          }
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-4">
+        <h3 class="footer-title">Built With</h3>
+        <ul class="tech-list">
+          @for (tech of techStack; track tech) {
+            <li>{{ tech }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {{ currentYear }} {{ appName }}. All rights reserved.</p>
+      <p class="footer-note">Angular Fundamentals Practice Task &middot; Day 10</p>
+    </div>
+  </div>
+</footer>

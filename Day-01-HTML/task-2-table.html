@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 2 - College Course Information Table</title>
+</head>
+
+<body bgcolor="#f8fafc" text="#1f2937" link="#1d4ed8" vlink="#6d28d9">
+
+    <!-- Page heading centered using HTML attributes only (no CSS) -->
+    <h1 align="center">
+        <font color="#0f3d6e" face="Georgia" size="6">College Course Information</font>
+    </h1>
+    <p align="center">
+        <font face="Verdana" size="3" color="#475569">
+            <i>Day 01 - Task 2</i> &nbsp;|&nbsp; Academic Year 2026-27 &nbsp;|&nbsp;
+            <b>HTML-only table (no CSS)</b>
+        </font>
+    </p>
+    <p align="center">
+        <font face="Verdana" size="2">
+            <a href="task-1-lists.html">Task 1: Lists</a> &nbsp;|&nbsp;
+            <a href="task-2-table.html">Task 2: Table</a> &nbsp;|&nbsp;
+            <a href="task-3-registration-form.html">Task 3: Registration Form</a> &nbsp;|&nbsp;
+            <a href="task-4-multimedia.html">Task 4: Multimedia Gallery</a>
+        </font>
+    </p>
+    <hr color="#0f3d6e" size="3">
+
+    <p align="center">
+        <font face="Verdana" size="2" color="#334155">
+            This table demonstrates <b>&lt;thead&gt;</b>, <b>&lt;tbody&gt;</b>, <b>&lt;tfoot&gt;</b>,
+            <b>colspan</b>, <b>rowspan</b>, <b>&lt;colgroup&gt;</b> / <b>&lt;col&gt;</b> and images inside table cells.
+        </font>
+    </p>
+
+    <!-- ================================================================== -->
+    <!-- COLLEGE COURSE INFORMATION TABLE                                    -->
+    <!-- Base columns (9): Department | Image | Name | Code | Faculty |     -->
+    <!--                   Duration | Mode | Fees | Enrolled Students       -->
+    <!-- ================================================================== -->
+    <table border="1" align="center" width="96%" cellpadding="10" cellspacing="0" bordercolor="#94a3b8" bgcolor="#ffffff">
+
+        <caption>
+            <font face="Verdana" size="3" color="#0f3d6e">
+                <b>Course Details by Department - Sri Venkateswara Institute of Technology</b>
+            </font>
+        </caption>
+
+        <!-- COLUMN GROUPING: 4 groups covering the 9 columns -->
+        <colgroup>
+            <!-- Group 1: Department + Course Image (2 columns) -->
+            <col span="2" width="11%" bgcolor="#eef2ff">
+        </colgroup>
+        <colgroup>
+            <!-- Group 2: Course Details - Course Name, Course Code, Faculty (3 columns) -->
+            <col span="3" width="15%">
+        </colgroup>
+        <colgroup>
+            <!-- Group 3: Programme Schedule - Duration, Mode (2 columns) -->
+            <col span="2" width="8.5%" bgcolor="#f0fdf4">
+        </colgroup>
+        <colgroup>
+            <!-- Group 4: Fees + Enrolled Students (2 columns) -->
+            <col span="2" width="8%" bgcolor="#fff7ed">
+        </colgroup>
+
+        <!-- TABLE HEADING: two header rows using rowspan and colspan -->
+        <thead>
+            <tr bgcolor="#0f3d6e">
+                <th rowspan="2"><font color="#ffffff" face="Verdana" size="2">Department</font></th>
+                <th rowspan="2"><font color="#ffffff" face="Verdana" size="2">Course Image</font></th>
+                <th colspan="3"><font color="#ffffff" face="Verdana" size="2">Course Details</font></th>
+                <th colspan="2"><font color="#ffffff" face="Verdana" size="2">Programme Schedule</font></th>
+                <th rowspan="2"><font color="#ffffff" face="Verdana" size="2">Fees<br>(Rs. / Year)</font></th>
+                <th rowspan="2"><font color="#ffffff" face="Verdana" size="2">Enrolled<br>Students</font></th>
+            </tr>
+            <tr bgcolor="#1e40af">
+                <th><font color="#ffffff" face="Verdana" size="2">Course Name</font></th>
+                <th><font color="#ffffff" face="Verdana" size="2">Course Code</font></th>
+                <th><font color="#ffffff" face="Verdana" size="2">Faculty</font></th>
+                <th><font color="#ffffff" face="Verdana" size="2">Duration</font></th>
+                <th><font color="#ffffff" face="Verdana" size="2">Mode</font></th>
+            </tr>
+        </thead>
+
+        <!-- TABLE BODY: 7 courses across 3 departments -->
+        <tbody>
+            <!-- ===================== CSE DEPARTMENT (rowspan = 3) ===================== -->
+            <tr bgcolor="#ffffff">
+                <td rowspan="3" align="center" valign="middle" bgcolor="#e0e7ff">
+                    <font color="#1e3a8a" face="Verdana" size="4"><b>CSE</b></font><br>
+                    <font color="#3730a3" face="Verdana" size="1"><b>Computer Science &amp; Engineering</b></font><br><br>
+                    <font color="#4338ca" face="Verdana" size="1">3 Courses</font>
+                </td>
+                <td align="center" valign="middle">
+                    <img src="assets/course-cse.svg" alt="B.Tech Computer Science and Engineering course thumbnail" width="120" height="75" border="0">
+                </td>
+                <td><b>B.Tech - Computer Science &amp; Engineering</b></td>
+                <td align="center"><code>CSE101</code></td>
+                <td>Dr. K. Srinivas Rao</td>
+                <td align="center">4 Years</td>
+                <td align="center">Full Time</td>
+                <td align="right">Rs. 85,000</td>
+                <td align="center"><b>120</b></td>
+            </tr>
+            <tr bgcolor="#f8fafc">
+                <!-- Department cell is merged from the first row using rowspan="3" -->
+                <td align="center" valign="middle">
+                    <img src="assets/course-aiml.svg" alt="B.Tech Artificial Intelligence and Machine Learning course thumbnail" width="120" height="75" border="0">
+                </td>
+                <td><b>B.Tech - Artificial Intelligence &amp; Machine Learning</b></td>
+                <td align="center"><code>CSE102</code></td>
+                <td>Dr. P. Anitha</td>
+                <td align="center">4 Years</td>
+                <td align="center">Full Time</td>
+                <td align="right">Rs. 95,000</td>
+                <td align="center"><b>60</b></td>
+            </tr>
+            <tr bgcolor="#ffffff">
+                <!-- Department cell is merged from the first row using rowspan="3" -->
+                <td align="center" valign="middle">
+                    <img src="assets/course-mca.svg" alt="Master of Computer Applications course thumbnail" width="120" height="75" border="0">
+                </td>
+                <td><b>MCA - Master of Computer Applications</b></td>
+                <td align="center"><code>CSE103</code></td>
+                <td>Mr. R. Vamsi Krishna</td>
+                <td align="center">2 Years</td>
+                <td align="center">Full Time</td>
+                <td align="right">Rs. 70,000</td>
+                <td align="center"><b>60</b></td>
+            </tr>
+
+            <!-- ===================== ECE DEPARTMENT (rowspan = 2) ===================== -->
+            <tr bgcolor="#f8fafc">
+                <td rowspan="2" align="center" valign="middle" bgcolor="#dcfce7">
+                    <font color="#166534" face="Verdana" size="4"><b>ECE</b></font><br>
+                    <font color="#166534" face="Verdana" size="1"><b>Electronics &amp; Communication Engineering</b></font><br><br>
+                    <font color="#15803d" face="Verdana" size="1">2 Courses</font>
+                </td>
+                <td align="center" valign="middle">
+                    <img src="assets/course-ece.svg" alt="B.Tech Electronics and Communication Engineering course thumbnail" width="120" height="75" border="0">
+                </td>
+                <td><b>B.Tech - Electronics &amp; Communication Engineering</b></td>
+                <td align="center"><code>ECE101</code></td>
+                <td>Dr. M. Ramesh</td>
+                <td align="center">4 Years</td>
+                <td align="center">Full Time</td>
+                <td align="right">Rs. 80,000</td>
+                <td align="center"><b>120</b></td>
+            </tr>
+            <tr bgcolor="#ffffff">
+                <!-- Department cell is merged from the previous row using rowspan="2" -->
+                <td align="center" valign="middle">
+                    <img src="assets/course-vlsi.svg" alt="M.Tech VLSI Design course thumbnail" width="120" height="75" border="0">
+                </td>
+                <td><b>M.Tech - VLSI Design</b></td>
+                <td align="center"><code>ECE102</code></td>
+                <td>Mrs. S. Lakshmi</td>
+                <td align="center">2 Years</td>
+                <td align="center">Full Time</td>
+                <td align="right">Rs. 90,000</td>
+                <td align="center"><b>40</b></td>
+            </tr>
+
+            <!-- ===================== MANAGEMENT DEPARTMENT (rowspan = 2) ===================== -->
+            <tr bgcolor="#f8fafc">
+                <td rowspan="2" align="center" valign="middle" bgcolor="#ffedd5">
+                    <font color="#9a3412" face="Verdana" size="4"><b>MGT</b></font><br>
+                    <font color="#9a3412" face="Verdana" size="1"><b>Management Studies</b></font><br><br>
+                    <font color="#c2410c" face="Verdana" size="1">2 Courses</font>
+                </td>
+                <td align="center" valign="middle">
+                    <img src="assets/course-bba.svg" alt="Bachelor of Business Administration course thumbnail" width="120" height="75" border="0">
+                </td>
+                <td><b>BBA - Bachelor of Business Administration</b></td>
+                <td align="center"><code>MGT101</code></td>
+                <td>Dr. A. Priya</td>
+                <td align="center">3 Years</td>
+                <td align="center">Full Time</td>
+                <td align="right">Rs. 55,000</td>
+                <td align="center"><b>90</b></td>
+            </tr>
+            <tr bgcolor="#ffffff">
+                <!-- Department cell is merged from the previous row using rowspan="2" -->
+                <td align="center" valign="middle">
+                    <img src="assets/course-mba.svg" alt="Master of Business Administration course thumbnail" width="120" height="75" border="0">
+                </td>
+                <td><b>MBA - Master of Business Administration</b></td>
+                <td align="center"><code>MGT102</code></td>
+                <td>Prof. S. Naveen</td>
+                <td align="center">2 Years</td>
+                <td align="center">Full Time</td>
+                <td align="right">Rs. 1,10,000</td>
+                <td align="center"><b>120</b></td>
+            </tr>
+        </tbody>
+
+        <!-- TABLE FOOTER: totals and summary using colspan -->
+        <tfoot>
+            <tr bgcolor="#dbeafe">
+                <td colspan="7" align="right">
+                    <font face="Verdana" size="2" color="#1e3a8a">
+                        <b>Total Courses Offered: 7 &nbsp;|&nbsp; Departments: 3 &nbsp;|&nbsp; Total Enrolled Students:</b>
+                    </font>
+                </td>
+                <td colspan="2" align="center" bgcolor="#bfdbfe">
+                    <font face="Verdana" size="4" color="#1e3a8a"><b>610</b></font>
+                </td>
+            </tr>
+            <tr bgcolor="#eff6ff">
+                <td colspan="9" align="center">
+                    <font face="Verdana" size="1" color="#334155">
+                        <b>Note:</b> Fees shown are per year and exclude hostel and examination charges.
+                        &nbsp;|&nbsp; Average students per course: 87 &nbsp;|&nbsp; Data updated on 29-12-2026
+                    </font>
+                </td>
+            </tr>
+        </tfoot>
+
+    </table>
+
+    <br>
+
+    <!-- Brief explanation of the table features for easy evaluation -->
+    <table align="center" width="96%" border="1" cellpadding="10" cellspacing="0" bordercolor="#cbd5e1" bgcolor="#fffbeb">
+        <tr bgcolor="#fef3c7">
+            <th colspan="3"><font face="Verdana" size="2" color="#92400e">How the Table Requirements Are Demonstrated</font></th>
+        </tr>
+        <tr>
+            <td width="22%"><b><font face="Verdana" size="2">Row Merging</font></b></td>
+            <td width="22%"><code>rowspan</code></td>
+            <td><font face="Verdana" size="2">The Department column cells are merged across their courses (<b>rowspan="3"</b> for CSE and <b>rowspan="2"</b> for ECE and Management). Header cells also use rowspan="2".</font></td>
+        </tr>
+        <tr bgcolor="#fffdf5">
+            <td><b><font face="Verdana" size="2">Column Merging</font></b></td>
+            <td><code>colspan</code></td>
+            <td><font face="Verdana" size="2">Group headings ("Course Details", "Programme Schedule"), the footer total and the footer note use <b>colspan</b>.</font></td>
+        </tr>
+        <tr>
+            <td><b><font face="Verdana" size="2">Column Grouping</font></b></td>
+            <td><code>&lt;colgroup&gt;</code>, <code>&lt;col&gt;</code></td>
+            <td><font face="Verdana" size="2">Four column groups style the Department / Image, Course Details, Schedule and Fees / Enrolled columns using the HTML <b>span</b>, <b>width</b> and <b>bgcolor</b> attributes.</font></td>
+        </tr>
+        <tr bgcolor="#fffdf5">
+            <td><b><font face="Verdana" size="2">Images in Cells</font></b></td>
+            <td><code>&lt;img&gt;</code></td>
+            <td><font face="Verdana" size="2">Every course row has a local course thumbnail image inside a <code>&lt;td&gt;</code> with proper <b>alt</b> text, width and height.</font></td>
+        </tr>
+        <tr>
+            <td><b><font face="Verdana" size="2">Table Sections</font></b></td>
+            <td><code>thead</code>, <code>tbody</code>, <code>tfoot</code></td>
+            <td><font face="Verdana" size="2">Headings are inside <b>&lt;thead&gt;</b>, the 7 course records are inside <b>&lt;tbody&gt;</b> and totals are inside <b>&lt;tfoot&gt;</b>.</font></td>
+        </tr>
+    </table>
+
+    <br>
+    <hr color="#0f3d6e" size="2">
+    <p align="center">
+        <font face="Verdana" size="2" color="#64748b">
+            &copy; 2026 Full Stack .NET Training &nbsp;|&nbsp; Day 01 - Task 2: HTML Table
+        </font>
+    </p>
+
+</body>
+
+</html>

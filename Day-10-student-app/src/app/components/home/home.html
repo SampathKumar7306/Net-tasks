@@ -1,0 +1,129 @@
+<section id="home" class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <span class="hero-pill">
+          <span class="pill-dot"></span>
+          Built with {{ angularVersion }} &middot; Standalone Components
+        </span>
+        <h1 class="hero-title">
+          Welcome to <span class="text-gradient">Student App</span>
+        </h1>
+        <p class="hero-lead">
+          A simple, modern single-page application created to explore the fundamentals of Angular.
+          Everything on this page is assembled from reusable components &mdash; a header, a home view
+          and a footer &mdash; styled with clean, responsive CSS.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-brand" href="#features">Explore the features</a>
+          <a class="btn btn-ghost" href="#why-angular">Why Angular?</a>
+        </div>
+        <ul class="hero-points">
+          @for (point of heroPoints; track point) {
+            <li>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12 5 5 9-10" />
+              </svg>
+              {{ point }}
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="code-card" role="img" aria-label="Example Angular component written in TypeScript">
+          <div class="code-top" aria-hidden="true">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-amber"></span>
+            <span class="dot dot-green"></span>
+            <span class="code-file">home.ts</span>
+          </div>
+          <pre class="code-body" aria-hidden="true"><code><span class="c-key">import</span> {{ '{' }} <span class="c-var">Component</span> {{ '}' }} <span class="c-key">from</span> <span class="c-str">'&#64;angular/core'</span>;
+
+<span class="c-dec">&#64;Component</span>({{ '{' }}
+  <span class="c-prop">selector</span>: <span class="c-str">'app-home'</span>,
+  <span class="c-prop">templateUrl</span>: <span class="c-str">'./home.html'</span>,
+  <span class="c-prop">styleUrl</span>: <span class="c-str">'./home.css'</span>,
+{{ '}' }})
+<span class="c-key">export class</span> <span class="c-var">Home</span> {{ '{' }}
+  <span class="c-prop">title</span> = <span class="c-str">'Student App'</span>;
+{{ '}' }}</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="section features">
+  <div class="container">
+    <div class="section-heading text-center">
+      <span class="eyebrow">What is inside</span>
+      <h2>Angular building blocks in action</h2>
+      <p>
+        Angular is a TypeScript-based framework for building scalable single-page applications.
+        Here are the core ideas this small project puts on display.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      @for (feature of features; track feature.title; let i = $index) {
+        <div class="col-md-6 col-xl-3">
+          <article class="feature-card h-100">
+            <span class="feature-index" aria-hidden="true">0{{ i + 1 }}</span>
+            <span class="feature-badge" aria-hidden="true">{{ feature.badge }}</span>
+            <h3>{{ feature.title }}</h3>
+            <p>{{ feature.description }}</p>
+          </article>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section id="why-angular" class="section why">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="eyebrow">Why Angular?</span>
+        <h2>A complete platform for modern web apps</h2>
+        <p class="why-text">
+          Angular gives teams a batteries-included toolkit: components, templates, dependency injection,
+          routing, forms and HTTP utilities, all maintained together so everything works in harmony.
+        </p>
+        <ul class="check-list">
+          @for (item of checklist; track item; let i = $index) {
+            <li>
+              <span class="check-mark" aria-hidden="true">{{ i + 1 }}</span>
+              <span>{{ item }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="row g-3">
+          @for (item of highlights; track item.label) {
+            <div class="col-sm-6">
+              <div class="highlight-card h-100">
+                <span class="highlight-value">{{ item.value }}</span>
+                <h3>{{ item.label }}</h3>
+                <p>{{ item.description }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="next-steps">
+      <div>
+        <h3>Ready to try Angular yourself?</h3>
+        <p>Install the Angular CLI and create your own project in two commands.</p>
+      </div>
+      <div class="next-steps-code">
+        <code>npm install -g &#64;angular/cli</code>
+        <code>ng new my-first-app</code>
+      </div>
+    </div>
+  </div>
+</section>

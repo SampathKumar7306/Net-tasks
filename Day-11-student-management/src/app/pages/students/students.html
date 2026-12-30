@@ -1,0 +1,68 @@
+<section class="students-page">
+  <div class="container">
+    <header class="page-head">
+      <span class="eyebrow">Student Directory</span>
+      <h1>Meet Our Students</h1>
+      <p>
+        Browse the student directory and filter by department, or open a profile to view complete details.
+        Filtering uses query parameter routing, so every view has its own shareable link.
+      </p>
+    </header>
+
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filter students by department">
+        <a
+          class="filter-pill"
+          routerLink="/students"
+          [queryParams]="{}"
+          [class.active]="department() === null"
+        >All Departments</a>
+        @for (dept of departments; track dept.code) {
+          <a
+            class="filter-pill"
+            [routerLink]="['/students']"
+            [queryParams]="{ department: dept.code }"
+            [class.active]="department() === dept.code"
+          >{{ dept.code }}</a>
+        }
+      </div>
+
+      <p class="result-summary" aria-live="polite">
+        Showing <strong>{{ filteredStudents().length }}</strong> of <strong>{{ totalStudents }}</strong> students
+        @if (activeDepartment(); as dept) {
+          <span class="summary-chip">{{ dept.code }} &middot; {{ dept.name }}</span>
+        } @else {
+          <span class="summary-chip">All departments</span>
+        }
+      </p>
+    </div>
+
+    @if (filteredStudents().length > 0) {
+      <div class="row g-4">
+        @for (student of filteredStudents(); track student.id) {
+          <div class="col-sm-6 col-lg-4 col-xxl-3">
+            <app-student-card [student]="student"></app-student-card>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <span class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+        </span>
+        <h2>No students found</h2>
+        <p>
+          @if (activeDepartment(); as dept) {
+            There are no students listed under the <strong>{{ dept.code }}</strong> department right now.
+          } @else {
+            No student records are available at the moment.
+          }
+        </p>
+        <a class="btn-reset" routerLink="/students" [queryParams]="{}">Show all students</a>
+      </div>
+    }
+  </div>
+</section>

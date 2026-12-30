@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Day 05 - User Authentication: Protected home page showing the logged-in user's details, session information and storage controls.">
+  <title>Home · AuthFlow | Day 05 User Authentication</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<!--
+  The "auth-pending" class hides the protected content until js/home.js checks
+  sessionStorage. If there is no active login session the script redirects to
+  login.html before anything private is shown.
+-->
+<body class="home-page auth-pending">
+
+  <!-- ==================== TOP BAR ==================== -->
+  <header class="topbar protected">
+    <div class="container topbar-inner">
+      <a class="brand brand-dark" href="home.html" aria-label="AuthFlow home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <polyline points="9 12 11 14 15 10" />
+          </svg>
+        </span>
+        <span class="brand-text">AuthFlow<small>Day 05 · User Authentication</small></span>
+      </a>
+
+      <div class="topbar-actions">
+        <div class="user-chip" title="Logged-in user">
+          <span class="avatar avatar-sm" id="navAvatar" aria-hidden="true">--</span>
+          <span class="user-chip-text">
+            <strong id="navUserName">&hellip;</strong>
+            <small>Logged in</small>
+          </span>
+        </div>
+        <!-- PROPERTY WAY: logoutBtn.onclick is assigned in js/home.js -->
+        <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== DASHBOARD ==================== -->
+  <main class="container dashboard protected" id="dashboard">
+
+    <!-- Welcome card -->
+    <section class="welcome-card" aria-labelledby="welcomeHeading">
+      <div class="welcome-card-glow" aria-hidden="true"></div>
+      <div class="welcome-main">
+        <p class="welcome-eyebrow" id="welcomeEyebrow">Login successful</p>
+        <h1 id="welcomeHeading">Welcome!</h1>
+        <p class="welcome-subtitle" id="welcomeSubtitle"></p>
+        <div class="welcome-actions">
+          <a class="btn btn-light" href="#accountDetails">View account details</a>
+          <a class="btn btn-glass" href="#browserStorage">Inspect browser storage</a>
+        </div>
+      </div>
+      <div class="welcome-avatar" id="welcomeAvatar" aria-hidden="true">--</div>
+    </section>
+
+    <!-- Account details + session -->
+    <div class="dashboard-grid">
+      <section class="panel" id="accountDetails" aria-labelledby="accountDetailsTitle">
+        <header class="panel-head">
+          <div>
+            <h2 id="accountDetailsTitle">Account details</h2>
+            <p class="panel-kicker">Registered user &middot; read from <code>localStorage</code></p>
+          </div>
+          <span class="pill pill-green">Persistent</span>
+        </header>
+
+        <dl class="detail-list">
+          <div class="detail-row">
+            <dt>Full name</dt>
+            <dd id="detailFullName">&mdash;</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Username</dt>
+            <dd id="detailUsername">&mdash;</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Email address</dt>
+            <dd id="detailEmail">&mdash;</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Registered on</dt>
+            <dd id="detailRegisteredAt">&mdash;</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Storage key</dt>
+            <dd><code>registeredUser</code> <span class="muted">(localStorage)</span></dd>
+          </div>
+        </dl>
+
+        <div class="panel-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="refreshDetailsBtn">Reload details from storage</button>
+          <span class="action-note" id="detailsRefreshedNote" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="sessionTitle">
+        <header class="panel-head">
+          <div>
+            <h2 id="sessionTitle">Active login session</h2>
+            <p class="panel-kicker">Login status &middot; read from <code>sessionStorage</code></p>
+          </div>
+          <span class="pill pill-indigo">This tab only</span>
+        </header>
+
+        <dl class="detail-list">
+          <div class="detail-row">
+            <dt>Signed in as</dt>
+            <dd id="sessionUser">&mdash;</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Login time</dt>
+            <dd id="sessionLoginTime">&mdash;</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Session ID</dt>
+            <dd><code id="sessionId">&mdash;</code></dd>
+          </div>
+          <div class="detail-row">
+            <dt>Storage key</dt>
+            <dd><code>loggedInUser</code> <span class="muted">(sessionStorage)</span></dd>
+          </div>
+          <div class="detail-row">
+            <dt>Lifetime</dt>
+            <dd>Ends when this tab or browser is closed, or when you log out</dd>
+          </div>
+        </dl>
+
+        <p class="panel-note">
+          Anyone who opens <code>home.html</code> without this session is redirected to <code>login.html</code>.
+        </p>
+      </section>
+    </div>
+
+    <!-- Account actions -->
+    <section class="panel" aria-labelledby="actionsTitle">
+      <header class="panel-head">
+        <div>
+          <h2 id="actionsTitle">Account actions</h2>
+          <p class="panel-kicker">Logout, or wipe every trace of this demo account from the browser</p>
+        </div>
+      </header>
+
+      <div class="actions-grid">
+        <article class="action-card">
+          <span class="action-icon icon-indigo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+          </span>
+          <h3>Log out</h3>
+          <p>
+            Removes only the login session with <code>sessionStorage.removeItem("loggedInUser")</code> and returns to
+            the login page. Your registered account stays saved in <code>localStorage</code>, so you can log in again.
+          </p>
+          <button type="button" class="btn btn-primary btn-sm" id="logoutActionBtn">Logout</button>
+        </article>
+
+        <article class="action-card action-card-danger">
+          <span class="action-icon icon-red" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <polyline points="3 6 5 6 21 6" />
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+              <path d="M10 11v6M14 11v6" />
+              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+            </svg>
+          </span>
+          <h3>Reset all local data</h3>
+          <p>
+            Deletes the saved account with <code>localStorage.removeItem()</code>, wipes any remaining local data with
+            <code>localStorage.clear()</code>, and clears the session with <code>sessionStorage.clear()</code>. You
+            will be taken back to the registration page.
+          </p>
+          <!-- addEventListener("click") shows a confirmation panel created with document.createElement() -->
+          <button type="button" class="btn btn-danger btn-sm" id="resetDataBtn">Reset all local data</button>
+          <!-- The confirmation panel is created here dynamically and removed with .remove() -->
+          <div id="resetConfirmHost" aria-live="assertive"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Browser storage inspector -->
+    <section class="panel" id="browserStorage" aria-labelledby="storageTitle">
+      <header class="panel-head">
+        <div>
+          <h2 id="storageTitle">Browser storage inspector</h2>
+          <p class="panel-kicker">A live snapshot read with <code>getItem()</code> &mdash; the password is never shown</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="refreshStorageBtn">Refresh view</button>
+      </header>
+
+      <div class="storage-grid">
+        <div class="storage-box">
+          <h3><span class="storage-dot dot-green" aria-hidden="true"></span>localStorage <span class="pill pill-green">Persistent</span></h3>
+          <pre class="storage-code" id="localStorageView" tabindex="0" aria-label="localStorage contents">Reading&hellip;</pre>
+        </div>
+        <div class="storage-box">
+          <h3><span class="storage-dot dot-indigo" aria-hidden="true"></span>sessionStorage <span class="pill pill-indigo">Per tab</span></h3>
+          <pre class="storage-code" id="sessionStorageView" tabindex="0" aria-label="sessionStorage contents">Reading&hellip;</pre>
+        </div>
+      </div>
+
+      <!-- ATTRIBUTE WAY: inline onclick handler calls showStorageTip() in js/home.js -->
+      <button type="button" class="tip-toggle" id="storageTipBtn" onclick="showStorageTip()" aria-expanded="false"
+        aria-controls="storageTip">LocalStorage vs sessionStorage &mdash; what is the difference?</button>
+      <div class="storage-tip" id="storageTip" hidden></div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer protected">
+    <div class="container footer-inner">
+      <p><strong>AuthFlow</strong> &middot; Day 05 &mdash; User Authentication (HTML, CSS &amp; Vanilla JavaScript)</p>
+      <p class="footer-muted">Frontend learning demo &mdash; authentication is not secure without a backend. See <code>README.md</code>.</p>
+    </div>
+  </footer>
+
+  <!-- External JavaScript for the protected home page -->
+  <script src="js/home.js"></script>
+</body>
+
+</html>

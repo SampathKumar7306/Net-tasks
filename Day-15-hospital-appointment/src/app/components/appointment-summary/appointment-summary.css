@@ -1,0 +1,55 @@
+:host {
+  display: block;
+}
+
+.summary-card {
+  border-top: 4px solid #0d6efd;
+  transition: transform 0.2s ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-2px);
+}
+
+.summary-label {
+  color: #64748b;
+  letter-spacing: 0.04em;
+}
+
+.summary-value {
+  color: #0f172a;
+  line-height: 1;
+}
+
+.summary-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 1rem;
+  flex-shrink: 0;
+}
+
+.summary-icon-total {
+  background-color: #e7f1ff;
+  color: #0d6efd;
+}
+
+.summary-icon-confirmed {
+  background-color: #d1fae5;
+  color: #198754;
+}
+
+.summary-icon-cancelled {
+  background-color: #fee2e2;
+  color: #dc3545;
+}
+
+.col-md-4:nth-child(2) .summary-card {
+  border-top-color: #198754;
+}
+
+.col-md-4:nth-child(3) .summary-card {
+  border-top-color: #dc3545;
+}

@@ -1,0 +1,325 @@
+<div class="container py-4 py-lg-5">
+  <!-- ================= Not found ================= -->
+  @if (!loading && !application) {
+    <div class="card border-0 shadow-sm mx-auto not-found-card">
+      <div class="card-body text-center p-4 p-md-5">
+        <div class="display-4 mb-2" aria-hidden="true">🔍</div>
+        <h1 class="h4 fw-bold">Application Not Found</h1>
+        <div class="alert alert-warning mt-3 mb-4" role="alert">
+          No application exists with ID <strong>{{ requestedId }}</strong
+          >. It may have been deleted, or the link is incorrect.
+        </div>
+        <a class="btn btn-primary px-4" routerLink="/applications">← Back to Applications</a>
+      </div>
+    </div>
+  }
+
+  <!-- ================= Details ================= -->
+  @if (application; as app) {
+    <!-- Heading -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-3 mb-4">
+      <div>
+        <span class="badge text-bg-primary-subtle text-primary-emphasis mb-2">Application #{{ app.id }}</span>
+        <h1 class="h2 fw-bold mb-1">{{ app.personalInformation.fullName | titlecase }}</h1>
+        <p class="text-muted mb-0">
+          Applying for <strong class="text-body">{{ app.professionalInformation.jobRole }}</strong>
+          <span class="mx-1">·</span>
+          <span>{{ app.professionalInformation.preferredLocation }}</span>
+        </p>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <a class="btn btn-outline-primary" routerLink="/applications">← Back to Applications</a>
+        <a class="btn btn-primary" routerLink="/apply">Apply Again</a>
+      </div>
+    </div>
+
+    <!-- Summary strip -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100 summary-card">
+          <div class="card-body">
+            <p class="small text-muted mb-1">Expected Salary</p>
+            <p class="h5 fw-bold mb-0">
+              {{ app.professionalInformation.expectedSalary | currency: 'INR' : 'symbol' : '1.0-0' }}
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100 summary-card">
+          <div class="card-body">
+            <p class="small text-muted mb-1">Experience</p>
+            <p class="fw-bold mb-0 small">{{ app.professionalInformation | experienceLabel }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100 summary-card">
+          <div class="card-body">
+            <p class="small text-muted mb-1">Qualification</p>
+            <p class="h5 fw-bold mb-0">{{ app.educationalInformation.qualification }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100 summary-card">
+          <div class="card-body">
+            <p class="small text-muted mb-1">Skills / Projects</p>
+            <p class="h5 fw-bold mb-0">
+              {{ app.skills.length }} <span class="fw-normal text-muted">skills</span> ·
+              {{ app.projects.length }} <span class="fw-normal text-muted">projects</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- ============ Left column ============ -->
+      <div class="col-lg-7">
+        <!-- Personal Information -->
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-header bg-white py-3">
+            <h2 class="h5 fw-bold mb-0"><span class="section-number">A</span> Personal Information</h2>
+          </div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <p class="detail-label">Full Name</p>
+                <p class="detail-value">{{ app.personalInformation.fullName | titlecase }}</p>
+              </div>
+              <div class="col-sm-6">
+                <p class="detail-label">Email Address</p>
+                <p class="detail-value">
+                  <a [href]="'mailto:' + app.personalInformation.email">{{ app.personalInformation.email }}</a>
+                </p>
+              </div>
+              <div class="col-sm-6">
+                <p class="detail-label">Phone Number</p>
+                <p class="detail-value">{{ app.personalInformation.phoneNumber }}</p>
+              </div>
+              <div class="col-sm-6">
+                <p class="detail-label">Date of Birth</p>
+                <p class="detail-value">
+                  {{ app.personalInformation.dateOfBirth | date: 'dd MMMM yyyy' : 'UTC' }}
+                </p>
+              </div>
+              <div class="col-sm-6">
+                <p class="detail-label">Gender</p>
+                <p class="detail-value">{{ app.personalInformation.gender }}</p>
+              </div>
+              <div class="col-sm-6">
+                <p class="detail-label">City / PIN Code</p>
+                <p class="detail-value">
+                  {{ app.personalInformation.city | titlecase }} — {{ app.personalInformation.pinCode }}
+                </p>
+              </div>
+              <div class="col-12">
+                <p class="detail-label">Address</p>
+                <p class="detail-value mb-0">{{ app.personalInformation.address }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Educational Information -->
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-header bg-white py-3">
+            <h2 class="h5 fw-bold mb-0"><span class="section-number">B</span> Educational Information</h2>
+          </div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <p class="detail-label">Qualification</p>
+                <p class="detail-value">
+                  <span class="badge text-bg-primary">{{ app.educationalInformation.qualification }}</span>
+                </p>
+              </div>
+              <div class="col-sm-6">
+                <p class="detail-label">Specialization</p>
+                <p class="detail-value">{{ app.educationalInformation.specialization }}</p>
+              </div>
+              <div class="col-sm-6">
+                <p class="detail-label">College / University</p>
+                <p class="detail-value">{{ app.educationalInformation.collegeName }}</p>
+              </div>
+              <div class="col-sm-3">
+                <p class="detail-label">Graduation Year</p>
+                <p class="detail-value">{{ app.educationalInformation.graduationYear }}</p>
+              </div>
+              <div class="col-sm-3">
+                <p class="detail-label">Percentage</p>
+                <p class="detail-value">{{ app.educationalInformation.percentage }}%</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Projects -->
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h2 class="h5 fw-bold mb-0"><span class="section-number">F</span> Projects</h2>
+            <span class="badge rounded-pill text-bg-primary">{{ app.projects.length }}</span>
+          </div>
+          <div class="card-body">
+            @if (!hasProjects) {
+              <p class="text-muted mb-0">No projects were added to this application.</p>
+            } @else {
+              <div class="row g-3">
+                @for (project of app.projects; track $index) {
+                  <div class="col-12">
+                    <div class="border rounded-3 p-3 bg-light-subtle h-100">
+                      <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                        <h3 class="h6 fw-bold mb-0">{{ project.projectTitle }}</h3>
+                        @if (project.githubUrl) {
+                          <a
+                            class="btn btn-sm btn-outline-dark"
+                            [href]="project.githubUrl"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            GitHub Repository ↗
+                          </a>
+                        } @else {
+                          <span class="badge text-bg-secondary">No repository link</span>
+                        }
+                      </div>
+                      <p class="mb-2">{{ project.projectDescription }}</p>
+                      <p class="small text-muted mb-0">
+                        <strong>Tech stack:</strong> {{ project.technologiesUsed }}
+                      </p>
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ Right column ============ -->
+      <div class="col-lg-5">
+        <!-- Professional Information -->
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-header bg-white py-3">
+            <h2 class="h5 fw-bold mb-0"><span class="section-number">C</span> Professional Information</h2>
+          </div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-12">
+                <p class="detail-label">Job Role</p>
+                <p class="detail-value">
+                  <span class="badge text-bg-success">{{ app.professionalInformation.jobRole }}</span>
+                </p>
+              </div>
+              <div class="col-12">
+                <p class="detail-label">Experience</p>
+                <p class="detail-value">
+                  <span
+                    class="badge rounded-pill"
+                    [class.text-bg-info]="app.professionalInformation.experienceType === 'Fresher'"
+                    [class.text-bg-warning]="app.professionalInformation.experienceType === 'Experienced'"
+                  >
+                    {{ app.professionalInformation.experienceType }}
+                  </span>
+                  <span class="ms-2 small text-muted">{{ app.professionalInformation | experienceLabel }}</span>
+                </p>
+              </div>
+              @if (app.professionalInformation.experienceType === 'Experienced') {
+                <div class="col-sm-6">
+                  <p class="detail-label">Years of Experience</p>
+                  <p class="detail-value">{{ app.professionalInformation.yearsOfExperience }} year(s)</p>
+                </div>
+                <div class="col-sm-6">
+                  <p class="detail-label">Notice Period</p>
+                  <p class="detail-value">{{ app.professionalInformation.noticePeriod }}</p>
+                </div>
+                <div class="col-12">
+                  <p class="detail-label">Previous Company</p>
+                  <p class="detail-value">{{ app.professionalInformation.previousCompany }}</p>
+                </div>
+              }
+              <div class="col-sm-6">
+                <p class="detail-label">Expected Salary</p>
+                <p class="detail-value fw-semibold">
+                  {{ app.professionalInformation.expectedSalary | currency: 'INR' : 'symbol' : '1.0-0' }} per annum
+                </p>
+              </div>
+              <div class="col-sm-6">
+                <p class="detail-label">Preferred Location</p>
+                <p class="detail-value">{{ app.professionalInformation.preferredLocation }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Technical Skills -->
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h2 class="h5 fw-bold mb-0"><span class="section-number">E</span> Technical Skills</h2>
+            <span class="badge rounded-pill text-bg-primary">{{ app.skills.length }}</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-sm table-striped align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Skill</th>
+                  <th scope="col">Proficiency</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (skill of app.skills; track $index) {
+                  <tr>
+                    <td class="text-muted">{{ $index + 1 }}</td>
+                    <td class="fw-semibold">{{ skill.skillName | titlecase }}</td>
+                    <td>
+                      <span
+                        class="badge rounded-pill"
+                        [class.text-bg-success]="skill.proficiency === 'Advanced'"
+                        [class.text-bg-info]="skill.proficiency === 'Intermediate'"
+                        [class.text-bg-secondary]="skill.proficiency === 'Beginner'"
+                      >
+                        {{ skill.proficiency }}
+                      </span>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Account Information (no passwords) -->
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-white py-3">
+            <h2 class="h5 fw-bold mb-0"><span class="section-number">D</span> Account Information</h2>
+          </div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <p class="detail-label">Username</p>
+                <p class="detail-value">{{ app.accountInformation.username | uppercase }}</p>
+              </div>
+              <div class="col-sm-6">
+                <p class="detail-label">Terms &amp; Conditions</p>
+                <p class="detail-value">
+                  <span class="badge text-bg-success">Accepted</span>
+                </p>
+              </div>
+              <div class="col-12">
+                <div class="alert alert-secondary small mb-0 py-2" role="note">
+                  🔒 Password and Confirm Password are never stored, so they cannot be displayed here.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-center mt-4">
+      <a class="btn btn-primary px-5" routerLink="/applications">← Back to Applications</a>
+    </div>
+  }
+</div>

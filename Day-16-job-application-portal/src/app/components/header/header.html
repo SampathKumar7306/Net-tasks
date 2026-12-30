@@ -1,0 +1,42 @@
+<nav class="navbar navbar-expand-md navbar-dark bg-primary shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" routerLink="/home">
+      <span class="brand-mark" aria-hidden="true">JP</span>
+      <span>{{ appName }}</span>
+    </a>
+
+    <!--
+      Bootstrap's collapse toggle needs Bootstrap JS. To keep the app dependency-free
+      the links simply wrap on small screens (d-flex flex-wrap) and stay fully usable.
+    -->
+    <ul class="navbar-nav ms-auto mb-0 d-flex flex-row flex-wrap gap-1 gap-md-2">
+      <li class="nav-item">
+        <a
+          class="nav-link px-2 px-md-3"
+          routerLink="/home"
+          routerLinkActive="active fw-semibold"
+          ariaCurrentWhenActive="page"
+          >Home</a
+        >
+      </li>
+      <li class="nav-item">
+        <a
+          class="nav-link px-2 px-md-3"
+          routerLink="/apply"
+          routerLinkActive="active fw-semibold"
+          ariaCurrentWhenActive="page"
+          >Apply Now</a
+        >
+      </li>
+      <li class="nav-item">
+        <a
+          class="nav-link px-2 px-md-3"
+          routerLink="/applications"
+          routerLinkActive="active fw-semibold"
+          ariaCurrentWhenActive="page"
+          >Applications</a
+        >
+      </li>
+    </ul>
+  </div>
+</nav>

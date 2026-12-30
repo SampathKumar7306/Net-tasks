@@ -1,0 +1,63 @@
+.app-navbar {
+  background: linear-gradient(90deg, #0b1224 0%, #17153d 60%, #241b52 100%);
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.navbar-brand {
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.7rem;
+  color: #1b1300;
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
+}
+
+.brand-accent {
+  color: #fbbf24;
+}
+
+.nav-link {
+  position: relative;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
+  padding: 0.5rem 1rem !important;
+  border-radius: 999px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.nav-link.active {
+  color: #fff;
+  background-color: rgba(251, 191, 36, 0.18);
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(251, 191, 36, 0.35);
+}
+
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    padding-bottom: 0.5rem;
+  }
+
+  .nav-link {
+    margin-top: 0.25rem;
+  }
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="M.Tech VLSI course thumbnail">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4338ca"/>
+      <stop offset="100%" stop-color="#7e22ce"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="200" rx="18" fill="url(#bg)"/>
+  <circle cx="292" cy="18" r="86" fill="#ffffff" opacity="0.10"/>
+  <circle cx="16" cy="206" r="64" fill="#000000" opacity="0.12"/>
+  <circle cx="246" cy="168" r="36" fill="#ffffff" opacity="0.08"/>
+  <rect x="24" y="24" width="60" height="60" rx="15" fill="#ffffff" opacity="0.18"/>
+  <polyline points="32,56 40,56 44,42 50,68 55,46 60,56 76,56" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="76" cy="56" r="3.5" fill="#5eead4"/>
+  <text x="26" y="132" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="23" font-weight="700" fill="#ffffff">M.Tech VLSI</text>
+  <text x="26" y="154" font-family="'Segoe UI', 'Trebuchet MS', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#ffffff" opacity="0.9" letter-spacing="1.5">CHIP DESIGN · 2 YEARS</text>
+  <rect x="26" y="167" width="56" height="5" rx="2.5" fill="#5eead4"/>
+</svg>

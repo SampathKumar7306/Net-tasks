@@ -1,0 +1,76 @@
+1
+Ravi Kumar
+ravi.kumar@example.com
+9876543210
+Vijayawada
+4
+Ravi Kumar
+Sai Kumar
+Vijayawada
+Hyderabad
+10
+30
+20
+10
+250
+Telangana
+High
+24
+y
+3
+Ravi Kumar
+John Smith
+Vijayawada
+New York
+8
+20
+20
+20
+USA
+500
+2
+Ravi Kumar
+Sai Kumar
+Vijayawada
+Hyderabad
+-10
+Ravi Kumar
+Sai Kumar
+Vijayawada
+Hyderabad
+5
+10
+10
+10
+100
+Andhra Pradesh
+n
+6
+SH1001
+6
+SH9999
+7
+SH1001
+7
+SH1002
+7
+SH1003
+8
+10
+20
+30
+9
+SH1001
+2
+9
+SH1001
+4
+10
+SH1003
+10
+SH1001
+5
+11
+13
+14
+12

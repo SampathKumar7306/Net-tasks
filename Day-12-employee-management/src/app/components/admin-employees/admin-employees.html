@@ -1,0 +1,166 @@
+<div class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+      <h1 class="h3 fw-bold mb-1">Manage Employees</h1>
+      <p class="text-muted mb-0">
+        Add new team members, update existing records or remove employees from the directory.
+      </p>
+    </div>
+    <button type="button" class="btn btn-primary fw-semibold" (click)="startAdd()">
+      + Add New Employee
+    </button>
+  </div>
+
+  <!-- Success message -->
+  <div
+    *ngIf="message"
+    class="alert alert-success alert-dismissible fade show d-flex align-items-center"
+    role="alert"
+  >
+    <span class="me-2">✅</span>
+    <span class="flex-grow-1">{{ message }}</span>
+    <button type="button" class="btn-close" aria-label="Close" (click)="dismissMessage()"></button>
+  </div>
+
+  <!-- Inline Add / Edit form -->
+  <div class="card border-0 shadow-sm mb-4" *ngIf="showForm">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+      <h5 class="mb-0 fw-bold">
+        {{ editingId !== null ? 'Edit Employee' : 'Add New Employee' }}
+      </h5>
+      <button type="button" class="btn-close" aria-label="Close form" (click)="cancelForm()"></button>
+    </div>
+    <div class="card-body">
+      <div *ngIf="formError" class="alert alert-danger py-2" role="alert">
+        ⚠️ {{ formError }}
+      </div>
+
+      <form (ngSubmit)="onSave()" novalidate>
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <label for="empName" class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+            <input
+              id="empName"
+              name="name"
+              type="text"
+              class="form-control"
+              placeholder="e.g. Neha Gupta"
+              [(ngModel)]="formModel.name"
+            />
+            <div class="invalid-feedback d-block" *ngIf="submitted && !formModel.name.trim()">
+              Name is required.
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label for="empEmail" class="form-label fw-semibold">Email <span class="text-danger">*</span></label>
+            <input
+              id="empEmail"
+              name="email"
+              type="email"
+              class="form-control"
+              placeholder="e.g. neha.gupta@company.com"
+              [(ngModel)]="formModel.email"
+            />
+            <div class="invalid-feedback d-block" *ngIf="submitted && !formModel.email.trim()">
+              Email is required.
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label for="empDepartment" class="form-label fw-semibold">Department <span class="text-danger">*</span></label>
+            <select
+              id="empDepartment"
+              name="department"
+              class="form-select"
+              [(ngModel)]="formModel.department"
+            >
+              <option value="" disabled>Select department</option>
+              <option *ngFor="let department of departments" [ngValue]="department">
+                {{ department }}
+              </option>
+            </select>
+            <div class="invalid-feedback d-block" *ngIf="submitted && !formModel.department">
+              Department is required.
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label for="empDesignation" class="form-label fw-semibold">Designation <span class="text-danger">*</span></label>
+            <input
+              id="empDesignation"
+              name="designation"
+              type="text"
+              class="form-control"
+              placeholder="e.g. Frontend Developer"
+              [(ngModel)]="formModel.designation"
+            />
+            <div class="invalid-feedback d-block" *ngIf="submitted && !formModel.designation.trim()">
+              Designation is required.
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <label for="empSalary" class="form-label fw-semibold">Monthly Salary (INR) <span class="text-danger">*</span></label>
+            <input
+              id="empSalary"
+              name="salary"
+              type="number"
+              min="1"
+              step="500"
+              class="form-control"
+              placeholder="e.g. 55000"
+              [(ngModel)]="formModel.salary"
+            />
+            <div
+              class="invalid-feedback d-block"
+              *ngIf="submitted && (formModel.salary === null || formModel.salary === undefined || formModel.salary <= 0)"
+            >
+              Enter a salary greater than 0.
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <label for="empStatus" class="form-label fw-semibold">Status <span class="text-danger">*</span></label>
+            <select id="empStatus" name="status" class="form-select" [(ngModel)]="formModel.status">
+              <option *ngFor="let status of statuses" [ngValue]="status">{{ status }}</option>
+            </select>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <label for="empJoiningDate" class="form-label fw-semibold">Joining Date <span class="text-danger">*</span></label>
+            <input
+              id="empJoiningDate"
+              name="joiningDate"
+              type="date"
+              class="form-control"
+              [(ngModel)]="formModel.joiningDate"
+            />
+            <div class="invalid-feedback d-block" *ngIf="submitted && !formModel.joiningDate">
+              Joining date is required.
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <button type="submit" class="btn btn-primary fw-semibold">
+            {{ editingId !== null ? 'Update Employee' : 'Save Employee' }}
+          </button>
+          <button type="button" class="btn btn-outline-secondary" (click)="cancelForm()">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Employee list (Edit / Delete handled here, Add opens the inline form) -->
+  <app-employee-list
+    [employees]="employees()"
+    [showActions]="true"
+    addLabel="Add New Employee"
+    (add)="startAdd()"
+    (edit)="startEdit($event)"
+    (delete)="onDelete($event)"
+  ></app-employee-list>
+</div>

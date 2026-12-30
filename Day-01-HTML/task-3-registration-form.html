@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 3 - Student Registration Form</title>
+</head>
+
+<body bgcolor="#f1f5f9" text="#1f2937" link="#1d4ed8" vlink="#6d28d9">
+
+    <!-- Page heading and subtitle centered with HTML tags/attributes only (no CSS) -->
+    <center>
+        <h1>
+            <font color="#0f3d6e" face="Georgia" size="6">Student Registration Form</font>
+        </h1>
+        <p>
+            <font face="Verdana" size="3" color="#475569">
+                <i>Day 01 - Task 3</i> &nbsp;|&nbsp; Academic Year 2026-27 &nbsp;|&nbsp;
+                <b>Pure HTML form - no CSS is used</b>
+            </font>
+        </p>
+        <p>
+            <font face="Verdana" size="2">
+                <a href="task-1-lists.html">Task 1: Lists</a> &nbsp;|&nbsp;
+                <a href="task-2-table.html">Task 2: Table</a> &nbsp;|&nbsp;
+                <a href="task-3-registration-form.html">Task 3: Registration Form</a> &nbsp;|&nbsp;
+                <a href="task-4-multimedia.html">Task 4: Multimedia Gallery</a>
+            </font>
+        </p>
+        <p>
+            <font face="Verdana" size="2" color="#334155">
+                Fields marked with <font color="#dc2626"><b>*</b></font> are mandatory.
+                Please fill in all the details carefully before submitting the form.
+            </font>
+        </p>
+    </center>
+
+    <hr color="#0f3d6e" size="3">
+
+    <!-- ================================================================== -->
+    <!-- STUDENT REGISTRATION FORM                                           -->
+    <!-- ================================================================== -->
+    <form action="#" method="post" name="studentRegistrationForm" autocomplete="on">
+
+        <!-- Hidden input: not visible on the page but sent with the form data -->
+        <input type="hidden" name="formName" value="studentRegistration2026">
+
+        <table align="center" width="90%" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff">
+            <tr>
+                <td>
+
+                    <!-- ====================================================== -->
+                    <!-- FIELDSET 1: PERSONAL INFORMATION                        -->
+                    <!-- ====================================================== -->
+                    <fieldset>
+                        <legend>
+                            <font color="#1d4ed8" face="Verdana" size="3"><b>1. Personal Information</b></font>
+                        </legend>
+
+                        <table border="0" width="100%" cellpadding="6" cellspacing="0">
+                            <tr>
+                                <td width="26%" align="right" valign="top">
+                                    <label for="fullName"><font face="Verdana" size="2"><b>Full Name <font color="#dc2626">*</font></b></font></label>
+                                </td>
+                                <td>
+                                    <input type="text" id="fullName" name="fullName" placeholder="Enter your full name (as per Aadhaar / SSC)"
+                                        size="40" maxlength="60" autocomplete="name" required>
+                                    <br>
+                                    <small><font color="#64748b" face="Verdana" size="1">First name, middle name and surname</font></small>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="right" valign="top">
+                                    <label for="username"><font face="Verdana" size="2"><b>Username <font color="#dc2626">*</font></b></font></label>
+                                </td>
+                                <td>
+                                    <input type="text" id="username" name="username" placeholder="e.g. ashoka_cse26"
+                                        size="30" maxlength="20" pattern="[A-Za-z0-9_]{4,20}"
+                                        title="Username must be 4 to 20 characters long and can contain letters, numbers and underscore only."
+                                        autocomplete="username" required>
+                                    <br>
+                                    <small><font color="#64748b" face="Verdana" size="1">4 to 20 characters - letters, numbers and underscore (_) only</font></small>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="right" valign="top">
+                                    <label for="email"><font face="Verdana" size="2"><b>Email Address <font color="#dc2626">*</font></b></font></label>
+                                </td>
+                                <td>
+                                    <input type="email" id="email" name="email" placeholder="yourname@example.com"
+                                        size="40" autocomplete="email" required>
+                                    <br>
+                                    <small><font color="#64748b" face="Verdana" size="1">Example: ashoka.cse@example.com</font></small>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="right" valign="top">
+                                    <label for="phone"><font face="Verdana" size="2"><b>Phone Number <font color="#dc2626">*</font></b></font></label>
+                                </td>
+                                <td>
+                                    <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number"
+                                        size="20" maxlength="10" pattern="[0-9]{10}"
+                                        title="Please enter a valid 10-digit mobile number." autocomplete="tel" required>
+                                    <br>
+                                    <small><font color="#64748b" face="Verdana" size="1">Enter 10 digits without country code or spaces</font></small>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="right" valign="top">
+                                    <label for="dob"><font face="Verdana" size="2"><b>Date of Birth <font color="#dc2626">*</font></b></font></label>
+                                </td>
+                                <td>
+                                    <input type="date" id="dob" name="dob" min="1995-01-01" max="2012-12-31" required>
+                                    <br>
+                                    <small><font color="#64748b" face="Verdana" size="1">Applicants must be born between 01-01-1995 and 31-12-2012</font></small>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="right" valign="top">
+                                    <font face="Verdana" size="2"><b>Gender <font color="#dc2626">*</font></b></font>
+                                </td>
+                                <td>
+                                    <input type="radio" id="genderMale" name="gender" value="male" required>
+                                    <label for="genderMale"><font face="Verdana" size="2">Male</font></label>
+                                    &nbsp;&nbsp;
+                                    <input type="radio" id="genderFemale" name="gender" value="female">
+                                    <label for="genderFemale"><font face="Verdana" size="2">Female</font></label>
+                                    &nbsp;&nbsp;
+                                    <input type="radio" id="genderOther" name="gender" value="other">
+                                    <label for="genderOther"><font face="Verdana" size="2">Other</font></label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="right" valign="top">
+                                    <label for="address"><font face="Verdana" size="2"><b>Address <font color="#dc2626">*</font></b></font></label>
+                                </td>
+                                <td>
+                                    <textarea id="address" name="address" rows="3" cols="48"
+                                        placeholder="House no., street, area, city, district and PIN code"
+                                        autocomplete="street-address" required></textarea>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="right" valign="top">
+                                    <label for="state"><font face="Verdana" size="2"><b>State <font color="#dc2626">*</font></b></font></label>
+                                </td>
+                                <td>
+                                    <select id="state" name="state" required>
+                                        <option value="" selected disabled>-- Select State --</option>
+                                        <option value="andhra-pradesh">Andhra Pradesh</option>
+                                        <option value="telangana">Telangana</option>
+                                        <option value="karnataka">Karnataka</option>
+                                        <option value="tamil-nadu">Tamil Nadu</option>
+                                        <option value="kerala">Kerala</option>
+                                        <option value="maharashtra">Maharashtra</option>
+                                        <option value="odisha">Odisha</option>
+                                        <option value="west-bengal">West Bengal</option>
+                                        <option value="delhi">Delhi</option>
+                                        <option value="uttar-pradesh">Uttar Pradesh</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        </table>
+                    </fieldset>
+
+                    <br>
+
+                    <!-- ====================================================== -->
+                    <!-- FIELDSET 2: ACADEMIC INFORMATION                        -->
+                    <!-- ====================================================== -->
+                    <fieldset>
+                        <legend>
+                            <font color="#047857" face="Verdana" size="3"><b>2. Academic Information</b></font>
+                        </legend>
+
+                        <table border="0" width="100%" cellpadding="6" cellspacing="0">
+                            <tr>
+                                <td width="26%" align="right" valign="top">
+                                    <label for="qualification"><font face="Verdana" size="2"><b>Qualification <font color="#dc2626">*</font></b></font></label>
+                                </td>
+                                <td>
+                                    <select id="qualification" name="qualification" required>
+                                        <option value="" selected disabled>-- Select Qualification --</option>
+                                        <option value="intermediate">Intermediate / 12th Class</option>
+                                        <option value="diploma">Diploma</option>
+                                        <option value="btech">B.Tech / B.E.</option>
+                                        <option value="bsc-bca">B.Sc. / BCA</option>
+                                        <option value="mtech-mca">M.Tech / MCA</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="right" valign="top">
+                                    <label for="course"><font face="Verdana" size="2"><b>Course <font color="#dc2626">*</font></b></font></label>
+                                </td>
+                                <td>
+                                    <select id="course" name="course" required>
+                                        <option value="" selected disabled>-- Select Course --</option>
+                                        <optgroup label="Undergraduate Programmes">
+                                            <option value="btech-cse">B.Tech - Computer Science &amp; Engineering</option>
+                                            <option value="btech-aiml">B.Tech - Artificial Intelligence &amp; ML</option>
+                                            <option value="btech-ece">B.Tech - Electronics &amp; Communication</option>
+                                            <option value="bba">BBA - Bachelor of Business Administration</option>
+                                        </optgroup>
+                                        <optgroup label="Postgraduate Programmes">
+                                            <option value="mca">MCA - Master of Computer Applications</option>
+                                            <option value="mtech-vlsi">M.Tech - VLSI Design</option>
+                                            <option value="mba">MBA - Master of Business Administration</option>
+                                        </optgroup>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="right" valign="top">
+                                    <font face="Verdana" size="2"><b>Technical Skills</b></font><br>
+                                    <small><font color="#64748b" face="Verdana" size="1">(Select all that apply)</font></small>
+                                </td>
+                                <td>
+                                    <input type="checkbox" id="skillHtml" name="skills" value="html">
+                                    <label for="skillHtml"><font face="Verdana" size="2">HTML</font></label>
+                                    &nbsp;&nbsp;
+                                    <input type="checkbox" id="skillCss" name="skills" value="css">
+                                    <label for="skillCss"><font face="Verdana" size="2">CSS</font></label>
+                                    &nbsp;&nbsp;
+                                    <input type="checkbox" id="skillJs" name="skills" value="javascript">
+                                    <label for="skillJs"><font face="Verdana" size="2">JavaScript</font></label>
+                                    <br>
+                                    <input type="checkbox" id="skillJava" name="skills" value="java">
+                                    <label for="skillJava"><font face="Verdana" size="2">Java</font></label>
+                                    &nbsp;&nbsp;
+                                    <input type="checkbox" id="skillPython" name="skills" value="python">
+                                    <label for="skillPython"><font face="Verdana" size="2">Python</font></label>
+                                    &nbsp;&nbsp;
+                                    <input type="checkbox" id="skillCsharp" name="skills" value="csharp">
+                                    <label for="skillCsharp"><font face="Verdana" size="2">C#</font></label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="right" valign="top">
+                                    <font face="Verdana" size="2"><b>Mode of Study</b></font>
+                                </td>
+                                <td>
+                                    <input type="radio" id="modeRegular" name="mode" value="regular" checked>
+                                    <label for="modeRegular"><font face="Verdana" size="2">Regular (On Campus)</font></label>
+                                    &nbsp;&nbsp;
+                                    <input type="radio" id="modeOnline" name="mode" value="online">
+                                    <label for="modeOnline"><font face="Verdana" size="2">Online</font></label>
+                                </td>
+                            </tr>
+                        </table>
+                    </fieldset>
+
+                    <br>
+
+                    <!-- ====================================================== -->
+                    <!-- FIELDSET 3: ACCOUNT SECURITY                            -->
+                    <!-- ====================================================== -->
+                    <fieldset>
+                        <legend>
+                            <font color="#7c3aed" face="Verdana" size="3"><b>3. Account Security</b></font>
+                        </legend>
+
+                        <table border="0" width="100%" cellpadding="6" cellspacing="0">
+                            <tr>
+                                <td width="26%" align="right" valign="top">
+                                    <label for="password"><font face="Verdana" size="2"><b>Password <font color="#dc2626">*</font></b></font></label>
+                                </td>
+                                <td>
+                                    <input type="password" id="password" name="password" placeholder="Create a strong password"
+                                        size="30" minlength="8" maxlength="20" autocomplete="new-password" required>
+                                    <br>
+                                    <small><font color="#64748b" face="Verdana" size="1">Use 8 to 20 characters with a mix of letters, numbers and symbols</font></small>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="right" valign="top">
+                                    <label for="confirmPassword"><font face="Verdana" size="2"><b>Confirm Password <font color="#dc2626">*</font></b></font></label>
+                                </td>
+                                <td>
+                                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password"
+                                        size="30" minlength="8" maxlength="20" autocomplete="new-password" required>
+                                    <br>
+                                    <small><font color="#64748b" face="Verdana" size="1">Both passwords must be the same (matching is checked with JavaScript in later sessions)</font></small>
+                                </td>
+                            </tr>
+                        </table>
+                    </fieldset>
+
+                    <br>
+
+                    <!-- ====================================================== -->
+                    <!-- FIELDSET 4: DECLARATION AND SUBMISSION                  -->
+                    <!-- ====================================================== -->
+                    <fieldset>
+                        <legend>
+                            <font color="#b45309" face="Verdana" size="3"><b>4. Declaration and Submission</b></font>
+                        </legend>
+
+                        <p>
+                            <input type="checkbox" id="declaration" name="declaration" value="agreed" required>
+                            <label for="declaration">
+                                <font face="Verdana" size="2">
+                                    I hereby declare that the information provided in this form is <b>true and correct</b>
+                                    to the best of my knowledge. <font color="#dc2626">*</font>
+                                </font>
+                            </label>
+                        </p>
+                        <p>
+                            <input type="checkbox" id="newsletter" name="newsletter" value="yes">
+                            <label for="newsletter">
+                                <font face="Verdana" size="2">
+                                    Send me notifications about college events, workshops and placement drives. (Optional)
+                                </font>
+                            </label>
+                        </p>
+
+                        <hr>
+
+                        <p align="center">
+                            <button type="submit">
+                                <font face="Verdana" size="3"><b>Submit Registration</b></font>
+                            </button>
+                            &nbsp;&nbsp;&nbsp;
+                            <button type="reset">
+                                <font face="Verdana" size="3"><b>Clear Form</b></font>
+                            </button>
+                        </p>
+                        <p align="center">
+                            <font face="Verdana" size="1" color="#64748b">
+                                After successful submission, the admission office will contact you on your registered email or mobile number.
+                            </font>
+                        </p>
+                    </fieldset>
+
+                </td>
+            </tr>
+        </table>
+
+    </form>
+
+    <br>
+    <hr color="#0f3d6e" size="2">
+    <p align="center">
+        <font face="Verdana" size="2" color="#64748b">
+            &copy; 2026 Full Stack .NET Training &nbsp;|&nbsp; Day 01 - Task 3: Student Registration Form (HTML only)
+        </font>
+    </p>
+
+</body>
+
+</html>

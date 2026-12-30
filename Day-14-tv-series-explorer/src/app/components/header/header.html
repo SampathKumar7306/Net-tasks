@@ -1,0 +1,32 @@
+<nav class="navbar navbar-expand-lg navbar-dark app-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/home" (click)="closeMenu()">
+      <span class="brand-badge" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="7" width="20" height="14" rx="2" />
+          <path d="m17 2-5 5-5-5" />
+        </svg>
+      </span>
+      <span class="brand-text">TV Series <span class="brand-accent">Explorer</span></span>
+    </a>
+
+    <button class="navbar-toggler border-0" type="button" (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen()" aria-controls="mainNav" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav" [class.show]="menuOpen()">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2 pt-3 pt-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/home" routerLinkActive="active" ariaCurrentWhenActive="page"
+            (click)="closeMenu()">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/shows" routerLinkActive="active" ariaCurrentWhenActive="page"
+            (click)="closeMenu()">TV Shows</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

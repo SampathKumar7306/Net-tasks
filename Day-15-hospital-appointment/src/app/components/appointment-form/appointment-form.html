@@ -1,0 +1,402 @@
+<div class="card border-0 shadow-sm form-card">
+  <div class="card-header bg-white border-0 px-3 px-sm-4 pt-4 pb-2">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+      <div>
+        <h2 class="h4 fw-bold mb-1 text-primary-emphasis">Book an Appointment</h2>
+        <p class="text-secondary small mb-0">Fill in the patient details below. Fields marked <span class="text-danger">*</span> are required.</p>
+      </div>
+      <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis border border-primary-subtle px-3 py-2">New Booking</span>
+    </div>
+  </div>
+
+  <div class="card-body px-3 px-sm-4 pb-4">
+    <form #appointmentForm="ngForm" (ngSubmit)="onSubmit(appointmentForm)" novalidate autocomplete="off">
+      <!-- Live preview using interpolation -->
+      <div class="preview-strip rounded-3 px-3 py-2 mb-3 d-flex flex-wrap align-items-center gap-2">
+        <span class="preview-label text-uppercase small fw-semibold">Live preview</span>
+        <span class="fw-semibold text-primary-emphasis">Booking for: {{ patientNameModel || '(patient name)' }}</span>
+        <span class="text-secondary small ms-sm-auto">
+          {{ departmentModel || 'No department selected' }}
+          @if (doctorNameModel) {
+            <span> &middot; {{ doctorNameModel }}</span>
+          }
+        </span>
+      </div>
+
+      <!-- Success message (hidden as soon as the user starts a new entry) -->
+      @if (bookingSuccess && !appointmentForm.dirty) {
+        <div class="alert alert-success d-flex align-items-start gap-2 py-2" role="alert">
+          <span class="fw-bold" aria-hidden="true">&#10003;</span>
+          <div>
+            <strong>Appointment booked!</strong>
+            {{ lastBookingName }}'s appointment has been added to the list on the right. You can book another appointment below.
+          </div>
+        </div>
+      }
+
+      <!-- Form-level validation summary -->
+      @if (submitted && appointmentForm.invalid) {
+        <div class="alert alert-danger py-2" role="alert">
+          <strong>Booking failed.</strong> Please correct the highlighted fields and try again.
+        </div>
+      } @else if (showIncompleteAlert) {
+        <div class="alert alert-warning py-2" role="alert">
+          <strong>Form incomplete.</strong>
+          {{ invalidControlCount }} {{ invalidControlCount === 1 ? 'field still needs' : 'fields still need' }} attention before the appointment can be booked.
+        </div>
+      }
+
+      <div class="row g-3">
+        <!-- Patient Name: required, minlength 3 -->
+        <div class="col-md-6">
+          <label for="patientName" class="form-label fw-semibold">
+            Patient Name <span class="text-danger">*</span>
+          </label>
+          <input
+            type="text"
+            id="patientName"
+            name="patientName"
+            class="form-control"
+            placeholder="e.g. Rahul Sharma"
+            autocomplete="name"
+            [(ngModel)]="patientNameModel"
+            #patientName="ngModel"
+            #patientNameInput
+            required
+            minlength="3"
+            [class.is-invalid]="patientName.invalid && (patientName.touched || submitted)"
+          />
+          @if (patientName.invalid && (patientName.touched || submitted)) {
+            <div class="invalid-feedback d-block">
+              @if (patientName.hasError('required')) {
+                <span>Patient name is required.</span>
+              }
+              @if (patientName.hasError('minlength')) {
+                <span>Patient name must be at least 3 characters long.</span>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Email: required, valid email -->
+        <div class="col-md-6">
+          <label for="email" class="form-label fw-semibold">
+            Email Address <span class="text-danger">*</span>
+          </label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="form-control"
+            placeholder="e.g. rahul@example.com"
+            autocomplete="email"
+            [(ngModel)]="emailModel"
+            #email="ngModel"
+            required
+            email
+            [class.is-invalid]="email.invalid && (email.touched || submitted)"
+          />
+          @if (email.invalid && (email.touched || submitted)) {
+            <div class="invalid-feedback d-block">
+              @if (email.hasError('required')) {
+                <span>Email address is required.</span>
+              }
+              @if (email.hasError('email')) {
+                <span>Enter a valid email address (for example, name@example.com).</span>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Phone Number: required, exactly 10 digits -->
+        <div class="col-md-6">
+          <label for="phone" class="form-label fw-semibold">
+            Phone Number <span class="text-danger">*</span>
+          </label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            class="form-control"
+            placeholder="10-digit mobile number"
+            autocomplete="tel"
+            inputmode="numeric"
+            maxlength="10"
+            [(ngModel)]="phoneModel"
+            #phone="ngModel"
+            required
+            pattern="[0-9]{10}"
+            [class.is-invalid]="phone.invalid && (phone.touched || submitted)"
+          />
+          @if (phone.invalid && (phone.touched || submitted)) {
+            <div class="invalid-feedback d-block">
+              @if (phone.hasError('required')) {
+                <span>Phone number is required.</span>
+              }
+              @if (phone.hasError('pattern')) {
+                <span>Phone number must contain exactly 10 digits (0-9).</span>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Age: required, between 1 and 120 -->
+        <div class="col-md-6">
+          <label for="age" class="form-label fw-semibold">
+            Age <span class="text-danger">*</span>
+          </label>
+          <input
+            type="number"
+            id="age"
+            name="age"
+            class="form-control"
+            placeholder="1 – 120"
+            [(ngModel)]="ageModel"
+            #age="ngModel"
+            required
+            min="1"
+            max="120"
+            step="1"
+            [class.is-invalid]="age.invalid && (age.touched || submitted)"
+          />
+          @if (age.invalid && (age.touched || submitted)) {
+            <div class="invalid-feedback d-block">
+              @if (age.hasError('required')) {
+                <span>Age is required.</span>
+              }
+              @if (age.hasError('min') || age.hasError('max')) {
+                <span>Age must be between 1 and 120 years.</span>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Gender: required radio buttons -->
+        <div class="col-12">
+          <span class="form-label fw-semibold d-block mb-1">
+            Gender <span class="text-danger">*</span>
+          </span>
+          <div class="d-flex flex-wrap gap-3 gap-sm-4 pt-1" role="radiogroup" aria-label="Gender">
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="radio"
+                id="genderMale"
+                name="gender"
+                value="Male"
+                [(ngModel)]="genderModel"
+                #gender="ngModel"
+                required
+                [class.is-invalid]="gender.invalid && (gender.touched || submitted)"
+              />
+              <label class="form-check-label" for="genderMale">Male</label>
+            </div>
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="radio"
+                id="genderFemale"
+                name="gender"
+                value="Female"
+                [(ngModel)]="genderModel"
+                [class.is-invalid]="gender.invalid && (gender.touched || submitted)"
+              />
+              <label class="form-check-label" for="genderFemale">Female</label>
+            </div>
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="radio"
+                id="genderOther"
+                name="gender"
+                value="Other"
+                [(ngModel)]="genderModel"
+                [class.is-invalid]="gender.invalid && (gender.touched || submitted)"
+              />
+              <label class="form-check-label" for="genderOther">Other</label>
+            </div>
+          </div>
+          @if (gender.invalid && (gender.touched || submitted)) {
+            <div class="invalid-feedback d-block">Please select a gender.</div>
+          }
+        </div>
+
+        <!-- Department: required dropdown -->
+        <div class="col-md-6">
+          <label for="department" class="form-label fw-semibold">
+            Department <span class="text-danger">*</span>
+          </label>
+          <select
+            id="department"
+            name="department"
+            class="form-select"
+            [(ngModel)]="departmentModel"
+            (ngModelChange)="onDepartmentChange()"
+            #department="ngModel"
+            required
+            [class.is-invalid]="department.invalid && (department.touched || submitted)"
+          >
+            <option value="" disabled>Select a department</option>
+            @for (dept of departments; track dept) {
+              <option [value]="dept">{{ dept }}</option>
+            }
+          </select>
+          @if (department.invalid && (department.touched || submitted)) {
+            <div class="invalid-feedback d-block">Please select a department.</div>
+          }
+        </div>
+
+        <!-- Doctor: required dropdown that depends on the selected department -->
+        <div class="col-md-6">
+          <label for="doctorName" class="form-label fw-semibold">
+            Doctor Name <span class="text-danger">*</span>
+          </label>
+          <select
+            id="doctorName"
+            name="doctorName"
+            class="form-select"
+            [(ngModel)]="doctorNameModel"
+            #doctorName="ngModel"
+            required
+            [disabled]="!departmentModel"
+            [class.is-invalid]="doctorName.invalid && (doctorName.touched || submitted)"
+            [attr.aria-describedby]="!departmentModel ? 'doctorHelp' : null"
+          >
+            <option value="" disabled>{{ departmentModel ? 'Select a doctor' : 'Select a department first' }}</option>
+            @for (doctor of availableDoctors; track doctor) {
+              <option [value]="doctor">{{ doctor }}</option>
+            }
+          </select>
+          @if (!departmentModel) {
+            <div id="doctorHelp" class="form-text">Choose a department to see its available doctors.</div>
+          }
+          @if (doctorName.invalid && (doctorName.touched || submitted)) {
+            <div class="invalid-feedback d-block">Please select a doctor.</div>
+          }
+        </div>
+
+        <!-- Appointment Date: required, no past dates -->
+        <div class="col-md-6">
+          <label for="appointmentDate" class="form-label fw-semibold">
+            Appointment Date <span class="text-danger">*</span>
+          </label>
+          <input
+            type="date"
+            id="appointmentDate"
+            name="appointmentDate"
+            class="form-control"
+            [(ngModel)]="appointmentDateModel"
+            #appointmentDate="ngModel"
+            required
+            [min]="today"
+            appNoPastDate
+            [class.is-invalid]="appointmentDate.invalid && (appointmentDate.touched || submitted)"
+          />
+          @if (appointmentDate.invalid && (appointmentDate.touched || submitted)) {
+            <div class="invalid-feedback d-block">
+              @if (appointmentDate.hasError('required')) {
+                <span>Appointment date is required.</span>
+              }
+              @if (appointmentDate.hasError('pastDate')) {
+                <span>Appointment date cannot be in the past. Choose today or a later date.</span>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Appointment Time: required -->
+        <div class="col-md-6">
+          <label for="appointmentTime" class="form-label fw-semibold">
+            Appointment Time <span class="text-danger">*</span>
+          </label>
+          <input
+            type="time"
+            id="appointmentTime"
+            name="appointmentTime"
+            class="form-control"
+            [(ngModel)]="appointmentTimeModel"
+            #appointmentTime="ngModel"
+            required
+            [class.is-invalid]="appointmentTime.invalid && (appointmentTime.touched || submitted)"
+          />
+          @if (appointmentTime.invalid && (appointmentTime.touched || submitted)) {
+            <div class="invalid-feedback d-block">Appointment time is required.</div>
+          }
+        </div>
+
+        <!-- Reason for Visit: required, minlength 10 -->
+        <div class="col-12">
+          <label for="reason" class="form-label fw-semibold">
+            Reason for Visit <span class="text-danger">*</span>
+          </label>
+          <textarea
+            id="reason"
+            name="reason"
+            rows="3"
+            class="form-control"
+            placeholder="Briefly describe your symptoms or reason for the visit (minimum 10 characters)"
+            [(ngModel)]="reasonModel"
+            #reason="ngModel"
+            required
+            minlength="10"
+            [class.is-invalid]="reason.invalid && (reason.touched || submitted)"
+          ></textarea>
+          <div class="d-flex justify-content-between align-items-start gap-3">
+            @if (reason.invalid && (reason.touched || submitted)) {
+              <div class="invalid-feedback d-block">
+                @if (reason.hasError('required')) {
+                  <span>Reason for visit is required.</span>
+                }
+                @if (reason.hasError('minlength')) {
+                  <span>Reason must be at least 10 characters long.</span>
+                }
+              </div>
+            } @else {
+              <span class="form-text">Minimum 10 characters.</span>
+            }
+            <span class="form-text text-nowrap ms-auto">{{ reasonModel.length }} characters</span>
+          </div>
+        </div>
+
+        <!-- Terms and Conditions: required checkbox -->
+        <div class="col-12">
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              id="termsAccepted"
+              name="termsAccepted"
+              [(ngModel)]="termsModel"
+              #terms="ngModel"
+              required
+              [class.is-invalid]="terms.invalid && (terms.touched || submitted)"
+            />
+            <label class="form-check-label" for="termsAccepted">
+              I agree to the <strong>Terms and Conditions</strong> and consent to City Care Hospital contacting me about this appointment.
+            </label>
+          </div>
+          @if (terms.invalid && (terms.touched || submitted)) {
+            <div class="invalid-feedback d-block">You must accept the Terms and Conditions to book an appointment.</div>
+          }
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="d-flex flex-wrap align-items-center gap-2 mt-4">
+        <button type="submit" class="btn btn-primary px-4" [disabled]="appointmentForm.invalid">
+          Book Appointment
+        </button>
+        <button type="button" class="btn btn-outline-secondary" (click)="resetAppointmentForm()">
+          Reset Form
+        </button>
+        <span class="form-text ms-sm-auto mb-0">
+          @if (appointmentForm.invalid) {
+            Complete every field to enable booking.
+          } @else {
+            All fields look good — ready to book.
+          }
+        </span>
+      </div>
+    </form>
+  </div>
+</div>

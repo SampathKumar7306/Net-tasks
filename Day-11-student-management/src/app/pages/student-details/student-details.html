@@ -1,0 +1,117 @@
+<section class="details-page">
+  <div class="container">
+    @if (student(); as student) {
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a routerLink="/home">Home</a>
+        <span aria-hidden="true">/</span>
+        <a routerLink="/students">Students</a>
+        <span aria-hidden="true">/</span>
+        <span class="current">{{ student.name }}</span>
+      </nav>
+
+      <article class="profile-card">
+        <div class="profile-banner">
+          <span class="banner-dept">{{ student.department }}</span>
+          <span class="banner-id">Student ID #{{ student.id }}</span>
+        </div>
+
+        <div class="profile-body">
+          <div class="row g-4 g-lg-5">
+            <div class="col-lg-4">
+              <div class="identity">
+                <img
+                  class="identity-avatar"
+                  [src]="student.profileImage"
+                  [alt]="'Profile photo of ' + student.name"
+                  (error)="onImageError($event)"
+                />
+                <h1>{{ student.name }}</h1>
+                <p class="identity-roll">{{ student.rollNumber }}</p>
+                <span class="identity-badge">{{ student.department }} &middot; Year {{ student.year }}</span>
+                <p class="identity-bio">{{ student.bio }}</p>
+              </div>
+            </div>
+
+            <div class="col-lg-8">
+              <div class="info-grid">
+                <div class="info-item">
+                  <span>Student ID</span>
+                  <strong>{{ student.id }}</strong>
+                </div>
+                <div class="info-item">
+                  <span>Roll Number</span>
+                  <strong>{{ student.rollNumber }}</strong>
+                </div>
+                <div class="info-item">
+                  <span>Department</span>
+                  <strong>{{ student.department }}</strong>
+                </div>
+                <div class="info-item">
+                  <span>Current Year</span>
+                  <strong>Year {{ student.year }}</strong>
+                </div>
+                <div class="info-item">
+                  <span>CGPA</span>
+                  <strong>{{ student.cgpa | number: '1.2-2' }} / 10</strong>
+                </div>
+                <div class="info-item">
+                  <span>Email</span>
+                  <strong><a [href]="'mailto:' + student.email">{{ student.email }}</a></strong>
+                </div>
+                <div class="info-item">
+                  <span>Phone</span>
+                  <strong><a [href]="'tel:' + student.phone.replaceAll(' ', '')">{{ student.phone }}</a></strong>
+                </div>
+                <div class="info-item">
+                  <span>Address</span>
+                  <strong>{{ student.address }}</strong>
+                </div>
+              </div>
+
+              <div class="block">
+                <h2>Skills &amp; Interests</h2>
+                <div class="chips">
+                  @for (skill of student.skills; track skill) {
+                    <span class="chip">{{ skill }}</span>
+                  }
+                </div>
+              </div>
+
+              <div class="block">
+                <h2>Achievements</h2>
+                <ul class="achievements">
+                  @for (item of student.achievements; track item) {
+                    <li>{{ item }}</li>
+                  }
+                </ul>
+              </div>
+
+              <div class="actions">
+                <a class="btn-back" routerLink="/students">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 12H5" />
+                    <path d="m11 18-6-6 6-6" />
+                  </svg>
+                  Back to Students
+                </a>
+                <a class="btn-outline" [routerLink]="['/students']" [queryParams]="{ department: student.department }">
+                  More from {{ student.department }}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    } @else {
+      <div class="not-found">
+        <span class="not-found-code">404</span>
+        <h1>Student not found</h1>
+        <p>
+          We could not find a student with ID <strong>{{ idParam() }}</strong>.
+          The record may have been removed or the link is incorrect.
+        </p>
+        <a class="btn-back" routerLink="/students">Back to Students</a>
+      </div>
+    }
+  </div>
+</section>

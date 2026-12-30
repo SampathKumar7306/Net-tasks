@@ -1,0 +1,11 @@
+.table thead th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #6c757d;
+  white-space: nowrap;
+}
+
+.table tbody td {
+  vertical-align: middle;
+}

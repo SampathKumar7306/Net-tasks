@@ -1,0 +1,49 @@
+<section class="appointments-page py-4 py-lg-5">
+  <div class="container">
+    <!-- Page heading and parent controls -->
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+      <div>
+        <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis mb-2">Appointment Desk</span>
+        <h1 class="h2 fw-bold mb-1">Manage Appointments</h1>
+        <p class="text-secondary mb-0">
+          Book a new appointment, review upcoming visits and cancel if your plans change.
+        </p>
+      </div>
+
+      <!-- Parent buttons that call child methods accessed through @ViewChild -->
+      <div class="d-flex flex-wrap gap-2" aria-label="Appointment form shortcuts">
+        <button type="button" class="btn btn-outline-primary" (click)="clearAppointmentForm()">
+          Clear Appointment Form
+        </button>
+        <button type="button" class="btn btn-outline-secondary" (click)="focusPatientName()">
+          Focus Patient Name
+        </button>
+      </div>
+    </div>
+
+    <!-- Summary: parent -> child via @Input() -->
+    <app-appointment-summary [appointments]="appointments"></app-appointment-summary>
+
+    <div class="row g-4 align-items-start">
+      <!-- Form: child -> parent via @Output() booked -->
+      <div class="col-xl-5">
+        <app-appointment-form (booked)="onAppointmentBooked($event)"></app-appointment-form>
+      </div>
+
+      <!-- List: parent -> child via @Input(), child -> parent via @Output() -->
+      <div class="col-xl-7">
+        @if (lastBookingMessage) {
+          <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ lastBookingMessage }}
+            <button type="button" class="btn-close" aria-label="Close" (click)="lastBookingMessage = ''"></button>
+          </div>
+        }
+
+        <app-appointment-list
+          [appointments]="appointments"
+          (cancelAppointment)="onCancelAppointment($event)"
+        ></app-appointment-list>
+      </div>
+    </div>
+  </div>
+</section>

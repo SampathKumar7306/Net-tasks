@@ -1,0 +1,53 @@
+.appointment-card {
+  border-left: 5px solid #198754;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.appointment-card:hover {
+  transform: translateY(-2px);
+}
+
+.card-cancelled {
+  border-left-color: #dc3545;
+  background-color: #fffafa;
+}
+
+.appointment-slot {
+  color: #0f172a;
+  font-size: 0.9rem;
+}
+
+.detail-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 0.1rem;
+}
+
+.detail-value {
+  display: block;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.reason-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.card-cancelled .reason-box {
+  background-color: #fff5f5;
+  border-color: #fecaca;
+}
+
+.contact-line {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+}

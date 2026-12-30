@@ -1,0 +1,59 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4 footer-top">
+      <div class="col-lg-4">
+        <a class="footer-brand" routerLink="/home">
+          <span class="footer-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10 12 5 2 10l10 5 10-5Z" />
+              <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" />
+            </svg>
+          </span>
+          <span class="footer-brand-text">
+            <span class="footer-name">{{ appName }}</span>
+            <span class="footer-sub">Student Management Portal</span>
+          </span>
+        </a>
+        <p class="footer-about">
+          A single-page Angular application that showcases reusable components, static and dynamic routing,
+          and department-wise filtering with query parameters.
+        </p>
+      </div>
+
+      <div class="col-6 col-lg-2 offset-lg-1">
+        <h3 class="footer-title">Quick Links</h3>
+        <ul class="footer-links">
+          @for (link of quickLinks; track link.link) {
+            <li><a [routerLink]="link.link">{{ link.label }}</a></li>
+          }
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h3 class="footer-title">Departments</h3>
+        <ul class="footer-links">
+          @for (dept of departments; track dept.code) {
+            <li>
+              <a [routerLink]="['/students']" [queryParams]="{ department: dept.code }">{{ dept.code }} Students</a>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="col-lg-3">
+        <h3 class="footer-title">Contact</h3>
+        <ul class="footer-contact">
+          <li>EduCampus Institute of Technology</li>
+          <li>Knowledge Park, Hyderabad, Telangana 500032</li>
+          <li><a href="mailto:info@educampus.edu.in">info@educampus.edu.in</a></li>
+          <li><a href="tel:+919845012345">+91 98450 12345</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {{ currentYear }} {{ appName }}. All rights reserved.</p>
+      <p>Angular Routing &amp; Reusable Components Practice Task &middot; Day 11</p>
+    </div>
+  </div>
+</footer>

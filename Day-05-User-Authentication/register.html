@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Day 05 - User Authentication: Register a new account with client-side validation. Details are saved in localStorage for this frontend learning exercise.">
+  <title>Create Account · AuthFlow | Day 05 User Authentication</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="auth-page">
+  <main class="auth-shell" id="authShell">
+
+    <!-- ==================== BRAND / INFO PANEL ==================== -->
+    <aside class="auth-aside" aria-label="About this application">
+      <div class="aside-glow" aria-hidden="true"></div>
+
+      <a class="brand brand-light" href="register.html" aria-label="AuthFlow - register page">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <polyline points="9 12 11 14 15 10" />
+          </svg>
+        </span>
+        <span class="brand-text">AuthFlow<small>Day 05 · User Authentication</small></span>
+      </a>
+
+      <div class="aside-body">
+        <p class="aside-eyebrow">Step 1 of 3 &middot; Registration</p>
+        <h2>Create your student account.</h2>
+        <p class="aside-lead">
+          Register once with your full name, username, email and password. Your details are stored in the browser
+          with <code>localStorage</code>, then you can log in on the next page.
+        </p>
+
+        <ul class="feature-list">
+          <li>
+            <span class="feature-check" aria-hidden="true">&#10003;</span>
+            <span>Live client-side validation with clear, helpful messages</span>
+          </li>
+          <li>
+            <span class="feature-check" aria-hidden="true">&#10003;</span>
+            <span>Passwords are masked, with a strength meter and Caps Lock warning</span>
+          </li>
+          <li>
+            <span class="feature-check" aria-hidden="true">&#10003;</span>
+            <span>Registered details are saved in <code>localStorage</code></span>
+          </li>
+          <li>
+            <span class="feature-check" aria-hidden="true">&#10003;</span>
+            <span>Automatic redirect to the login page after successful registration</span>
+          </li>
+        </ul>
+      </div>
+
+      <ol class="flow-steps" aria-label="Application workflow">
+        <li class="is-active"><span>1</span>Register</li>
+        <li><span>2</span>Login</li>
+        <li><span>3</span>Home</li>
+      </ol>
+
+      <p class="aside-foot">
+        <strong>Learning demo:</strong> real applications never store passwords in browser storage. See the
+        security note in <code>README.md</code>.
+      </p>
+    </aside>
+
+    <!-- ==================== REGISTRATION FORM ==================== -->
+    <section class="auth-main" aria-labelledby="register-title">
+      <header class="auth-head">
+        <p class="auth-eyebrow">Registration</p>
+        <h1 id="register-title">Create account</h1>
+        <p class="auth-subtitle">Already registered? <a class="text-link" href="login.html">Log in here</a></p>
+      </header>
+
+      <!-- Shown by JS (innerHTML) when an account already exists in localStorage -->
+      <div class="alert alert-info" id="existingAccountNotice" hidden></div>
+
+      <!-- Form-level success / error / info message (innerHTML) -->
+      <div class="alert" id="formMessage" role="alert" aria-live="polite" hidden></div>
+
+      <!--
+        ATTRIBUTE WAY of event handling:
+        onsubmit="handleRegisterSubmit(event)" is written directly in the HTML.
+      -->
+      <form class="auth-form" id="registerForm" novalidate onsubmit="handleRegisterSubmit(event)">
+
+        <!-- Full name -->
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <input type="text" id="fullName" name="fullName" placeholder="e.g. Aarav Sharma" autocomplete="name"
+              aria-describedby="fullNameHint">
+          </div>
+          <p class="field-hint" id="fullNameHint">Enter your first and last name (letters only).</p>
+        </div>
+
+        <!-- Username -->
+        <div class="field">
+          <label for="username">Username</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" />
+            </svg>
+            <input type="text" id="username" name="username" placeholder="e.g. aarav_sharma"
+              autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="usernameHint">
+          </div>
+          <p class="field-hint" id="usernameHint">3&ndash;20 characters: letters, numbers and underscores. Start with a letter.</p>
+        </div>
+
+        <!-- Email -->
+        <div class="field">
+          <label for="email">Email address</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            <input type="email" id="email" name="email" placeholder="e.g. aarav.sharma@example.com"
+              autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="emailHint">
+          </div>
+          <p class="field-hint" id="emailHint">We only use this email to display it on your home page.</p>
+        </div>
+
+        <!-- Password -->
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-wrap has-toggle">
+            <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <input type="password" id="password" name="password" placeholder="Create a strong password"
+              autocomplete="new-password" aria-describedby="passwordHint">
+            <button type="button" class="toggle-password" data-target="password" aria-label="Show password"
+              aria-pressed="false">Show</button>
+          </div>
+          <p class="field-hint" id="passwordHint">At least 8 characters with uppercase, lowercase, a number and a symbol.</p>
+
+          <!-- Dynamic strength meter (widths / colours are changed from JS) -->
+          <div class="strength" id="strengthMeter" data-score="0" role="status" aria-live="polite">
+            <div class="strength-bars" aria-hidden="true">
+              <span class="strength-seg"></span>
+              <span class="strength-seg"></span>
+              <span class="strength-seg"></span>
+              <span class="strength-seg"></span>
+            </div>
+            <span class="strength-text" id="strengthText">Password strength: &mdash;</span>
+          </div>
+
+          <!-- Keyboard event demo: Caps Lock warning toggled on keyup -->
+          <p class="caps-warning" id="capsWarning" hidden>&#9888; Caps Lock is on &mdash; your password may be typed in uppercase.</p>
+        </div>
+
+        <!-- Confirm password -->
+        <div class="field">
+          <label for="confirmPassword">Confirm password</label>
+          <div class="input-wrap has-toggle">
+            <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <polyline points="9 12 11 14 15 10" />
+            </svg>
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-type your password"
+              autocomplete="new-password" aria-describedby="confirmPasswordHint">
+            <button type="button" class="toggle-password" data-target="confirmPassword" aria-label="Show confirm password"
+              aria-pressed="false">Show</button>
+          </div>
+          <p class="field-hint" id="confirmPasswordHint">Both passwords must match exactly.</p>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="registerBtn">Register</button>
+          <button type="reset" class="btn btn-ghost" id="resetBtn">Reset</button>
+        </div>
+
+        <!-- ATTRIBUTE WAY: inline onclick handler calls fillSampleDetails() in js/register.js -->
+        <button type="button" class="btn btn-outline btn-block" id="fillDemoBtn" onclick="fillSampleDetails()">
+          Fill sample details
+        </button>
+      </form>
+
+      <p class="form-footnote">
+        By creating an account you agree that this is a <strong>frontend learning demo</strong> &mdash; data stays in
+        this browser only.
+      </p>
+    </section>
+  </main>
+
+  <!-- External JavaScript for the registration page -->
+  <script src="js/register.js"></script>
+</body>
+
+</html>

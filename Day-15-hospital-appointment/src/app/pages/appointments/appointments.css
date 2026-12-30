@@ -1,0 +1,11 @@
+:host {
+  display: block;
+}
+
+.appointments-page {
+  min-height: 60vh;
+}
+
+.alert {
+  border: 0;
+}
